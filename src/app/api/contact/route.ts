@@ -1,41 +1,25 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { callAgorisMail } from "@/lib/agoris-mail";
 
+// Formulaire de contact : message transmis à l'équipe (reply-to = l'expéditeur).
+// Enregistrement et envoi par l'Edge Function agoris-mail (Brevo, clé dans
+// Vault) depuis le 2026-11-29 : la clé Brevo de Vercel est désactivée.
 export async function POST(request: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const { name, email, subject, message } = body;
-
-    // Validation basique
-    if (!name?.trim() || !email?.trim() || !subject?.trim() || !message?.trim()) {
-      return NextResponse.json(
-        { error: "Tous les champs sont requis" },
-        { status: 400 }
-      );
-    }
-
-    const supabase = await createClient();
-
-    const { error } = await supabase.from("contact_messages").insert({
-      name: name.trim(),
-      email: email.trim(),
-      subject: subject.trim(),
-      message: message.trim(),
-    });
-
-    if (error) {
-      console.error("Erreur insertion contact_messages:", error);
-      return NextResponse.json(
-        { error: "Erreur lors de l'enregistrement" },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ message: "Message envoyé avec succès" });
+    body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Requête invalide" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
+  const { status, body: out } = await callAgorisMail({
+    action: "contact_submit",
+    name: body.name,
+    email: body.email,
+    subject: body.subject,
+    message: body.message,
+    locale: body.locale,
+    website: body.website,
+    elapsedMs: body.elapsedMs,
+  });
+  return NextResponse.json(out, { status });
 }

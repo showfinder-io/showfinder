@@ -1,4 +1,5 @@
-// Edge Function `agoris-mail` : revendication de fiche et demandes d'exposants.
+// Edge Function `agoris-mail` : revendication de fiche, demandes d'exposants,
+// et formulaires publics (contact, signalement d'erreur, demande de devis).
 //
 // Seul point d'écriture dans salon_claims et exhibitor_requests (clé de
 // service injectée par Supabase), et seul point d'envoi d'e-mails (clé Brevo
@@ -10,6 +11,10 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import {
   adminClaimEmail,
+  adminContactEmail,
+  adminQuoteFallbackEmail,
+  adminReportEmail,
+  providerQuoteEmail,
   claimConfirmEmail,
   decisionEmail,
   exhibitorRequestEmail,
@@ -400,6 +405,127 @@ async function claimReview(db: SupabaseClient, cfg: Config, b: Json, authHeader:
 }
 
 // ---------------------------------------------------------------------------
+// 5. Formulaires publics : contact, signalement d'erreur, demande de devis
+// ---------------------------------------------------------------------------
+function isBot(b: Json): boolean {
+  return !!str(b.website, 200) || (typeof b.elapsedMs === "number" && b.elapsedMs < MIN_FILL_MS);
+}
+
+async function rateLimited(
+  db: SupabaseClient,
+  table: string,
+  emailColumn: string,
+  email: string | null,
+  perEmailPerDay: number,
+  totalPerHour: number
+): Promise<boolean> {
+  const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const { count: total } = await db.from(table).select("id", { count: "exact", head: true }).gte("created_at", hourAgo);
+  if ((total ?? 0) >= totalPerHour) return true;
+  if (!email) return false;
+  const { count: mine } = await db
+    .from(table)
+    .select("id", { count: "exact", head: true })
+    .eq(emailColumn, email)
+    .gte("created_at", dayAgo);
+  return (mine ?? 0) >= perEmailPerDay;
+}
+
+async function contactSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  if (isBot(b)) return json({ ok: true });
+  const name = str(b.name, 120);
+  const email = str(b.email, 200).toLowerCase();
+  const subject = str(b.subject, 200) || "Demande générale";
+  const message = str(b.message, 5000);
+  if (!name || !EMAIL_RE.test(email) || !message) return json({ error: "invalid" }, 400);
+  if (await rateLimited(db, "contact_messages", "email", email, 5, 30)) return json({ error: "rate_limited" }, 429);
+
+  const { error } = await db.from("contact_messages").insert({ name, email, subject, message });
+  if (error) throw error;
+  const mail = adminContactEmail({ name, email, subject, message, locale: locale(b.locale) });
+  if (!(await sendMail(cfg, { to: cfg.adminEmail, ...mail, replyTo: email }))) return json({ error: "mail_failed" }, 502);
+  return json({ ok: true });
+}
+
+const REPORT_FIELDS = new Set(["dates", "lieu", "site_web", "description", "chiffres", "autre"]);
+
+async function reportSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  if (isBot(b)) return json({ ok: true });
+  const slug = str(b.salonSlug, 200);
+  const field = str(b.field, 40);
+  const correction = str(b.correction, 4000);
+  const rawEmail = str(b.email, 200).toLowerCase();
+  const email = rawEmail && EMAIL_RE.test(rawEmail) ? rawEmail : null;
+  if (!slug || !REPORT_FIELDS.has(field) || !correction || (rawEmail && !email)) return json({ error: "invalid" }, 400);
+  if (await rateLimited(db, "reports", "reporter_email", email, 10, 40)) return json({ error: "rate_limited" }, 429);
+
+  const { data: salon, error: sErr } = await db
+    .from("salons")
+    .select("name, slug")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (sErr) throw sErr;
+  if (!salon) return json({ error: "salon_not_found" }, 404);
+
+  const { error } = await db.from("reports").insert({ salon_slug: slug, field, correction, reporter_email: email });
+  if (error) throw error;
+  const mail = adminReportEmail({ siteUrl: cfg.siteUrl, salonName: salon.name, salonSlug: slug, field, correction, email });
+  if (!(await sendMail(cfg, { to: cfg.adminEmail, ...mail, ...(email ? { replyTo: email } : {}) }))) {
+    return json({ error: "mail_failed" }, 502);
+  }
+  return json({ ok: true });
+}
+
+async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  if (isBot(b)) return json({ ok: true });
+  const providerId = str(b.providerId, 64);
+  const company = str(b.company, 160);
+  const contact = str(b.contact, 120);
+  const email = str(b.email, 200).toLowerCase();
+  const phone = optStr(b.phone, 40);
+  const salonName = optStr(b.salonName, 200);
+  const message = str(b.message, 4000);
+  if (!providerId || !company || !contact || !EMAIL_RE.test(email) || !message || b.consent !== true) {
+    return json({ error: "invalid" }, 400);
+  }
+  if (await rateLimited(db, "quotes", "email", email, 5, 40)) return json({ error: "rate_limited" }, 429);
+
+  const { data: provider, error: pErr } = await db
+    .from("providers")
+    .select("id, slug, company_name, email")
+    .eq("id", providerId)
+    .maybeSingle();
+  if (pErr) throw pErr;
+  if (!provider) return json({ error: "provider_not_found" }, 404);
+
+  const { error } = await db.from("quotes").insert({
+    provider_id: provider.id,
+    company_name: company,
+    contact_name: contact,
+    email,
+    phone,
+    salon_name: salonName,
+    message,
+  });
+  if (error) throw error;
+
+  const providerEmail = typeof provider.email === "string" && EMAIL_RE.test(provider.email.trim()) ? provider.email.trim() : null;
+  const common = { company, contact, email, phone, salonName, message };
+  const sent = providerEmail
+    ? await sendMail(cfg, { to: providerEmail, ...providerQuoteEmail({ providerName: provider.company_name, ...common }), replyTo: email })
+    : await sendMail(cfg, {
+        to: cfg.adminEmail,
+        ...adminQuoteFallbackEmail({ siteUrl: cfg.siteUrl, providerName: provider.company_name, providerSlug: provider.slug, ...common }),
+        replyTo: email,
+      });
+  if (!sent) return json({ error: "mail_failed" }, 502);
+  // Le navigateur ne reçoit jamais l'adresse du prestataire.
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   let body: Json;
@@ -422,6 +548,12 @@ Deno.serve(async (req) => {
         return await claimVerify(db, cfg, body);
       case "exhibitor_submit":
         return await exhibitorSubmit(db, cfg, body);
+      case "contact_submit":
+        return await contactSubmit(db, cfg, body);
+      case "report_submit":
+        return await reportSubmit(db, cfg, body);
+      case "quote_submit":
+        return await quoteSubmit(db, cfg, body);
       case "claim_review":
         return await claimReview(db, cfg, body, req.headers.get("x-agoris-user-jwt"));
       default:

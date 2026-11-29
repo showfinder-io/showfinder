@@ -18,8 +18,17 @@
     "intro": "For any other request, use the form below."
   },
   "form": {
-    "body": "Send us your enquiry by email: we respond within 48 working hours. Please include your context (organiser, service provider, visitor) and any useful information to help us handle your request.",
-    "cta": "Write to hello@agoris.io",
-    "mailtoSubject": "General enquiry Agoris"
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject (optional)",
+    "message": "Message",
+    "messagePlaceholder": "Tell us the context (organizer, supplier, visitor) and any useful information.",
+    "submit": "Send the message",
+    "submitting": "Sending",
+    "successTitle": "Message sent",
+    "successBody": "Thank you, your message has reached the Agoris team. We will reply by email.",
+    "error_invalid": "Please enter your name, a valid email address and your message.",
+    "error_rate_limited": "Too many messages in a short time. Please try again later.",
+    "error_generic": "The message could not be sent. Please try again in a few minutes."
   }
 }
