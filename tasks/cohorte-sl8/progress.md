@@ -43,6 +43,7 @@ Go Julien du 2026-11-29 (« Oui, les deux », après la proposition de relancer 
 ## Problèmes ouverts
 
 - Les noms longs des congrès donnaient des volumes nuls à tort (SFO, SOFCEP et SFAP à 10, contre 110 à 260 sur leurs noms courts). Pour la prochaine cohorte : renseigner `short_name` dès la consolidation de items.json.
+- SERP DataForSEO (constaté le 2026-11-29, déjà vrai en SL7) : `url` et `domain` renvoient des redirections `google.com/goto`, le vrai site n'est plus que dans `breadcrumb` et `website_name` (endpoint advanced). `diag-sl5-pipeline.py serp` classe donc les concurrents sur le seul titre, et ne repère plus le site officiel ni Agoris par domaine. À corriger avant la prochaine cohorte. L'endpoint live ne traite qu'une tâche par appel.
 - Le score Jev « exposants » porte sur la page de dates, qui souvent ne parle pas des stands : l'exposition est jugée sur les citations des agents.
 - Rendement en baisse (35, 22, 16 fiches, puis 13 recommandées) : une SL9 sur le même modèle a peu de chances de valoir son coût.
 

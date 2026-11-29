@@ -16,7 +16,8 @@ là où elles se sont arrêtées) :
   verify   : Jev (Noul) sur le texte capturé : édition à venir dans la fenêtre,
              dates concordantes, exposants, public B2B -> verify.jsonl
   volumes  : DataForSEO Google Ads France (nom, nom + année, salon + nom)
-  serp     : DataForSEO SERP « nom année » top 10, chaque résultat classé par
+  serp     : DataForSEO SERP « nom année » top 10 (endpoint advanced, domaine réel
+             via dfs_serp_url.py), chaque résultat classé par
              Jev (Choice, mêmes critères que diag-scoring-candidats-jev.ts)
   score    : score = demande / (1 + concurrents), bonus imminence, -> scoring.csv
 
@@ -39,6 +40,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
+from dfs_serp_url import ENDPOINT as DFS_SERP_ENDPOINT, result_domain, result_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "handoff", os.environ.get("SL_DIR", "shortlist-5"))
@@ -342,13 +344,16 @@ def step_serp():
             continue
         kw = f"{base_name(item)} {year(item)}"
         r = requests.post(
-            "https://api.dataforseo.com/v3/serp/google/organic/live/regular",
+            DFS_SERP_ENDPOINT,
             auth=auth, json=[{"keyword": kw, "location_code": 2250, "language_code": "fr", "depth": 10}], timeout=120,
         )
         r.raise_for_status()
         data = r.json()
         cost += data.get("cost") or 0
         res = [x for x in ((data["tasks"][0].get("result") or [{}])[0].get("items") or []) if x.get("type") == "organic" and x.get("rank_group", 99) <= 10]
+        # Domaine réel : url et domain sont des redirections google.com/goto (voir dfs_serp_url.py)
+        for x in res:
+            x["domain"], x["url"] = result_domain(x), result_url(x)
         with ThreadPoolExecutor(4) as ex:
             classed = list(ex.map(lambda x: classify(item, kw, x), res))
         append("serp.jsonl", {"id": item["id"], "keyword": kw, "results": classed})

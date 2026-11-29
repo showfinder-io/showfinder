@@ -29,6 +29,7 @@ import sys
 from urllib.parse import urlparse
 
 import requests
+from dfs_serp_url import ENDPOINT as DFS_SERP_ENDPOINT, result_domain, result_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Dossier de travail : variable SCORING_DIR, sinon l'ancien chemin par défaut
@@ -147,7 +148,7 @@ def run_batch(offset: int, limit: int):
         print(f"[{c['source']}/{c['vague']}] {c['name'][:50]!r} -> {keyword!r}", flush=True)
 
         resp = requests.post(
-            "https://api.dataforseo.com/v3/serp/google/organic/live/regular",
+            DFS_SERP_ENDPOINT,
             auth=(login, password),
             json=[{
                 "keyword": keyword,
@@ -184,11 +185,12 @@ def run_batch(offset: int, limit: int):
         for it in items:
             if it.get("type") != "organic":
                 continue
-            url = it.get("url") or ""
+            # url et domain sont des redirections google.com/goto : domaine réel via dfs_serp_url
+            url = result_url(it)
             organic.append({
                 "rank_absolute": it.get("rank_absolute"),
                 "rank_group": it.get("rank_group"),
-                "domain": domain_of(url),
+                "domain": result_domain(it),
                 "url": url,
                 "title": it.get("title"),
             })
