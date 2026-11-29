@@ -17,10 +17,7 @@ export function OrganizerSalonSearch() {
 
   useEffect(() => {
     const q = query.trim();
-    if (q.length < 2) {
-      setResults(null);
-      return;
-    }
+    if (q.length < 2) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -36,6 +33,9 @@ export function OrganizerSalonSearch() {
       controller.abort();
     };
   }, [query]);
+
+  // Moins de 2 caractères : pas de résultats affichés (dérivé, sans setState).
+  const shown = query.trim().length >= 2 ? results : null;
 
   return (
     <div>
@@ -55,11 +55,11 @@ export function OrganizerSalonSearch() {
         />
       </div>
 
-      {results && results.length === 0 && <p className="mt-4 text-sm text-muted">{t("searchEmpty")}</p>}
+      {shown && shown.length === 0 && <p className="mt-4 text-sm text-muted">{t("searchEmpty")}</p>}
 
-      {results && results.length > 0 && (
+      {shown && shown.length > 0 && (
         <ul className="mt-4 divide-y divide-border rounded-md border border-border bg-papier">
-          {results.map((s) => (
+          {shown.map((s) => (
             <li key={s.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-prune">

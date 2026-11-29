@@ -3,7 +3,7 @@
 // Formulaire de revendication de fiche, sans compte. L'adresse est prouvée par
 // un lien de confirmation envoyé par e-mail (Edge Function agoris-mail).
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2, MailCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -24,10 +24,15 @@ const labelClass = "block text-sm font-medium text-prune";
 export function ClaimForm({ slug, organizerName, otherSalons }: Props) {
   const t = useTranslations("organisateurs.claim");
   const locale = useLocale();
-  const startedAt = useRef<number>(Date.now());
+  const startedAt = useRef<number>(0);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "pending">("idle");
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState("");
+
+  // Heure d'affichage du formulaire, pour le délai minimal anti-robot.
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
