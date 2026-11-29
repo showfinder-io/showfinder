@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { Toaster } from "sonner";
@@ -35,11 +36,16 @@ const fraunces = Fraunces({
 
 // JetBrains Mono : labels, coordonnées GPS, méta visuels SalonVisual/VenueVisual.
 // Poids 400 + 500 (cf. brief visuels).
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+// Auto-hébergée (police variable, sous-ensemble latin, Google Fonts v24, licence OFL) :
+// depuis le 2026-11-29, next/font/google échoue sur JetBrains Mono depuis les
+// serveurs de build US (CI GitHub et Vercel, « next/font/google queries have exactly
+// one entry »), alors que le même build passe en France. Inter et Fraunces ne sont
+// pas touchées.
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono-latin-var.woff2",
+  weight: "400 500",
   display: "swap",
   variable: "--font-jetbrains-mono",
-  weight: ["400", "500"],
 });
 
 export const rootMetadata: Metadata = {
