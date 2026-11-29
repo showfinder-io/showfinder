@@ -60,4 +60,4 @@ Go Julien du 2026-11-29 (« Oui, les deux », après la proposition de relancer 
 
 ## Prochaine action
 
-Request Indexing GSC des 13 fiches FR par ordre d'édition (rencontres-biologie-medicale, janpph, selaq, congres-sfo, congres-sfodf, congres-sofcep, congres-sfap, jni-infectiologie, congres-sfp-pediatrie, journees-agir, carrefour-eau-dijon, congres-medecine-du-sport, simodec), par paquets de 10.
+Request Indexing des 2 dernières fiches au prochain quota (11 soumises le 2026-11-29, quota atteint à la 12e) : congres-medecine-du-sport, simodec.
