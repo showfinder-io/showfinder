@@ -536,6 +536,7 @@ export type Database = {
           frequency: Database["public"]["Enums"]["salon_frequency"] | null
           id: string
           is_agoris_certified: boolean
+          is_claimed: boolean
           is_locked: boolean
           is_premium: boolean
           last_human_check_at: string | null
@@ -586,6 +587,7 @@ export type Database = {
           frequency?: Database["public"]["Enums"]["salon_frequency"] | null
           id?: string
           is_agoris_certified?: boolean
+          is_claimed?: boolean
           is_locked?: boolean
           is_premium?: boolean
           last_human_check_at?: string | null
@@ -636,6 +638,7 @@ export type Database = {
           frequency?: Database["public"]["Enums"]["salon_frequency"] | null
           id?: string
           is_agoris_certified?: boolean
+          is_claimed?: boolean
           is_locked?: boolean
           is_premium?: boolean
           last_human_check_at?: string | null

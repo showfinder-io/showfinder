@@ -52,6 +52,7 @@ export function Footer() {
 
   const SOCIETE_LINKS = [
     { href: "/methodologie", label: tNav("methodologie") },
+    { href: "/organisateurs", label: tNav("organisateurs") },
     { href: "/contact", label: tNav("contact") },
   ];
 

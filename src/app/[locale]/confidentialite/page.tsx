@@ -62,6 +62,8 @@ export default async function ConfidentialitePage({ params }: { params: Promise<
             <li>{t("confidentialite.donnees.item1")}</li>
             <li>{t("confidentialite.donnees.item2")}</li>
             <li>{t("confidentialite.donnees.item3")}</li>
+            <li>{t("confidentialite.donnees.item4")}</li>
+            <li>{t("confidentialite.donnees.item5")}</li>
           </ul>
         </section>
 
@@ -73,6 +75,8 @@ export default async function ConfidentialitePage({ params }: { params: Promise<
             <li>{t("confidentialite.finalites.item1")}</li>
             <li>{t("confidentialite.finalites.item2")}</li>
             <li>{t("confidentialite.finalites.item3")}</li>
+            <li>{t("confidentialite.finalites.item4")}</li>
+            <li>{t("confidentialite.finalites.item5")}</li>
           </ul>
         </section>
 

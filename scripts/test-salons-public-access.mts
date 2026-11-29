@@ -35,12 +35,18 @@ const view = await anon.from("salons_ordered" as never).select("id, slug, sort_k
 check(!view.error && (view.data ?? []).length === 3, "vue salons_ordered lisible");
 
 // Données personnelles (migration 20261003020000) : rien de lisible en anon.
-for (const table of ["alerts", "quotes", "reports", "contact_messages"]) {
+// + revendication de fiche (migration 20261130000000).
+for (const table of ["alerts", "quotes", "reports", "contact_messages", "salon_claims", "exhibitor_requests"]) {
   const r = await anon.from(table as never).select("id").limit(1);
   check(!!r.error || (r.data ?? []).length === 0, `${table} : aucune ligne lisible par anon`);
 }
 const unsub = await anon.rpc("alerts_for_email" as never, { p_email: "personne-inexistante@example.invalid" } as never);
 check(!unsub.error, "désinscription : alerts_for_email accessible à anon");
+
+const cfg = await anon.rpc("agoris_mail_config" as never);
+check(!!cfg.error, "agoris_mail_config (clé Brevo) refusée à anon");
+const claimed = await anon.from("salons").select("id, is_claimed").eq("status", "published").limit(1);
+check(!claimed.error, "salons.is_claimed lisible par anon");
 
 console.log(failed ? `${failed} échec(s)` : "tout est OK");
 process.exit(failed ? 1 : 0);

@@ -9,5 +9,6 @@
   "connexion": "Connexion",
   "admin": "Admin",
   "homeAriaLabel": "Agoris, accueil",
-  "menuAriaLabel": "Menu"
+  "menuAriaLabel": "Menu",
+  "organisateurs": "Organisateurs"
 }

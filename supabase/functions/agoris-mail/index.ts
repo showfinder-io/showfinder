@@ -1,0 +1,434 @@
+// Edge Function `agoris-mail` : revendication de fiche et demandes d'exposants.
+//
+// Seul point d'écriture dans salon_claims et exhibitor_requests (clé de
+// service injectée par Supabase), et seul point d'envoi d'e-mails (clé Brevo
+// lue dans Vault via agoris_mail_config, réservée à service_role).
+// Appelée côté serveur par les routes Next /api/claims, /api/claims/verify,
+// /api/exhibitor-requests et /api/admin/claims. Aucune donnée d'un tiers n'est
+// renvoyée à l'appelant public.
+
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import {
+  adminClaimEmail,
+  claimConfirmEmail,
+  decisionEmail,
+  exhibitorRequestEmail,
+  type Locale,
+} from "./emails.ts";
+
+const TOKEN_TTL_DAYS = 7;
+const MAX_SALONS_PER_CLAIM = 30;
+const MIN_FILL_MS = 3000;
+
+const FREE_MAIL_DOMAINS = new Set([
+  "gmail.com", "googlemail.com", "outlook.com", "outlook.fr", "hotmail.com", "hotmail.fr",
+  "live.com", "live.fr", "msn.com", "yahoo.com", "yahoo.fr", "icloud.com", "me.com", "mac.com",
+  "orange.fr", "wanadoo.fr", "free.fr", "sfr.fr", "neuf.fr", "laposte.net", "bbox.fr",
+  "gmx.fr", "gmx.com", "gmx.de", "aol.com", "protonmail.com", "proton.me", "web.de", "yandex.com",
+]);
+
+type Json = Record<string, unknown>;
+
+function json(body: Json, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+}
+
+function str(v: unknown, max: number): string {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+function optStr(v: unknown, max: number): string | null {
+  const s = str(v, max);
+  return s ? s : null;
+}
+
+function locale(v: unknown): Locale {
+  return v === "en" ? "en" : "fr";
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function hostOf(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+export function domainMatch(emailDomain: string, siteDomain: string | null): "exact" | "subdomain" | "none" {
+  if (!siteDomain) return "none";
+  if (emailDomain === siteDomain) return "exact";
+  if (emailDomain.endsWith(`.${siteDomain}`) || siteDomain.endsWith(`.${emailDomain}`)) return "subdomain";
+  return "none";
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+type Config = { brevoKey: string; adminEmail: string; siteUrl: string; fromEmail: string };
+
+async function loadConfig(db: SupabaseClient): Promise<Config> {
+  const { data, error } = await db.rpc("agoris_mail_config").single();
+  const row = data as { brevo_api_key: string | null; admin_email: string | null; site_url: string | null } | null;
+  if (error || !row?.brevo_api_key || !row.admin_email || !row.site_url) {
+    throw new Error(`configuration Vault incomplète: ${error?.message ?? "secret manquant"}`);
+  }
+  const siteUrl = row.site_url.replace(/\/$/, "");
+  const host = new URL(siteUrl).hostname.replace(/^www\./, "");
+  return { brevoKey: row.brevo_api_key, adminEmail: row.admin_email, siteUrl, fromEmail: `contact@${host}` };
+}
+
+async function sendMail(
+  cfg: Config,
+  p: { to: string; subject: string; html: string; replyTo?: string }
+): Promise<boolean> {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": cfg.brevoKey, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      sender: { email: cfg.fromEmail, name: "Agoris" },
+      to: [{ email: p.to }],
+      subject: p.subject,
+      htmlContent: p.html,
+      ...(p.replyTo ? { replyTo: { email: p.replyTo } } : {}),
+    }),
+  });
+  if (!res.ok) {
+    console.error("[brevo] envoi refusé", res.status, (await res.text()).slice(0, 300));
+    return false;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 1. Dépôt d'une revendication (public, sans compte)
+// ---------------------------------------------------------------------------
+async function claimSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  // Anti-robot : champ piège rempli ou formulaire rempli trop vite. On répond
+  // comme un succès pour ne pas renseigner le robot.
+  if (str(b.website, 200) || (typeof b.elapsedMs === "number" && b.elapsedMs < MIN_FILL_MS)) {
+    return json({ ok: true, count: 0 });
+  }
+
+  const l = locale(b.locale);
+  const name = str(b.name, 120);
+  const role = str(b.role, 120);
+  const company = str(b.company, 160);
+  const email = str(b.email, 200).toLowerCase();
+  const phone = optStr(b.phone, 40);
+  const message = optStr(b.message, 4000);
+  const slugs = Array.isArray(b.salonSlugs)
+    ? [...new Set(b.salonSlugs.filter((s): s is string => typeof s === "string").map((s) => s.trim()).filter(Boolean))]
+    : [];
+
+  if (!name || !role || !company || !EMAIL_RE.test(email) || b.authorized !== true || slugs.length === 0) {
+    return json({ error: "invalid" }, 400);
+  }
+  if (slugs.length > MAX_SALONS_PER_CLAIM) return json({ error: "too_many_salons" }, 400);
+
+  // Limites de débit : 3 demandes par adresse et 30 lignes au total par heure.
+  const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const [{ data: recentByEmail }, { count: recentTotal }] = await Promise.all([
+    db.from("salon_claims").select("batch_id").eq("claimant_email", email).gte("created_at", dayAgo),
+    db.from("salon_claims").select("id", { count: "exact", head: true }).gte("created_at", hourAgo),
+  ]);
+  const batches = new Set((recentByEmail ?? []).map((r: { batch_id: string }) => r.batch_id));
+  if (batches.size >= 3 || (recentTotal ?? 0) >= 30) return json({ error: "rate_limited" }, 429);
+
+  const { data: salons, error: salonsErr } = await db
+    .from("salons")
+    .select("id, slug, name, website_url, organizer_name")
+    .in("slug", slugs)
+    .eq("status", "published");
+  if (salonsErr) throw salonsErr;
+  if (!salons || salons.length === 0) return json({ error: "salon_not_found" }, 404);
+
+  // Les salons cochés en plus doivent avoir le même organisateur que le premier.
+  const main = salons.find((s) => s.slug === slugs[0]) ?? salons[0];
+  const selected = salons.filter(
+    (s) => s.id === main.id || (main.organizer_name && s.organizer_name === main.organizer_name)
+  );
+
+  // Pas de doublon d'une demande déjà active pour la même adresse.
+  const { data: active } = await db
+    .from("salon_claims")
+    .select("salon_id")
+    .in("salon_id", selected.map((s) => s.id))
+    .eq("claimant_email", email)
+    .in("status", ["pending", "email_verified", "approved"]);
+  const activeIds = new Set((active ?? []).map((r: { salon_id: string }) => r.salon_id));
+  const toInsert = selected.filter((s) => !activeIds.has(s.id));
+  if (toInsert.length === 0) return json({ ok: true, count: 0, alreadyPending: true });
+
+  const emailDomain = email.split("@")[1];
+  const token = randomToken();
+  const tokenHash = await sha256Hex(token);
+  const batchId = crypto.randomUUID();
+  const expires = new Date(Date.now() + TOKEN_TTL_DAYS * 86_400_000).toISOString();
+
+  const rows = toInsert.map((s) => {
+    const siteDomain = hostOf(s.website_url);
+    return {
+      batch_id: batchId,
+      salon_id: s.id,
+      claimant_email: email,
+      claimant_name: name,
+      claimant_role: role,
+      company_name: company,
+      phone,
+      message,
+      locale: l,
+      email_domain: emailDomain,
+      website_domain: siteDomain,
+      domain_match: domainMatch(emailDomain, siteDomain),
+      free_mail: FREE_MAIL_DOMAINS.has(emailDomain),
+      verify_token_hash: tokenHash,
+      verify_expires_at: expires,
+    };
+  });
+  const { error: insErr } = await db.from("salon_claims").insert(rows);
+  if (insErr) throw insErr;
+
+  const verifyUrl = `${cfg.siteUrl}/api/claims/verify?token=${encodeURIComponent(token)}`;
+  const mail = claimConfirmEmail({ locale: l, name, salonNames: toInsert.map((s) => s.name), verifyUrl });
+  const sent = await sendMail(cfg, { to: email, ...mail, replyTo: cfg.adminEmail });
+  if (!sent) return json({ error: "mail_failed" }, 502);
+
+  return json({ ok: true, count: toInsert.length });
+}
+
+// ---------------------------------------------------------------------------
+// 2. Confirmation de l'adresse (lien reçu par e-mail)
+// ---------------------------------------------------------------------------
+async function claimVerify(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  const token = str(b.token, 200);
+  if (!token) return json({ status: "invalid", locale: "fr" }, 400);
+  const tokenHash = await sha256Hex(token);
+
+  const { data: claims, error } = await db
+    .from("salon_claims")
+    .select("id, status, locale, verify_expires_at, claimant_email, claimant_name, claimant_role, company_name, phone, message, free_mail, website_domain, domain_match, salons(name, slug)")
+    .eq("verify_token_hash", tokenHash);
+  if (error) throw error;
+  if (!claims || claims.length === 0) return json({ status: "invalid", locale: "fr" }, 404);
+
+  const l = locale(claims[0].locale);
+  const pending = claims.filter((c) => c.status === "pending");
+  if (pending.length === 0) return json({ status: "already", locale: l });
+  if (new Date(pending[0].verify_expires_at).getTime() < Date.now()) return json({ status: "expired", locale: l });
+
+  const { error: upErr } = await db
+    .from("salon_claims")
+    .update({ status: "email_verified", email_verified_at: new Date().toISOString() })
+    .in("id", pending.map((c) => c.id))
+    .eq("status", "pending");
+  if (upErr) throw upErr;
+
+  const first = pending[0];
+  const mail = adminClaimEmail({
+    siteUrl: cfg.siteUrl,
+    name: first.claimant_name,
+    role: first.claimant_role,
+    company: first.company_name,
+    email: first.claimant_email,
+    phone: first.phone,
+    message: first.message,
+    freeMail: first.free_mail,
+    rows: pending.map((c) => {
+      const s = c.salons as unknown as { name: string; slug: string } | null;
+      return { salonName: s?.name ?? "?", salonSlug: s?.slug ?? "", websiteDomain: c.website_domain, domainMatch: c.domain_match };
+    }),
+  });
+  await sendMail(cfg, { to: cfg.adminEmail, ...mail, replyTo: first.claimant_email });
+
+  return json({ status: "verified", locale: l });
+}
+
+// ---------------------------------------------------------------------------
+// 3. Demande d'exposant (fiche revendiquée uniquement)
+// ---------------------------------------------------------------------------
+async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
+  if (str(b.website, 200) || (typeof b.elapsedMs === "number" && b.elapsedMs < MIN_FILL_MS)) {
+    return json({ ok: true });
+  }
+  const l = locale(b.locale);
+  const slug = str(b.salonSlug, 200);
+  const company = str(b.company, 160);
+  const contact = str(b.contact, 120);
+  const email = str(b.email, 200).toLowerCase();
+  const phone = optStr(b.phone, 40);
+  const message = str(b.message, 4000);
+  if (!slug || !company || !contact || !EMAIL_RE.test(email) || !message || b.consent !== true) {
+    return json({ error: "invalid" }, 400);
+  }
+
+  const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+  const hourAgo = new Date(Date.now() - 3_600_000).toISOString();
+  const [{ count: byEmail }, { count: total }] = await Promise.all([
+    db.from("exhibitor_requests").select("id", { count: "exact", head: true }).eq("email", email).gte("created_at", dayAgo),
+    db.from("exhibitor_requests").select("id", { count: "exact", head: true }).gte("created_at", hourAgo),
+  ]);
+  if ((byEmail ?? 0) >= 5 || (total ?? 0) >= 50) return json({ error: "rate_limited" }, 429);
+
+  const { data: salon, error: sErr } = await db
+    .from("salons")
+    .select("id, name, is_claimed")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (sErr) throw sErr;
+  if (!salon || !salon.is_claimed) return json({ error: "not_claimed" }, 404);
+
+  const { data: organizers, error: oErr } = await db
+    .from("salon_claims")
+    .select("claimant_email, locale")
+    .eq("salon_id", salon.id)
+    .eq("status", "approved");
+  if (oErr) throw oErr;
+  if (!organizers || organizers.length === 0) return json({ error: "not_claimed" }, 404);
+
+  const { data: inserted, error: iErr } = await db
+    .from("exhibitor_requests")
+    .insert({
+      salon_id: salon.id,
+      company_name: company,
+      contact_name: contact,
+      email,
+      phone,
+      message,
+      locale: l,
+      consent_at: new Date().toISOString(),
+    })
+    .select("id")
+    .single();
+  if (iErr) throw iErr;
+
+  const recipients = [...new Map(organizers.map((o) => [o.claimant_email.toLowerCase(), o])).values()];
+  let sent = 0;
+  for (const o of recipients) {
+    const mail = exhibitorRequestEmail({
+      locale: locale(o.locale),
+      salonName: salon.name,
+      company,
+      contact,
+      email,
+      phone,
+      message,
+    });
+    if (await sendMail(cfg, { to: o.claimant_email, ...mail, replyTo: email })) sent++;
+  }
+  await db
+    .from("exhibitor_requests")
+    .update({ notified_at: sent > 0 ? new Date().toISOString() : null, notified_count: sent })
+    .eq("id", inserted.id);
+
+  if (sent === 0) return json({ error: "mail_failed" }, 502);
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
+// 4. Modération (admin ou editor, jeton de session vérifié)
+// ---------------------------------------------------------------------------
+async function claimReview(db: SupabaseClient, cfg: Config, b: Json, authHeader: string | null): Promise<Response> {
+  const jwt = authHeader?.replace(/^Bearer\s+/i, "") ?? "";
+  const { data: userData } = await db.auth.getUser(jwt);
+  const user = userData?.user;
+  if (!user) return json({ error: "unauthorized" }, 401);
+  const { data: roleRow } = await db.from("user_roles").select("role").eq("user_id", user.id).maybeSingle();
+  if (!roleRow || !["admin", "editor"].includes(String(roleRow.role))) return json({ error: "forbidden" }, 403);
+
+  const decision = b.decision;
+  if (decision !== "approve" && decision !== "reject" && decision !== "revoke") return json({ error: "invalid" }, 400);
+  const ids = Array.isArray(b.claimIds) ? b.claimIds.filter((x): x is string => typeof x === "string").slice(0, 50) : [];
+  const note = str(b.note, 2000);
+  if (ids.length === 0) return json({ error: "invalid" }, 400);
+  if ((decision === "approve" || decision === "reject") && !note) return json({ error: "note_required" }, 400);
+
+  const fromStatus = decision === "approve" ? ["email_verified"] : decision === "reject" ? ["pending", "email_verified"] : ["approved"];
+  const toStatus = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "revoked";
+  const patch: Json = { status: toStatus, reviewed_by: user.id, reviewed_at: new Date().toISOString() };
+  if (decision === "approve") patch.proof_note = note;
+  else if (note) patch.rejection_reason = note;
+
+  const { data: updated, error } = await db
+    .from("salon_claims")
+    .update(patch)
+    .in("id", ids)
+    .in("status", fromStatus)
+    .select("id, claimant_email, claimant_name, locale, salons(name, slug)");
+  if (error) throw error;
+  if (!updated || updated.length === 0) return json({ error: "nothing_updated" }, 409);
+
+  // Un e-mail par demandeur, listant ses salons.
+  const byEmail = new Map<string, { name: string; locale: Locale; salons: string[] }>();
+  const slugs: string[] = [];
+  for (const c of updated) {
+    const s = c.salons as unknown as { name: string; slug: string } | null;
+    if (s?.slug) slugs.push(s.slug);
+    const key = c.claimant_email.toLowerCase();
+    const entry = byEmail.get(key) ?? { name: c.claimant_name, locale: locale(c.locale), salons: [] };
+    entry.salons.push(s?.name ?? "?");
+    byEmail.set(key, entry);
+  }
+  let mailed = 0;
+  for (const [to, e] of byEmail) {
+    const mail = decisionEmail({
+      locale: e.locale,
+      decision,
+      name: e.name,
+      salonNames: e.salons,
+      reason: decision === "approve" ? null : note || null,
+      siteUrl: cfg.siteUrl,
+    });
+    if (await sendMail(cfg, { to, ...mail, replyTo: cfg.adminEmail })) mailed++;
+  }
+
+  return json({ ok: true, updated: updated.length, mailed, slugs: [...new Set(slugs)] });
+}
+
+// ---------------------------------------------------------------------------
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body: Json;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  try {
+    const cfg = await loadConfig(db);
+    switch (body.action) {
+      case "claim_submit":
+        return await claimSubmit(db, cfg, body);
+      case "claim_verify":
+        return await claimVerify(db, cfg, body);
+      case "exhibitor_submit":
+        return await exhibitorSubmit(db, cfg, body);
+      case "claim_review":
+        return await claimReview(db, cfg, body, req.headers.get("x-agoris-user-jwt"));
+      default:
+        return json({ error: "unknown_action" }, 400);
+    }
+  } catch (err) {
+    console.error("[agoris-mail]", body.action, err);
+    return json({ error: "server_error" }, 500);
+  }
+});

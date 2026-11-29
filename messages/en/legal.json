@@ -44,13 +44,17 @@
       "title": "Data Collected",
       "item1": "Email address: when you create an account, subscribe to a trade show alert, or sign up for our newsletter.",
       "item2": "Editorial preferences: sectors and cities followed, to personalise your alerts.",
-      "item3": "Anonymised technical data: browser type, pages visited (via Google Analytics 4)."
+      "item3": "Anonymised technical data: browser type, pages visited (via Google Analytics 4).",
+      "item4": "Listing claim requests (organizers): name, job title, company, work email and phone, message.",
+      "item5": "Exhibitor requests sent from a trade show listing: company, name, email, optional phone, message."
     },
     "finalites": {
       "title": "Purposes of Processing",
       "item1": "To send you the trade show alerts you have subscribed to.",
       "item2": "To send you our monthly newsletter (only with explicit consent).",
-      "item3": "To improve the service by measuring audience in an aggregated manner."
+      "item3": "To improve the service by measuring audience in an aggregated manner.",
+      "item4": "Checking an organizer's link with their show before handing them the management of the listing.",
+      "item5": "Forwarding to a show's organizer, with your consent, the exhibitor requests that concern them."
     },
     "baseLegale": {
       "title": "Legal Basis",
@@ -58,7 +62,7 @@
     },
     "conservation": {
       "title": "Retention Period",
-      "body": "Account and subscription data is retained for as long as your account is active, and for up to 3 years after your last interaction. Anonymised analytics data is retained for 14 months (Google Analytics settings)."
+      "body": "Account and subscription data is retained for as long as your account is active, and for up to 3 years after your last interaction. Anonymised analytics data is retained for 14 months (Google Analytics settings). Exhibitor requests are automatically deleted 24 months after they are sent."
     },
     "droits": {
       "title": "Your Rights",
@@ -74,7 +78,7 @@
     },
     "partage": {
       "title": "Data Sharing",
-      "body": "Agoris does not sell or rent your data. It may be shared only with our technical sub-processors (Vercel hosting, Supabase database, Google Analytics audience measurement), all of whom are bound by confidentiality and security commitments compliant with the GDPR."
+      "body": "Agoris does not sell or rent your data. It may be shared only with our technical sub-processors (Vercel hosting, Supabase database, Google Analytics audience measurement), all of whom are bound by confidentiality and security commitments compliant with the GDPR. Transactional emails are sent by Brevo. An exhibitor request is forwarded to the organizer of the show concerned, who is the designated recipient at the time it is sent."
     }
   },
   "cookies": {
