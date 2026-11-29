@@ -1,0 +1,805 @@
+{
+  "window": {
+    "start": "2026-10-30",
+    "end": "2026-11-26"
+  },
+  "dataState": "final",
+  "groups": {
+    "treated": {
+      "before": {
+        "clicks": 76,
+        "impressions": 16511,
+        "ctr": 0.004602991944764097,
+        "position": 7.519169038822603
+      },
+      "after": {
+        "clicks": 167,
+        "impressions": 22720,
+        "ctr": 0.007350352112676056,
+        "position": 7.277464788732394
+      },
+      "delta_ctr_pts": 0.27473601679119597,
+      "delta_ctr_rel": 0.5968639964788732,
+      "pages": [
+        {
+          "page": "/salons/smcl",
+          "stratum": "pendant",
+          "end_date": "2026-11-26",
+          "before": {
+            "clicks": 4,
+            "impressions": 1457,
+            "ctr": 0.002745367192862045,
+            "position": 9.471516815374056
+          },
+          "after": {
+            "clicks": 10,
+            "impressions": 1916,
+            "ctr": 0.005219206680584551,
+            "position": 10.43893528183716
+          },
+          "delta_ctr_pts": 0.2473839487722506,
+          "delta_position": 0.9674184664631049,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/congres-francais-psychiatrie",
+          "stratum": "pendant",
+          "end_date": "2026-12-05",
+          "before": {
+            "clicks": 1,
+            "impressions": 626,
+            "ctr": 0.001597444089456869,
+            "position": 6.757188498402556
+          },
+          "after": {
+            "clicks": 9,
+            "impressions": 2443,
+            "ctr": 0.0036839950880065493,
+            "position": 7.118297175603766
+          },
+          "delta_ctr_pts": 0.20865509985496805,
+          "delta_position": 0.3611086772012104,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/paris-sante-femmes",
+          "stratum": "pendant",
+          "end_date": "2026-12-04",
+          "before": {
+            "clicks": 7,
+            "impressions": 851,
+            "ctr": 0.008225616921269096,
+            "position": 7.498237367802585
+          },
+          "after": {
+            "clicks": 11,
+            "impressions": 1057,
+            "ctr": 0.010406811731315043,
+            "position": 7.325449385052034
+          },
+          "delta_ctr_pts": 0.21811948100459477,
+          "delta_position": -0.17278798275055163,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/euronaval-paris",
+          "stratum": "pendant",
+          "end_date": "2026-11-06",
+          "before": {
+            "clicks": 5,
+            "impressions": 869,
+            "ctr": 0.005753739930955121,
+            "position": 10.150747986191025
+          },
+          "after": {
+            "clicks": 41,
+            "impressions": 3153,
+            "ctr": 0.0130034887408817,
+            "position": 6.483983507770377
+          },
+          "delta_ctr_pts": 0.7249748809926579,
+          "delta_position": -3.6667644784206477,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/energaia-montpellier",
+          "stratum": "pendant",
+          "end_date": "2026-12-10",
+          "before": {
+            "clicks": 2,
+            "impressions": 629,
+            "ctr": 0.003179650238473768,
+            "position": 11.70906200317965
+          },
+          "after": {
+            "clicks": 7,
+            "impressions": 352,
+            "ctr": 0.019886363636363636,
+            "position": 21.289772727272727
+          },
+          "delta_ctr_pts": 1.6706713397889867,
+          "delta_position": 9.580710724093077,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/workplace-meetings-cannes",
+          "stratum": "pendant",
+          "end_date": "2026-11-26",
+          "before": {
+            "clicks": 7,
+            "impressions": 797,
+            "ctr": 0.00878293601003764,
+            "position": 6.7214554579673775
+          },
+          "after": {
+            "clicks": 2,
+            "impressions": 344,
+            "ctr": 0.005813953488372093,
+            "position": 9.311046511627907
+          },
+          "delta_ctr_pts": -0.2968982521665548,
+          "delta_position": 2.5895910536605298,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/architect-at-work-nantes",
+          "stratum": "pendant",
+          "end_date": "2026-11-20",
+          "before": {
+            "clicks": 4,
+            "impressions": 572,
+            "ctr": 0.006993006993006993,
+            "position": 7.715034965034965
+          },
+          "after": {
+            "clicks": 4,
+            "impressions": 502,
+            "ctr": 0.00796812749003984,
+            "position": 8.051792828685258
+          },
+          "delta_ctr_pts": 0.09751204970328475,
+          "delta_position": 0.33675786365029303,
+          "conclusive": true
+        },
+        {
+          "page": "/en/salons/jdp-paris",
+          "stratum": "pendant",
+          "end_date": "2026-12-05",
+          "before": {
+            "clicks": 5,
+            "impressions": 762,
+            "ctr": 0.006561679790026247,
+            "position": 5.410761154855643
+          },
+          "after": {
+            "clicks": 11,
+            "impressions": 1071,
+            "ctr": 0.01027077497665733,
+            "position": 5.420168067226891
+          },
+          "delta_ctr_pts": 0.3709095186631083,
+          "delta_position": 0.009406912371248133,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/educatech-expo",
+          "stratum": "pendant",
+          "end_date": "2026-12-04",
+          "before": {
+            "clicks": 2,
+            "impressions": 719,
+            "ctr": 0.0027816411682892906,
+            "position": 6.966620305980529
+          },
+          "after": {
+            "clicks": 8,
+            "impressions": 2246,
+            "ctr": 0.003561887800534283,
+            "position": 6.6892252894033835
+          },
+          "delta_ctr_pts": 0.07802466322449925,
+          "delta_position": -0.27739501657714527,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/viteff",
+          "stratum": "apres",
+          "end_date": "2027-10-14",
+          "before": {
+            "clicks": 4,
+            "impressions": 1053,
+            "ctr": 0.003798670465337132,
+            "position": 8.915479582146249
+          },
+          "after": {
+            "clicks": 0,
+            "impressions": 222,
+            "ctr": 0,
+            "position": 6.108108108108108
+          },
+          "delta_ctr_pts": -0.3798670465337132,
+          "delta_position": -2.807371474038141,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/jfhod",
+          "stratum": "apres",
+          "end_date": "2027-03-14",
+          "before": {
+            "clicks": 4,
+            "impressions": 598,
+            "ctr": 0.006688963210702341,
+            "position": 8.638795986622075
+          },
+          "after": {
+            "clicks": 2,
+            "impressions": 452,
+            "ctr": 0.004424778761061947,
+            "position": 8.696902654867257
+          },
+          "delta_ctr_pts": -0.22641844496403943,
+          "delta_position": 0.05810666824518229,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/rencontres-amrae",
+          "stratum": "apres",
+          "end_date": "2027-02-05",
+          "before": {
+            "clicks": 0,
+            "impressions": 660,
+            "ctr": 0,
+            "position": 8.98030303030303
+          },
+          "after": {
+            "clicks": 5,
+            "impressions": 330,
+            "ctr": 0.015151515151515152,
+            "position": 8.248484848484848
+          },
+          "delta_ctr_pts": 1.5151515151515151,
+          "delta_position": -0.7318181818181824,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/europack-euromanut-lyon",
+          "stratum": "apres",
+          "end_date": "2027-11-18",
+          "before": {
+            "clicks": 4,
+            "impressions": 523,
+            "ctr": 0.0076481835564053535,
+            "position": 8.908221797323137
+          },
+          "after": {
+            "clicks": 2,
+            "impressions": 527,
+            "ctr": 0.003795066413662239,
+            "position": 6.721062618595825
+          },
+          "delta_ctr_pts": -0.38531171427431143,
+          "delta_position": -2.1871591787273115,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/iode",
+          "stratum": "apres",
+          "end_date": "2027-01-28",
+          "before": {
+            "clicks": 7,
+            "impressions": 703,
+            "ctr": 0.00995732574679943,
+            "position": 5.287339971550498
+          },
+          "after": {
+            "clicks": 7,
+            "impressions": 793,
+            "ctr": 0.008827238335435058,
+            "position": 5.346784363177806
+          },
+          "delta_ctr_pts": -0.11300874113643733,
+          "delta_position": 0.059444391627307525,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/cosmetagora-paris",
+          "stratum": "apres",
+          "end_date": "2027-01-13",
+          "before": {
+            "clicks": 1,
+            "impressions": 912,
+            "ctr": 0.0010964912280701754,
+            "position": 6.1589912280701755
+          },
+          "after": {
+            "clicks": 14,
+            "impressions": 984,
+            "ctr": 0.014227642276422764,
+            "position": 6.1971544715447155
+          },
+          "delta_ctr_pts": 1.3131151048352587,
+          "delta_position": 0.03816324347454003,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/cplf",
+          "stratum": "apres",
+          "end_date": "2027-01-31",
+          "before": {
+            "clicks": 10,
+            "impressions": 1881,
+            "ctr": 0.00531632110579479,
+            "position": 6.523657628920787
+          },
+          "after": {
+            "clicks": 20,
+            "impressions": 1742,
+            "ctr": 0.011481056257175661,
+            "position": 7.563719862227325
+          },
+          "delta_ctr_pts": 0.6164735151380871,
+          "delta_position": 1.0400622333065384,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/sofins",
+          "stratum": "apres",
+          "end_date": "2027-04-08",
+          "before": {
+            "clicks": 3,
+            "impressions": 711,
+            "ctr": 0.004219409282700422,
+            "position": 5.710267229254571
+          },
+          "after": {
+            "clicks": 6,
+            "impressions": 529,
+            "ctr": 0.011342155009451797,
+            "position": 6.158790170132325
+          },
+          "delta_ctr_pts": 0.7122745726751375,
+          "delta_position": 0.448522940877754,
+          "conclusive": true
+        },
+        {
+          "page": "/en/salons/museum-connections",
+          "stratum": "apres",
+          "end_date": "2027-01-13",
+          "before": {
+            "clicks": 4,
+            "impressions": 579,
+            "ctr": 0.0069084628670120895,
+            "position": 5.533678756476684
+          },
+          "after": {
+            "clicks": 3,
+            "impressions": 407,
+            "ctr": 0.007371007371007371,
+            "position": 6.444717444717445
+          },
+          "delta_ctr_pts": 0.04625445039952818,
+          "delta_position": 0.9110386882407608,
+          "conclusive": true
+        },
+        {
+          "page": "/en/salons/amwc",
+          "stratum": "apres",
+          "end_date": "2027-04-03",
+          "before": {
+            "clicks": 2,
+            "impressions": 1609,
+            "ctr": 0.001243008079552517,
+            "position": 6.613424487259167
+          },
+          "after": {
+            "clicks": 5,
+            "impressions": 3650,
+            "ctr": 0.0013698630136986301,
+            "position": 6.37041095890411
+          },
+          "delta_ctr_pts": 0.012685493414611313,
+          "delta_position": -0.24301352835505785,
+          "conclusive": true
+        }
+      ]
+    },
+    "control": {
+      "before": {
+        "clicks": 131,
+        "impressions": 22089,
+        "ctr": 0.005930553669247137,
+        "position": 7.584182172121871
+      },
+      "after": {
+        "clicks": 286,
+        "impressions": 39353,
+        "ctr": 0.007267552664345793,
+        "position": 7.409549462556857
+      },
+      "delta_ctr_pts": 0.1336998995098656,
+      "delta_ctr_rel": 0.22544252521171154,
+      "pages": [
+        {
+          "page": "/salons/data-centre-world-paris",
+          "stratum": "pendant",
+          "end_date": "2026-11-19",
+          "before": {
+            "clicks": 8,
+            "impressions": 3229,
+            "ctr": 0.0024775472282440383,
+            "position": 7.2815113038092285
+          },
+          "after": {
+            "clicks": 57,
+            "impressions": 13300,
+            "ctr": 0.004285714285714286,
+            "position": 6.765263157894736
+          },
+          "delta_ctr_pts": 0.18081670574702477,
+          "delta_position": -0.5162481459144921,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/beauty-profs-marseille",
+          "stratum": "pendant",
+          "end_date": "2026-11-15",
+          "before": {
+            "clicks": 20,
+            "impressions": 3101,
+            "ctr": 0.0064495324089003546,
+            "position": 7.863592389551758
+          },
+          "after": {
+            "clicks": 65,
+            "impressions": 7233,
+            "ctr": 0.008986589243743952,
+            "position": 7.714502972487211
+          },
+          "delta_ctr_pts": 0.25370568348435973,
+          "delta_position": -0.14908941706454648,
+          "conclusive": true
+        },
+        {
+          "page": "/en/salons/satis",
+          "stratum": "pendant",
+          "end_date": "2026-11-05",
+          "before": {
+            "clicks": 5,
+            "impressions": 604,
+            "ctr": 0.008278145695364239,
+            "position": 5.526490066225166
+          },
+          "after": {
+            "clicks": 5,
+            "impressions": 408,
+            "ctr": 0.012254901960784314,
+            "position": 6.340686274509804
+          },
+          "delta_ctr_pts": 0.39767562654200744,
+          "delta_position": 0.8141962082846383,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/salon-alpin",
+          "stratum": "pendant",
+          "end_date": "2026-11-12",
+          "before": {
+            "clicks": 10,
+            "impressions": 1332,
+            "ctr": 0.0075075075075075074,
+            "position": 8
+          },
+          "after": {
+            "clicks": 34,
+            "impressions": 2457,
+            "ctr": 0.013838013838013839,
+            "position": 7.743589743589744
+          },
+          "delta_ctr_pts": 0.6330506330506331,
+          "delta_position": -0.2564102564102564,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/congres-francais-urologie",
+          "stratum": "pendant",
+          "end_date": "2026-11-21",
+          "before": {
+            "clicks": 6,
+            "impressions": 909,
+            "ctr": 0.006600660066006601,
+            "position": 7.590759075907591
+          },
+          "after": {
+            "clicks": 35,
+            "impressions": 2438,
+            "ctr": 0.01435602953240361,
+            "position": 7.486464315012305
+          },
+          "delta_ctr_pts": 0.775536946639701,
+          "delta_position": -0.10429476089528578,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/carrefour-pathologie",
+          "stratum": "pendant",
+          "end_date": "2026-11-20",
+          "before": {
+            "clicks": 5,
+            "impressions": 1011,
+            "ctr": 0.004945598417408506,
+            "position": 6.9347181008902075
+          },
+          "after": {
+            "clicks": 8,
+            "impressions": 768,
+            "ctr": 0.010416666666666666,
+            "position": 8.016927083333332
+          },
+          "delta_ctr_pts": 0.547106824925816,
+          "delta_position": 1.0822089824431247,
+          "conclusive": true
+        },
+        {
+          "page": "/en/salons/congres-sofcot",
+          "stratum": "pendant",
+          "end_date": "2026-11-13",
+          "before": {
+            "clicks": 5,
+            "impressions": 561,
+            "ctr": 0.008912655971479501,
+            "position": 6.586452762923352
+          },
+          "after": {
+            "clicks": 9,
+            "impressions": 734,
+            "ctr": 0.01226158038147139,
+            "position": 6.487738419618529
+          },
+          "delta_ctr_pts": 0.3348924409991889,
+          "delta_position": -0.09871434330482298,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/satis",
+          "stratum": "pendant",
+          "end_date": "2026-11-05",
+          "before": {
+            "clicks": 2,
+            "impressions": 733,
+            "ctr": 0.002728512960436562,
+            "position": 7.276944065484311
+          },
+          "after": {
+            "clicks": 11,
+            "impressions": 1039,
+            "ctr": 0.010587102983638113,
+            "position": 7.092396535129932
+          },
+          "delta_ctr_pts": 0.785859002320155,
+          "delta_position": -0.18454753035437843,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/jdp-paris",
+          "stratum": "pendant",
+          "end_date": "2026-12-05",
+          "before": {
+            "clicks": 7,
+            "impressions": 1469,
+            "ctr": 0.004765146358066712,
+            "position": 7.0864533696392105
+          },
+          "after": {
+            "clicks": 9,
+            "impressions": 2791,
+            "ctr": 0.0032246506628448583,
+            "position": 7.2024364027230385
+          },
+          "delta_ctr_pts": -0.15404956952218538,
+          "delta_position": 0.11598303308382807,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/congres-sfd",
+          "stratum": "apres",
+          "end_date": "2027-04-02",
+          "before": {
+            "clicks": 30,
+            "impressions": 3146,
+            "ctr": 0.009535918626827717,
+            "position": 6.9475524475524475
+          },
+          "after": {
+            "clicks": 13,
+            "impressions": 2657,
+            "ctr": 0.004892736168611215,
+            "position": 7.748964998118178
+          },
+          "delta_ctr_pts": -0.4643182458216502,
+          "delta_position": 0.8014125505657308,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/euroforest",
+          "stratum": "apres",
+          "end_date": "2027-06-19",
+          "before": {
+            "clicks": 9,
+            "impressions": 944,
+            "ctr": 0.009533898305084746,
+            "position": 9.110169491525424
+          },
+          "after": {
+            "clicks": 5,
+            "impressions": 382,
+            "ctr": 0.013089005235602094,
+            "position": 9.848167539267015
+          },
+          "delta_ctr_pts": 0.35551069305173477,
+          "delta_position": 0.7379980477415913,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/congres-des-audioprothesistes",
+          "stratum": "apres",
+          "end_date": "2027-03-12",
+          "before": {
+            "clicks": 5,
+            "impressions": 573,
+            "ctr": 0.008726003490401396,
+            "position": 6.268760907504363
+          },
+          "after": {
+            "clicks": 0,
+            "impressions": 511,
+            "ctr": 0,
+            "position": 7.391389432485323
+          },
+          "delta_ctr_pts": -0.8726003490401396,
+          "delta_position": 1.1226285249809607,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/devoxx-france",
+          "stratum": "apres",
+          "end_date": "2027-04-09",
+          "before": {
+            "clicks": 3,
+            "impressions": 722,
+            "ctr": 0.004155124653739612,
+            "position": 7.295013850415512
+          },
+          "after": {
+            "clicks": 2,
+            "impressions": 833,
+            "ctr": 0.0024009603841536613,
+            "position": 7.779111644657863
+          },
+          "delta_ctr_pts": -0.1754164269585951,
+          "delta_position": 0.4840977942423512,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/sival-angers",
+          "stratum": "apres",
+          "end_date": "2027-01-14",
+          "before": {
+            "clicks": 2,
+            "impressions": 571,
+            "ctr": 0.0035026269702276708,
+            "position": 8.577933450087565
+          },
+          "after": {
+            "clicks": 7,
+            "impressions": 694,
+            "ctr": 0.010086455331412104,
+            "position": 8.429394812680115
+          },
+          "delta_ctr_pts": 0.6583828361184433,
+          "delta_position": -0.14853863740744977,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/innovagri",
+          "stratum": "apres",
+          "end_date": "2027-06-03",
+          "before": {
+            "clicks": 6,
+            "impressions": 623,
+            "ctr": 0.009630818619582664,
+            "position": 9.426966292134832
+          },
+          "after": {
+            "clicks": 3,
+            "impressions": 926,
+            "ctr": 0.0032397408207343412,
+            "position": 10.352051835853132
+          },
+          "delta_ctr_pts": -0.6391077798848322,
+          "delta_position": 0.9250855437182999,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/ces-las-vegas",
+          "stratum": "apres",
+          "end_date": "2027-01-09",
+          "before": {
+            "clicks": 2,
+            "impressions": 525,
+            "ctr": 0.0038095238095238095,
+            "position": 11.876190476190477
+          },
+          "after": {
+            "clicks": 3,
+            "impressions": 439,
+            "ctr": 0.00683371298405467,
+            "position": 9.428246013667426
+          },
+          "delta_ctr_pts": 0.302418917453086,
+          "delta_position": -2.4479444625230506,
+          "conclusive": false
+        },
+        {
+          "page": "/salons/salon-des-vins-de-loire",
+          "stratum": "apres",
+          "end_date": "2027-02-02",
+          "before": {
+            "clicks": 2,
+            "impressions": 862,
+            "ctr": 0.002320185614849188,
+            "position": 7.327146171693736
+          },
+          "after": {
+            "clicks": 5,
+            "impressions": 679,
+            "ctr": 0.007363770250368188,
+            "position": 7.505154639175258
+          },
+          "delta_ctr_pts": 0.5043584635519001,
+          "delta_position": 0.1780084674815221,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/europropre",
+          "stratum": "apres",
+          "end_date": "2027-03-18",
+          "before": {
+            "clicks": 4,
+            "impressions": 591,
+            "ctr": 0.00676818950930626,
+            "position": 9.558375634517766
+          },
+          "after": {
+            "clicks": 3,
+            "impressions": 477,
+            "ctr": 0.006289308176100629,
+            "position": 9.067085953878406
+          },
+          "delta_ctr_pts": -0.0478881333205631,
+          "delta_position": -0.49128968063936007,
+          "conclusive": true
+        },
+        {
+          "page": "/salons/exphotel-bordeaux",
+          "stratum": "apres",
+          "end_date": "2027-11-23",
+          "before": {
+            "clicks": 0,
+            "impressions": 583,
+            "ctr": 0,
+            "position": 6.8593481989708405
+          },
+          "after": {
+            "clicks": 12,
+            "impressions": 587,
+            "ctr": 0.020442930153321975,
+            "position": 6.732538330494037
+          },
+          "delta_ctr_pts": 2.0442930153321974,
+          "delta_position": -0.1268098684768031,
+          "conclusive": true
+        }
+      ]
+    }
+  }
+}
