@@ -31,5 +31,8 @@ Revendication de fiche salon par les organisateurs. Plan v2 validé par Julien l
 - Non testé : la modération via l'UI admin (il faut la session de Julien), à faire en recette.
 - Les scanners de liens (Outlook Safe Links) peuvent « cliquer » le lien de confirmation. Ça prouve la remise dans la boîte, pas un clic humain ; acceptable, la validation reste humaine.
 
+## Livraison
+- PR #216 mergée le 2026-11-29 (squash 2d1d3a6), déploiement Vercel `success`, vérifications prod dans `checks.md`.
+
 ## Prochaine action
-Build vert, puis commit, PR, CI, merge, vérification prod (F1 à F11) et checks.md.
+Recette de Julien : valider une demande de test depuis /admin/revendications (critère F4, seul point non testé), puis fixer le délai de traitement à afficher.
