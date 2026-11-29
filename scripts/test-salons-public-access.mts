@@ -36,7 +36,7 @@ check(!view.error && (view.data ?? []).length === 3, "vue salons_ordered lisible
 
 // Données personnelles (migration 20261003020000) : rien de lisible en anon.
 // + revendication de fiche (migration 20261130000000).
-for (const table of ["alerts", "quotes", "reports", "contact_messages", "salon_claims", "exhibitor_requests"]) {
+for (const table of ["alerts", "quotes", "reports", "contact_messages", "salon_claims", "exhibitor_requests", "contact_emails"]) {
   const r = await anon.from(table as never).select("id").limit(1);
   check(!!r.error || (r.data ?? []).length === 0, `${table} : aucune ligne lisible par anon`);
 }
