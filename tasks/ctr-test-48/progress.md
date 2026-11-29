@@ -44,6 +44,7 @@ Test de CTR mesurable sur les fiches très vues mais peu cliquées (impr. >= 500
 - 2026-10-29 : contrôle HTML de prod (www.agoris.io) : `<title>` et meta description conformes à `titres.json` sur 19/19 pages traitées ; témoin congres-sfd inchangé.
 
 - 2026-11-29 : mesure J+28 (`scripts/diag-ctr-test-48-mesure.ts`, GSC final 28/28 jours, `mesure-2026-10-30_2026-11-26.json`, synthèse `mesure-j28.md`). Traités 0,46 % → 0,74 % (+0,27 pt, +59,7 %), témoins 0,59 % → 0,73 % (+0,13 pt, +22,5 %). **Verdict : nouveaux titres gardés.** 6 pages non concluantes (D5). Retour à l'ancien titre proposé pour jfhod et iode (baisses de l'ordre du bruit), non appliqué, en attente de Julien. Gel des 38 pages levé, sauf jfhod et iode.
+- 2026-11-29 : Julien refuse le retour à l'ancien titre pour jfhod et iode (« Non, garder »). Nouveaux titres gardés sur les 19 pages, gel levé sur les 38. Test clos.
 
 ## Constat du diagnostic
 
@@ -59,4 +60,4 @@ Ces pages sont vues sur des requêtes de marque où le site officiel est en têt
 
 ## Prochaine action
 
-Julien : valider ou refuser le retour à l'ancien titre pour jfhod et iode (`mesure-j28.md`, valeurs dans le bloc ROLLBACK de la migration 20261029000000).
+Aucune : test clos. Rappel hors test : le tarif « 490 € jusqu'au 21 févr. » du titre JFHOD expire pendant l'édition 2027 et devra être retiré à cette date.
