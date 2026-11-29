@@ -21,7 +21,7 @@ import { createClient } from "@supabase/supabase-js";
 const COLUMNS: Record<string, string[]> = {
   provider_hubs: ["h1", "h1_en", "seo_title", "seo_title_en", "seo_description", "seo_description_en", "editorial_mdx", "editorial_mdx_en"],
   venues: ["description", "description_en", "seo_title_en", "seo_description_en", "editorial_mdx", "editorial_mdx_en"],
-  salons: ["seo_title", "seo_title_en", "seo_description", "seo_description_en"],
+  salons: ["seo_title", "seo_title_en", "seo_description", "seo_description_en", "name", "description", "description_en"],
   sectors: ["description", "description_en", "editorial_mdx", "editorial_mdx_en"],
 };
 const BASE_COMPONENTS = ["HistoryTable", "BudgetTable", "DataMissing"];
