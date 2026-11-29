@@ -287,3 +287,13 @@ Analyse GSC + GA4 (28 j au 2026-11-09 contre les 28 j précédents) : sessions G
 - [x] Shortlist 7 PUBLIÉE le 2026-11-13 (tasks/cohorte-trafic-shortlist-7.md, reprise tasks/cohorte-sl7/progress.md) : 16 fiches, writer Opus, pass-1 et pass-2 Sonnet, EN, check --en à 0 ; insérées en draft puis publiées, 4 lieux créés (station-f, palais-des-sports-robert-charpentier-issy, artois-expo, port-la-napoule), IndexNow 32 URLs, 32 URLs FR et EN en 200 en prod. Liens croisés RR37 (scripts/diag-crosslinks-apply.ts, handoff/cohorte-trafic/crosslinks-sl7) : ipem-wealth et ipem-global, ibs-paris et techsolutions (mêmes dates, même parc, sans association affirmée). RESTE : Request Indexing GSC des 16 ; datacloud-global-congress, prix des pass datés du 12/11/2026 à relire après le 11/12/2026 ; techsolutions, jours de semaine faux sur le site officiel (D24bis f).
 - [ ] Request Indexing des fiches refaites les 11-12 nov. restantes et du lot infos pratiques, par paquets de 10.
 
+
+## Revendication de fiche, hors périmètre v1 (`tasks/revendication-fiche/plan.md`, 2026-11-29)
+
+- [ ] Délai de traitement à promettre aux organisateurs : à fixer par Julien, puis à ajouter sur /organisateurs et dans l'e-mail de confirmation (aucun délai affiché en v1).
+- [ ] Rebrancher les 4 formulaires passés en mailto le 2026-06-03 (contact, signalement, avis, devis) sur l'Edge Function `agoris-mail` : la clé Brevo de Vercel est désactivée, l'envoi marche désormais depuis Supabase.
+- [ ] Remplacer `BREVO_API_KEY` dans `.env.local` par la clé du compte de Julien (refusé à Claude par le classifieur de permissions le 2026-11-29).
+- [ ] Purge des demandes de revendication refusées ou révoquées après 3 ans (la purge automatique ne couvre que exhibitor_requests à 24 mois).
+- [ ] Espace organisateur, corrections structurées, Premium : à décider sur les chiffres GA4 (claim_cta_click, claim_submit, exhibit_intent_click, exhibitor_request_submit).
+- [ ] Compteur « revendications à traiter » sur le dashboard admin (l'e-mail admin suffit en v1).
+- [ ] Révoquer le jeton Supabase et régénérer la clé Brevo passés dans la conversation du 2026-11-29, puis mettre Vault à jour (`brevo_api_key`).

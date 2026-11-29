@@ -12,7 +12,7 @@
  * sa migration (GRANT SELECT (col) ON public.salons TO anon, authenticated).
  */
 export const SALON_PUBLIC_COLUMNS =
-  "id, slug, name, edition_year, description, start_date, end_date, city, venue, venue_lat, venue_lng, country, website_url, organizer_name, organizer_email, frequency, estimated_exhibitors, estimated_visitors, is_premium, status, logo_url, cover_image_url, seo_title, seo_description, created_at, updated_at, venue_id, is_locked, source_url, last_scraped_at, is_agoris_certified, co_organizer_name, edition_number, last_human_check_at, last_ia_update_at, editorial_mdx, editorial_updated_at, category, category_to_confirm, dates_confirmed, description_en, editorial_mdx_en, seo_title_en, seo_description_en";
+  "id, slug, name, edition_year, description, start_date, end_date, city, venue, venue_lat, venue_lng, country, website_url, organizer_name, organizer_email, frequency, estimated_exhibitors, estimated_visitors, is_premium, status, logo_url, cover_image_url, seo_title, seo_description, created_at, updated_at, venue_id, is_locked, source_url, last_scraped_at, is_agoris_certified, co_organizer_name, edition_number, last_human_check_at, last_ia_update_at, editorial_mdx, editorial_updated_at, category, category_to_confirm, dates_confirmed, description_en, editorial_mdx_en, seo_title_en, seo_description_en, is_claimed";
 
 export const SALON_INTERNAL_COLUMNS = ["notes_internes", "scraper_conflicts", "locked_fields", "alert_flag"] as const;
 

@@ -131,5 +131,33 @@
     "emailLabel": "Écrire à hello@agoris.io",
     "emailSubject": "[Agoris] Signaler une erreur sur le salon: {slug}",
     "legacyTrigger": "Une information incorrecte ? Signaler une erreur"
+  },
+  "organizer": {
+    "managedBadge": "Fiche gérée par l'organisateur",
+    "exhibitTitle": "Exposer à ce salon",
+    "exhibitBodyClaimed": "L'organisateur gère cette fiche : envoyez-lui votre demande, il vous répond directement.",
+    "exhibitBodyUnclaimed": "Les inscriptions exposants se font auprès de l'organisateur, sur le site officiel du salon.",
+    "exhibitCta": "Demander à exposer",
+    "exhibitCtaOfficial": "Exposer : site officiel",
+    "claimQuestion": "Vous organisez ce salon ?",
+    "claimLink": "Revendiquez la fiche",
+    "joinLink": "Rejoignez la gestion de la fiche",
+    "formTitle": "Demander à exposer",
+    "formDescription": "Votre demande est transmise par e-mail à l'organisateur de {name}, qui vous répond directement.",
+    "company": "Société",
+    "contact": "Nom et prénom",
+    "email": "E-mail professionnel",
+    "phone": "Téléphone (facultatif)",
+    "message": "Votre demande",
+    "messagePlaceholder": "Activité, surface souhaitée, questions sur l'édition...",
+    "consent": "J'accepte que ces informations soient transmises à l'organisateur de {name} pour qu'il me réponde.",
+    "privacyLink": "Politique de confidentialité",
+    "submit": "Envoyer à l'organisateur",
+    "submitting": "Envoi en cours",
+    "successTitle": "Demande envoyée",
+    "successBody": "L'organisateur a reçu votre demande et vous répondra directement par e-mail.",
+    "errorInvalid": "Merci de remplir les champs obligatoires et de cocher la case de consentement.",
+    "errorRateLimited": "Trop de demandes en peu de temps. Réessayez plus tard.",
+    "errorGeneric": "La demande n'a pas pu être envoyée. Réessayez dans quelques minutes."
   }
 }

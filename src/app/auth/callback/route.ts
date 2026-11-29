@@ -4,7 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  // Chemin interne uniquement : refuse « //domaine » et « @domaine », qui
+  // feraient sortir la redirection du site (redirection ouverte).
+  const rawNext = searchParams.get("next") ?? "/";
+  const next = /^\/(?![/\\@])/.test(rawNext) ? rawNext : "/";
 
   if (code) {
     const supabase = await createClient();

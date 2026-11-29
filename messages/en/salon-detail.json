@@ -131,5 +131,33 @@
     "emailLabel": "Write to hello@agoris.io",
     "emailSubject": "[Agoris] Report an error on trade show: {slug}",
     "legacyTrigger": "Incorrect information? Report an error"
+  },
+  "organizer": {
+    "managedBadge": "Managed by the organizer",
+    "exhibitTitle": "Exhibit at this show",
+    "exhibitBodyClaimed": "The organizer manages this listing: send them your request, they reply to you directly.",
+    "exhibitBodyUnclaimed": "Exhibitor registration is handled by the organizer, on the show's official website.",
+    "exhibitCta": "Request to exhibit",
+    "exhibitCtaOfficial": "Exhibit: official website",
+    "claimQuestion": "Do you organize this show?",
+    "claimLink": "Claim the listing",
+    "joinLink": "Join the listing's management",
+    "formTitle": "Request to exhibit",
+    "formDescription": "Your request is emailed to the organizer of {name}, who replies to you directly.",
+    "company": "Company",
+    "contact": "Full name",
+    "email": "Work email",
+    "phone": "Phone (optional)",
+    "message": "Your request",
+    "messagePlaceholder": "Business, desired space, questions about the edition...",
+    "consent": "I agree that this information is forwarded to the organizer of {name} so that they can reply to me.",
+    "privacyLink": "Privacy policy",
+    "submit": "Send to the organizer",
+    "submitting": "Sending",
+    "successTitle": "Request sent",
+    "successBody": "The organizer has received your request and will reply to you directly by email.",
+    "errorInvalid": "Please fill in the required fields and tick the consent box.",
+    "errorRateLimited": "Too many requests in a short time. Please try again later.",
+    "errorGeneric": "The request could not be sent. Please try again in a few minutes."
   }
 }

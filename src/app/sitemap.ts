@@ -229,7 +229,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Pages annexes indexables (contact + légal) : priorité basse mais
   // présentes dans le sitemap pour un signal d'exhaustivité propre.
-  for (const path of ["/contact", "/mentions", "/confidentialite", "/cookies"]) {
+  for (const path of ["/contact", "/organisateurs", "/mentions", "/confidentialite", "/cookies"]) {
     entries.push(
       ...entry(path, {
         lastModified: now,

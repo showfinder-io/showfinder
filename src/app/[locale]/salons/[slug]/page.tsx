@@ -22,6 +22,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { AgorisCertifiedBadge } from "@/components/agoris-certified-badge";
 import { SalonOutboundLink } from "@/components/salon-outbound-link";
+import { SalonOrganizerBlock } from "@/components/salon-organizer-block";
 import { getSalonContent } from "@/lib/salon-content";
 import { formatEditorialMonthLocale } from "@/lib/sector-content";
 import { compileMdxContentSafe } from "@/lib/mdx";
@@ -423,6 +424,16 @@ export default async function SalonPage({ params }: Props) {
         </dl>
 
       </section>
+
+      {/* 3 bis. EXPOSER + REVENDICATION : demande d'exposant transmise à
+            l'organisateur si la fiche est revendiquée, sinon lien mesuré vers
+            le site officiel ; lien « Vous organisez ce salon ? » partout. */}
+      <SalonOrganizerBlock
+        slug={slug}
+        name={salon.name}
+        websiteUrl={salon.website_url}
+        isClaimed={salon.is_claimed === true}
+      />
 
       {/* 4. BLOC VISUEL — photo réelle scrapable affichée en object-contain
             sur fond sable (letterbox/pillarbox) pour préserver l'homothétie

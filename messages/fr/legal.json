@@ -44,13 +44,17 @@
       "title": "Données collectées",
       "item1": "Adresse email : lorsque vous créez un compte, vous inscrivez à une alerte salon ou à notre newsletter.",
       "item2": "Préférences éditoriales : secteurs et villes suivis, pour personnaliser vos alertes.",
-      "item3": "Données techniques anonymisées : type de navigateur, pages consultées (via Google Analytics 4)."
+      "item3": "Données techniques anonymisées : type de navigateur, pages consultées (via Google Analytics 4).",
+      "item4": "Demandes de revendication de fiche (organisateurs) : nom, fonction, société, e-mail et téléphone professionnels, message.",
+      "item5": "Demandes d'exposants envoyées depuis une fiche salon : société, nom, e-mail, téléphone facultatif, message."
     },
     "finalites": {
       "title": "Finalités du traitement",
       "item1": "Vous envoyer les alertes salons auxquelles vous êtes inscrit.",
       "item2": "Vous adresser notre newsletter mensuelle (uniquement avec consentement explicite).",
-      "item3": "Améliorer le service en mesurant l'audience de manière agrégée."
+      "item3": "Améliorer le service en mesurant l'audience de manière agrégée.",
+      "item4": "Vérifier le lien d'un organisateur avec son salon avant de lui confier la gestion de la fiche.",
+      "item5": "Transmettre à l'organisateur d'un salon, avec votre consentement, les demandes d'exposants qui le concernent."
     },
     "baseLegale": {
       "title": "Base légale",
@@ -58,7 +62,7 @@
     },
     "conservation": {
       "title": "Durée de conservation",
-      "body": "Les données de compte et d'abonnement sont conservées tant que votre compte est actif, et jusqu'à 3 ans après votre dernière interaction. Les données analytiques anonymisées sont conservées 14 mois (paramétrage Google Analytics)."
+      "body": "Les données de compte et d'abonnement sont conservées tant que votre compte est actif, et jusqu'à 3 ans après votre dernière interaction. Les données analytiques anonymisées sont conservées 14 mois (paramétrage Google Analytics). Les demandes d'exposants sont supprimées automatiquement 24 mois après leur envoi."
     },
     "droits": {
       "title": "Vos droits",
@@ -74,7 +78,7 @@
     },
     "partage": {
       "title": "Partage des données",
-      "body": "Agoris ne vend ni ne loue vos données. Elles peuvent être transmises uniquement à nos sous-traitants techniques (hébergement Vercel, base de données Supabase, mesure d'audience Google Analytics), tous soumis à des engagements de confidentialité et de sécurité conformes au RGPD."
+      "body": "Agoris ne vend ni ne loue vos données. Elles peuvent être transmises uniquement à nos sous-traitants techniques (hébergement Vercel, base de données Supabase, mesure d'audience Google Analytics), tous soumis à des engagements de confidentialité et de sécurité conformes au RGPD. Les e-mails transactionnels sont envoyés par Brevo. Une demande d'exposant est transmise à l'organisateur du salon concerné, qui en est le destinataire désigné au moment de l'envoi."
     }
   },
   "cookies": {

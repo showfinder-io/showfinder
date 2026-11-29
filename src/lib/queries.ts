@@ -45,6 +45,8 @@ export type SalonRow = {
   category_to_confirm?: boolean;
   dates_confirmed?: boolean;
   is_agoris_certified?: boolean;
+  // Ajouté par migration 20261130000000 (revendication de fiche)
+  is_claimed?: boolean;
   // Ajouté par migration 20260531200000 (separation orga / co-orga)
   co_organizer_name?: string | null;
   // Ajouté par migration 20260601400000 (numero d'edition humain)
@@ -573,6 +575,24 @@ export async function getAllOrganizerSlugs(): Promise<string[]> {
  * Retourne le nom d'organisateur affichable + la liste des salons.
  * Null si aucun salon ne correspond au slug.
  */
+/**
+ * Autres salons publiés d'un même organisateur (formulaire de revendication :
+ * un organisateur peut revendiquer plusieurs fiches en une demande).
+ */
+export async function getOtherSalonsOfOrganizer(organizerName: string, excludeSlug: string) {
+  const supabase = createStaticClient();
+  const { data, error } = await supabase
+    .from("salons")
+    .select("slug, name, edition_year")
+    .eq("status", "published")
+    .eq("organizer_name", organizerName)
+    .neq("slug", excludeSlug)
+    .order("name")
+    .limit(50);
+  if (error) throw error;
+  return (data ?? []).map((s) => ({ slug: s.slug, name: s.name, editionYear: s.edition_year }));
+}
+
 export async function getSalonsByOrganizer(slug: string) {
   const supabase = createStaticClient();
   const { data, error } = await supabase

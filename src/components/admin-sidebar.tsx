@@ -11,6 +11,7 @@ const navItems = [
   { href: "/admin/venues", label: "Venues" },
   { href: "/admin/secteurs", label: "Secteurs" },
   { href: "/admin/prestataires", label: "Prestataires" },
+  { href: "/admin/revendications", label: "Revendications" },
   { href: "/admin/reports", label: "Signalements" },
   { href: "/admin/avis", label: "Avis" },
   { href: "/admin/alertes", label: "Alertes" },

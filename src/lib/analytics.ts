@@ -37,6 +37,11 @@ export type AgorisEvent =
   | "quote_request_submit"
   | "contact_form_submit"
   | "review_submit"
+  // Revendication de fiche et intention exposant
+  | "claim_cta_click"
+  | "claim_submit"
+  | "exhibit_intent_click"
+  | "exhibitor_request_submit"
   // Auth
   | "signup_attempt"
   | "login_attempt";
