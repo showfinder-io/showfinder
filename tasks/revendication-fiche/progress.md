@@ -34,5 +34,8 @@ Revendication de fiche salon par les organisateurs. Plan v2 validé par Julien l
 ## Livraison
 - PR #216 mergée le 2026-11-29 (squash 2d1d3a6), déploiement Vercel `success`, vérifications prod dans `checks.md`.
 
+## Recette
+- 2026-11-29 : recette faite par Claude en prod (valider, révoquer, demande d'exposant depuis la fiche, régénération FR et EN). Voir checks.md, F4. Décision Julien : aucun délai de traitement affiché pour l'instant.
+
 ## Prochaine action
-Recette de Julien : valider une demande de test depuis /admin/revendications (critère F4, seul point non testé), puis fixer le délai de traitement à afficher.
+Aucune sur ce chantier. Suites dans tasks/todo.md (formulaires mailto, rotation des secrets).

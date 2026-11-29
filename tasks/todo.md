@@ -290,7 +290,6 @@ Analyse GSC + GA4 (28 j au 2026-11-09 contre les 28 j précédents) : sessions G
 
 ## Revendication de fiche, hors périmètre v1 (`tasks/revendication-fiche/plan.md`, 2026-11-29)
 
-- [ ] Délai de traitement à promettre aux organisateurs : à fixer par Julien, puis à ajouter sur /organisateurs et dans l'e-mail de confirmation (aucun délai affiché en v1).
 - [ ] Rebrancher les 4 formulaires passés en mailto le 2026-06-03 (contact, signalement, avis, devis) sur l'Edge Function `agoris-mail` : la clé Brevo de Vercel est désactivée, l'envoi marche désormais depuis Supabase.
 - [ ] Remplacer `BREVO_API_KEY` dans `.env.local` par la clé du compte de Julien (refusé à Claude par le classifieur de permissions le 2026-11-29).
 - [ ] Purge des demandes de revendication refusées ou révoquées après 3 ans (la purge automatique ne couvre que exhibitor_requests à 24 mois).
