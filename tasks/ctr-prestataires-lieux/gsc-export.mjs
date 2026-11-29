@@ -8,7 +8,8 @@ const OUT = process.argv[2];
 const r = await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:creds.client_id,client_secret:creds.client_secret,refresh_token:tok.refresh_token,grant_type:"refresh_token"})});
 const at = (await r.json()).access_token;
 const SITE = encodeURIComponent("sc-domain:agoris.io");
-async function q(dimensions, filters, startDate="2026-09-30", endDate="2026-10-27") {
+// Dates optionnelles en 2e et 3e argument (défaut : fenêtre de référence)
+async function q(dimensions, filters, startDate=process.argv[3] ?? "2026-09-30", endDate=process.argv[4] ?? "2026-10-27") {
   let all=[], startRow=0;
   for(;;){
     const body={startDate,endDate,dimensions,rowLimit:25000,startRow,dataState:"final"};

@@ -64,4 +64,4 @@ Non-critères : pas d'obligation de résultat sur la position (mesurée à J+28,
 
 ## Prochaine action
 
-Mesure K6 le 2026-11-30 (file K4 vidée le 2026-11-01).
+Mesure K6 faite le 2026-11-29 : `mesure-j28.md`. Chantier clos.
