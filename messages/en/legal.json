@@ -46,7 +46,8 @@
       "item2": "Editorial preferences: sectors and cities followed, to personalise your alerts.",
       "item3": "Anonymised technical data: browser type, pages visited (via Google Analytics 4).",
       "item4": "Listing claim requests (organizers): name, job title, company, work email and phone, message.",
-      "item5": "Exhibitor requests sent from a trade show listing: company, name, email, optional phone, message."
+      "item5": "Exhibitor requests sent from a trade show listing: company, name, email, optional phone, message.",
+      "item6": "Contact messages, error reports and quote requests: name, email, company, optional phone, message."
     },
     "finalites": {
       "title": "Purposes of Processing",
@@ -54,7 +55,8 @@
       "item2": "To send you our monthly newsletter (only with explicit consent).",
       "item3": "To improve the service by measuring audience in an aggregated manner.",
       "item4": "Checking an organizer's link with their show before handing them the management of the listing.",
-      "item5": "Forwarding to a show's organizer, with your consent, the exhibitor requests that concern them."
+      "item5": "Forwarding to a show's organizer, with your consent, the exhibitor requests that concern them.",
+      "item6": "Replying to your messages, checking reported errors and forwarding your quote requests to the supplier concerned, with your consent."
     },
     "baseLegale": {
       "title": "Legal Basis",

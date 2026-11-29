@@ -229,3 +229,94 @@ ${details}
         ),
       };
 }
+
+// ---------------------------------------------------------------------------
+// Formulaires publics rebranchés le 2026-11-29 (contact, signalement, devis)
+// ---------------------------------------------------------------------------
+
+function quoteBlock(text: string): string {
+  return `<blockquote style="border-left:3px solid #ccc;padding-left:12px;margin:8px 0;white-space:pre-wrap;">${escapeHtml(text)}</blockquote>`;
+}
+
+export function adminContactEmail(p: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  locale: Locale;
+}): { subject: string; html: string } {
+  return {
+    subject: `[Agoris] Contact : ${p.subject}`,
+    html: layout(
+      `<p><strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.email)}) a écrit depuis la page contact (${p.locale.toUpperCase()}).</p>
+<p>Objet : ${escapeHtml(p.subject)}</p>${quoteBlock(p.message)}
+<p style="font-size:13px;">Répondez à cet e-mail pour lui répondre directement.</p>`,
+      "Notification interne Agoris."
+    ),
+  };
+}
+
+export function adminReportEmail(p: {
+  siteUrl: string;
+  salonName: string;
+  salonSlug: string;
+  field: string;
+  correction: string;
+  email: string | null;
+}): { subject: string; html: string } {
+  return {
+    subject: `[Agoris] Signalement sur ${p.salonName} (${p.field})`,
+    html: layout(
+      `<p>Signalement sur <a href="${escapeHtml(`${p.siteUrl}/salons/${p.salonSlug}`)}">${escapeHtml(p.salonName)}</a>.</p>
+<p>Champ concerné : <strong>${escapeHtml(p.field)}</strong></p>${quoteBlock(p.correction)}
+<p>${p.email ? `Contributeur : ${escapeHtml(p.email)} (répondez à cet e-mail pour lui écrire).` : "Aucune adresse laissée."}</p>
+<p style="font-size:13px;">Toute correction de date ou de lieu passe par la vérification habituelle avant publication.</p>`,
+      "Notification interne Agoris."
+    ),
+  };
+}
+
+export function providerQuoteEmail(p: {
+  providerName: string;
+  company: string;
+  contact: string;
+  email: string;
+  phone: string | null;
+  salonName: string | null;
+  message: string;
+}): { subject: string; html: string } {
+  return {
+    subject: `Demande de devis via Agoris : ${p.company}`,
+    html: layout(
+      `<p>Bonjour,</p>
+<p>Une entreprise a demandé un devis à <strong>${escapeHtml(p.providerName)}</strong> depuis votre fiche sur Agoris, l'annuaire des salons professionnels.</p>
+<p><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}${p.salonName ? `<br>Salon concerné : ${escapeHtml(p.salonName)}` : ""}</p>
+${quoteBlock(p.message)}
+<p>Répondez à cet e-mail pour lui répondre directement : votre réponse part chez le demandeur, pas chez Agoris.</p>`,
+      FOOTER.fr
+    ),
+  };
+}
+
+export function adminQuoteFallbackEmail(p: {
+  siteUrl: string;
+  providerName: string;
+  providerSlug: string;
+  company: string;
+  contact: string;
+  email: string;
+  phone: string | null;
+  salonName: string | null;
+  message: string;
+}): { subject: string; html: string } {
+  return {
+    subject: `[Agoris] Devis à relayer : ${p.providerName}`,
+    html: layout(
+      `<p><strong>Ce prestataire n'a pas d'adresse e-mail en base</strong> : la demande vous arrive pour la relayer.</p>
+<p>Prestataire : <a href="${escapeHtml(`${p.siteUrl}/prestataires/${p.providerSlug}`)}">${escapeHtml(p.providerName)}</a></p>
+<p><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}${p.salonName ? `<br>Salon concerné : ${escapeHtml(p.salonName)}` : ""}</p>
+${quoteBlock(p.message)}`,
+      "Notification interne Agoris."
+    ),
+  };
+}

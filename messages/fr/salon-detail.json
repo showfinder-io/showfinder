@@ -127,10 +127,28 @@
   "report": {
     "title": "Signaler une erreur",
     "description": "Aidez-nous à maintenir des informations fiables sur les salons.",
-    "body": "Décrivez-nous l'erreur (date, lieu, site web, description, chiffres, autre) ainsi que la bonne information. Nous vérifierons et corrigerons la fiche dans les plus brefs délais.",
-    "emailLabel": "Écrire à hello@agoris.io",
-    "emailSubject": "[Agoris] Signaler une erreur sur le salon: {slug}",
-    "legacyTrigger": "Une information incorrecte ? Signaler une erreur"
+    "legacyTrigger": "Une information incorrecte ? Signaler une erreur",
+    "field": "Information concernée",
+    "fieldPlaceholder": "Choisir",
+    "fields": {
+      "dates": "Dates",
+      "lieu": "Lieu",
+      "site_web": "Site web",
+      "description": "Description",
+      "chiffres": "Nombre d'exposants ou de visiteurs",
+      "autre": "Autre"
+    },
+    "correction": "La bonne information",
+    "correctionPlaceholder": "Indiquez la correction et, si possible, sa source (site officiel, communiqué).",
+    "email": "Votre e-mail (facultatif)",
+    "emailHint": "Pour que nous puissions vous écrire si besoin.",
+    "submit": "Envoyer le signalement",
+    "submitting": "Envoi en cours",
+    "successTitle": "Signalement envoyé",
+    "successBody": "Merci. Notre équipe vérifie l'information avant de corriger la fiche.",
+    "error_invalid": "Choisissez l'information concernée et décrivez la correction (adresse e-mail valide si renseignée).",
+    "error_rate_limited": "Trop de signalements en peu de temps. Réessayez plus tard.",
+    "error_generic": "Le signalement n'a pas pu être envoyé. Réessayez dans quelques minutes."
   },
   "organizer": {
     "managedBadge": "Fiche gérée par l'organisateur",

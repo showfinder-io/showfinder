@@ -1,50 +1,28 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { callAgorisMail } from "@/lib/agoris-mail";
 
+// Demande de devis : transmise au prestataire s'il a une adresse, sinon à l'équipe.
+// Enregistrement et envoi par l'Edge Function agoris-mail (Brevo, clé dans
+// Vault) depuis le 2026-11-29 : la clé Brevo de Vercel est désactivée.
 export async function POST(request: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const { providerId, companyName, email, salonName, message } = body;
-
-    // Validation
-    if (!providerId || !companyName?.trim() || !email?.trim() || !message?.trim()) {
-      return NextResponse.json(
-        { error: "Champs requis manquants" },
-        { status: 400 }
-      );
-    }
-
-    // Validation email basique
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Email invalide" },
-        { status: 400 }
-      );
-    }
-
-    const supabase = await createClient();
-
-    const { error } = await supabase.from("quotes").insert({
-      provider_id: providerId,
-      company_name: companyName.trim(),
-      email: email.trim(),
-      salon_name: salonName || null,
-      message: message.trim(),
-    });
-
-    if (error) {
-      console.error("Erreur insertion quote:", error);
-      return NextResponse.json(
-        { error: "Erreur lors de l'enregistrement" },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ message: "Demande de devis enregistrée" });
+    body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Requête invalide" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
+  const { status, body: out } = await callAgorisMail({
+    action: "quote_submit",
+    providerId: body.providerId,
+    company: body.company,
+    contact: body.contact,
+    email: body.email,
+    phone: body.phone,
+    salonName: body.salonName,
+    message: body.message,
+    consent: body.consent,
+    website: body.website,
+    elapsedMs: body.elapsedMs,
+  });
+  return NextResponse.json(out, { status });
 }

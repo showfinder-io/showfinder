@@ -344,7 +344,7 @@ export default async function ProviderPage({ params }: Props) {
 
       {/* Demander un devis */}
       <section className="mt-10">
-        <QuoteRequest providerId={provider.id} providerName={provider.company_name} />
+        <QuoteRequest providerId={provider.id} providerName={provider.company_name} relayed={!provider.email} />
       </section>
 
       {/* CTA pour prestataires non-premium */}

@@ -127,10 +127,28 @@
   "report": {
     "title": "Report an error",
     "description": "Help us maintain reliable information about trade shows.",
-    "body": "Please describe the error (date, venue, website, description, figures, other) and the correct information. We will verify and update the listing as soon as possible.",
-    "emailLabel": "Write to hello@agoris.io",
-    "emailSubject": "[Agoris] Report an error on trade show: {slug}",
-    "legacyTrigger": "Incorrect information? Report an error"
+    "legacyTrigger": "Incorrect information? Report an error",
+    "field": "Information concerned",
+    "fieldPlaceholder": "Choose",
+    "fields": {
+      "dates": "Dates",
+      "lieu": "Venue",
+      "site_web": "Website",
+      "description": "Description",
+      "chiffres": "Number of exhibitors or visitors",
+      "autre": "Other"
+    },
+    "correction": "The correct information",
+    "correctionPlaceholder": "Describe the correction and, if possible, its source (official website, press release).",
+    "email": "Your email (optional)",
+    "emailHint": "So that we can write to you if needed.",
+    "submit": "Send the report",
+    "submitting": "Sending",
+    "successTitle": "Report sent",
+    "successBody": "Thank you. Our team checks the information before correcting the listing.",
+    "error_invalid": "Choose the information concerned and describe the correction (valid email address if provided).",
+    "error_rate_limited": "Too many reports in a short time. Please try again later.",
+    "error_generic": "The report could not be sent. Please try again in a few minutes."
   },
   "organizer": {
     "managedBadge": "Managed by the organizer",

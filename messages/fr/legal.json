@@ -46,7 +46,8 @@
       "item2": "Préférences éditoriales : secteurs et villes suivis, pour personnaliser vos alertes.",
       "item3": "Données techniques anonymisées : type de navigateur, pages consultées (via Google Analytics 4).",
       "item4": "Demandes de revendication de fiche (organisateurs) : nom, fonction, société, e-mail et téléphone professionnels, message.",
-      "item5": "Demandes d'exposants envoyées depuis une fiche salon : société, nom, e-mail, téléphone facultatif, message."
+      "item5": "Demandes d'exposants envoyées depuis une fiche salon : société, nom, e-mail, téléphone facultatif, message.",
+      "item6": "Messages de contact, signalements d'erreur et demandes de devis : nom, e-mail, société, téléphone facultatif, message."
     },
     "finalites": {
       "title": "Finalités du traitement",
@@ -54,7 +55,8 @@
       "item2": "Vous adresser notre newsletter mensuelle (uniquement avec consentement explicite).",
       "item3": "Améliorer le service en mesurant l'audience de manière agrégée.",
       "item4": "Vérifier le lien d'un organisateur avec son salon avant de lui confier la gestion de la fiche.",
-      "item5": "Transmettre à l'organisateur d'un salon, avec votre consentement, les demandes d'exposants qui le concernent."
+      "item5": "Transmettre à l'organisateur d'un salon, avec votre consentement, les demandes d'exposants qui le concernent.",
+      "item6": "Répondre à vos messages, vérifier les erreurs signalées et transmettre vos demandes de devis au prestataire concerné, avec votre consentement."
     },
     "baseLegale": {
       "title": "Base légale",

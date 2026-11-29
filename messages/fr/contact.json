@@ -18,8 +18,17 @@
     "intro": "Pour toute autre demande, utilisez le formulaire ci-dessous."
   },
   "form": {
-    "body": "Envoyez-nous votre demande par email : nous répondons sous 48h ouvrées. Pensez à indiquer le contexte (organisateur, prestataire, visiteur) et toute information utile pour traiter votre demande.",
-    "cta": "Écrire à hello@agoris.io",
-    "mailtoSubject": "Demande generale Agoris"
+    "name": "Nom",
+    "email": "E-mail",
+    "subject": "Objet (facultatif)",
+    "message": "Message",
+    "messagePlaceholder": "Indiquez le contexte (organisateur, prestataire, visiteur) et toute information utile.",
+    "submit": "Envoyer le message",
+    "submitting": "Envoi en cours",
+    "successTitle": "Message envoyé",
+    "successBody": "Merci, votre message est bien arrivé à l'équipe Agoris. Nous vous répondons par e-mail.",
+    "error_invalid": "Merci de renseigner votre nom, une adresse e-mail valide et votre message.",
+    "error_rate_limited": "Trop de messages en peu de temps. Réessayez plus tard.",
+    "error_generic": "Le message n'a pas pu être envoyé. Réessayez dans quelques minutes."
   }
 }
