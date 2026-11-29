@@ -1,0 +1,187 @@
+[
+ {
+  "slug": "siae-le-bourget",
+  "imp_intention": 355,
+  "start_date": "2027-06-14",
+  "requetes": [
+   "salon du bourget 2027 billetterie",
+   "billetterie salon du bourget 2027",
+   "salon du bourget programme",
+   "accès en transports en commun",
+   "adresse salon du bourget",
+   "billet pour le bourget",
+   "billet salon du bourget",
+   "billet salon du bourget 2027",
+   "billetterie",
+   "billetterie grand public",
+   "billetterie salon du bourget",
+   "dates d'ouverture de la billetterie"
+  ]
+ },
+ {
+  "slug": "cplf",
+  "imp_intention": 284,
+  "start_date": "2027-01-29",
+  "requetes": [
+   "inscription cplf 2027",
+   "cplf 2027 programme",
+   "inscription cplf",
+   "cplf 2027 inscription",
+   "cplf inscription",
+   "frais d'inscription",
+   "inscription cplf 2026",
+   "le programme scientifique",
+   "les inscriptions",
+   "les tarifs d'inscription",
+   "les tarifs et modalités d'inscription",
+   "modalités d'inscription"
+  ]
+ },
+ {
+  "slug": "exphotel-bordeaux",
+  "imp_intention": 166,
+  "start_date": "2027-11-21",
+  "requetes": [
+   "exp hotel",
+   "exp hotel bordeaux",
+   "exp'hotel",
+   "exp'hotel bordeaux",
+   "exp'hôtel bordeaux 2026",
+   "exphotel",
+   "exphotel 2026",
+   "exphotel 2027",
+   "expo hotel",
+   "expo hotel bordeaux",
+   "salon de l'hôtellerie",
+   "salon hotellerie"
+  ]
+ },
+ {
+  "slug": "rest-hotel-brest",
+  "imp_intention": 77,
+  "start_date": "2027-02-07",
+  "requetes": [
+   "hotel corest",
+   "rest hotel",
+   "rest hotel brest",
+   "rest'hotel",
+   "rest'hotel 2027",
+   "rest'hôtel brest",
+   "rest'hôtel brest 2027",
+   "rest'hôtel rennes",
+   "resthotel",
+   "salon rest hotel",
+   "salon rest'hotel",
+   "salon resthotel"
+  ]
+ },
+ {
+  "slug": "congres-sfd",
+  "imp_intention": 59,
+  "start_date": "2027-03-30",
+  "requetes": [
+   "inscription",
+   "inscription sfd 2027",
+   "les modalités d'inscription",
+   "les tarifs d'inscription",
+   "modalités d'inscription",
+   "prix",
+   "programme",
+   "programme scientifique",
+   "programme sfd 2025",
+   "programme sfd 2027",
+   "sfd 2027 inscription",
+   "sfd 2027 programme"
+  ]
+ },
+ {
+  "slug": "rest-hotel-caen",
+  "imp_intention": 55,
+  "start_date": "2027-10-04",
+  "requetes": [
+   "rest'hotel 2027",
+   "hotel parc expo caen",
+   "rest hotel",
+   "rest'hotel",
+   "resthotel",
+   "salon rest hotel"
+  ]
+ },
+ {
+  "slug": "rest-hotel-tours",
+  "imp_intention": 38,
+  "start_date": "2027-03-14",
+  "requetes": [
+   "rest hotel",
+   "rest hotel tours",
+   "rest'hotel 2027",
+   "resthotel",
+   "resthotel tours"
+  ]
+ },
+ {
+  "slug": "all4pack-paris",
+  "imp_intention": 28,
+  "start_date": "2027-06-29",
+  "requetes": [
+   "billet allforpack",
+   "billet gratuit all4pack",
+   "la liste des exposants",
+   "titre d'accès allforpack"
+  ]
+ },
+ {
+  "slug": "jprs",
+  "imp_intention": 26,
+  "start_date": "2027-03-25",
+  "requetes": [
+   "jprs 2027 programme"
+  ]
+ },
+ {
+  "slug": "food-hotel-tech-paris",
+  "imp_intention": 25,
+  "start_date": "2027-03-31",
+  "requetes": [
+   "food hotel tech",
+   "food hotel tech 2027",
+   "food hotel tech paris",
+   "food tech hotel"
+  ]
+ },
+ {
+  "slug": "jnep",
+  "imp_intention": null,
+  "start_date": null,
+  "requetes": [],
+  "note": "seuil 10-19 impressions"
+ },
+ {
+  "slug": "hotel-restaurant-meetings-cannes",
+  "imp_intention": null,
+  "start_date": null,
+  "requetes": [],
+  "note": "seuil 10-19 impressions"
+ },
+ {
+  "slug": "aerospace-test-development-show",
+  "imp_intention": null,
+  "start_date": null,
+  "requetes": [],
+  "note": "seuil 10-19 impressions"
+ },
+ {
+  "slug": "congres-encephale",
+  "imp_intention": null,
+  "start_date": null,
+  "requetes": [],
+  "note": "seuil 10-19 impressions"
+ },
+ {
+  "slug": "pollutec-lyon",
+  "imp_intention": null,
+  "start_date": null,
+  "requetes": [],
+  "note": "seuil 10-19 impressions"
+ }
+]
