@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- JSON intermédiaire de la chaîne (jugements, retenues), relu sans schéma TS ; les champs utilisés sont contrôlés en code et les lignes insérées passent les garde-fous de contact-emails-apply.mts */
 // Liste des adresses retenues (générales, par salon, prestataires) à revérifier.
 // Usage : node scripts/diag-collecte-emails-retenues.mts <sortie.json> <jugements.json> <entites.json> [<jugements.json> <entites.json> ...]
 import { readFileSync, writeFileSync } from "node:fs";

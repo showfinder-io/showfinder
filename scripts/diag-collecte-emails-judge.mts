@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- JSON intermédiaire de la chaîne (jugements, retenues), relu sans schéma TS ; les champs utilisés sont contrôlés en code et les lignes insérées passent les garde-fous de contact-emails-apply.mts */
 // Collecte d'adresses e-mail : jugement des candidats par Claude (remplace Jev, décision Julien 2026-11-29).
 // Usage : ANTHROPIC_API_KEY=... node scripts/diag-collecte-emails-judge.mts <candidats-fusion.json> <jugements.json>
 // Sans crédits API : JUDGE_EXPORT=<fichier.jsonl> écrit les demandes de jugement (une par ligne) pour des
@@ -70,7 +71,7 @@ const SCHEMA = {
   },
 };
 
-let usage = { input: 0, output: 0 };
+const usage = { input: 0, output: 0 };
 
 async function callClaude(userContent: string, attempt = 0): Promise<any> {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -101,14 +102,6 @@ async function callClaude(userContent: string, attempt = 0): Promise<any> {
   if (msg.stop_reason === "refusal") throw new Error(`refus : ${JSON.stringify(msg.stop_details)}`);
   const text = msg.content.find((b: { type: string }) => b.type === "text")?.text;
   return JSON.parse(text);
-}
-
-function hostOf(u: string) {
-  try {
-    return new URL(u).hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
 }
 
 async function judge(e: Ent, kept: Cand[], tierKey: "primary" | "all") {

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- JSON intermédiaire de la chaîne (jugements, retenues), relu sans schéma TS ; les champs utilisés sont contrôlés en code et les lignes insérées passent les garde-fous de contact-emails-apply.mts */
 // Construit le fichier final à insérer (resultats.json) à partir des adresses retenues,
 // de la revérification indépendante (verdicts) et du contrôle de présence (presence).
 // Usage : node scripts/diag-collecte-emails-final.mts <dossier complet> <salons.json> <sortie.json>
