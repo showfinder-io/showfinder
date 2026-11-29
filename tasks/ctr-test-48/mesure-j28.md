@@ -85,7 +85,7 @@ Règle : page traitée concluante dont le CTR baisse alors que le CTR agrégé d
 | /salons/jfhod | -0,23 pt | 4 → 2 | « JFHOD 2027 : 11-14 mars au Palais des Congrès de Paris » |
 | /salons/iode | -0,11 pt | 7 → 7 | « IODE 2027 Vannes : 27-28 janvier, salon hôtellerie plein air » |
 
-**Aucun rollback appliqué en base : il attend la validation de Julien.** À noter avant de valider : ces deux baisses tiennent à 2 clics (jfhod) et à 0 clic d'écart sur des impressions en hausse (iode). Elles sont dans le bruit ; la règle les désigne, mais le gain attendu d'un retour est quasi nul. Le tarif « 490 € jusqu'au 21 févr. » du titre JFHOD expire de toute façon pendant l'édition 2027 et devra être retiré à cette date.
+**Décision de Julien le 2026-11-29 : pas de retour, les nouveaux titres sont gardés sur jfhod et iode.** À noter avant de valider : ces deux baisses tiennent à 2 clics (jfhod) et à 0 clic d'écart sur des impressions en hausse (iode). Elles sont dans le bruit ; la règle les désigne, mais le gain attendu d'un retour est quasi nul. Le tarif « 490 € jusqu'au 21 févr. » du titre JFHOD expire de toute façon pendant l'édition 2027 et devra être retiré à cette date.
 
 ## Événements communs et contrôles
 
@@ -95,4 +95,4 @@ Règle : page traitée concluante dont le CTR baisse alors que le CTR agrégé d
 
 ## Gel
 
-Verdict rendu : **le gel SEO et MDX des 38 pages est levé** à compter du 2026-11-29, sauf jfhod et iode, qui restent en l'état jusqu'à la décision de Julien sur le retour à l'ancien titre.
+Verdict rendu : **le gel SEO et MDX des 38 pages est levé** à compter du 2026-11-29, jfhod et iode compris (retour à l'ancien titre refusé par Julien le même jour).
