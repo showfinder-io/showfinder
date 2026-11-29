@@ -41,6 +41,9 @@ Source commune : requêtes GSC de 3 mots ou plus où une page Agoris est en posi
 
 - 2026-11-29 : C2 appliqué en base sur les 15 fiches (5 lots : writer Opus, 2 relectures Sonnet indépendantes, correcteur-traducteur, dry-run puis `--apply`). Erreurs anciennes corrigées en chemin : horaires du lundi à Brest, tarifs SIAE 2025 présentés comme 2027, ligne échue du BudgetTable du CPLF (440 € remplacé par 560 €), « entrée gratuite » non sourcée de l'Aerospace Test (corps et description SEO), « Paris Talks » introuvable sur le site d'All4Pack, badge presse et pochette exposants d'Hotel & Restaurant Meetings, bus 32 des JPRS rétabli. SEO inchangés partout sauf l'Aerospace Test.
 
+- 2026-11-29 : arbitrages L8 appliqués (« le site officiel, on le suit ») : hotel-restaurant-meetings-cannes renommé « Hotel & Hospitality Meetings » (name, MDX FR et EN, SEO) ; festival-livre-paris sans numéro d'édition non publié (MDX, puis description courte FR et EN : « Édition 2026 » au lieu de « 5e édition »).
+- 2026-11-29 : le merge de #218 (e2911e4) n'a reçu aucun statut de déploiement Vercel ; ce commit sert aussi à relancer un déploiement.
+
 ## Décisions
 
 - C2 : 15 fiches traitées en 5 lots de 3, avec deux relectures indépendantes par lot puis un correcteur-traducteur (process du 12 novembre).
