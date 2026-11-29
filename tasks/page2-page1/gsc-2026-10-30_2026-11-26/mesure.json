@@ -1,0 +1,2719 @@
+{
+  "refDir": "tasks/page2-page1/gsc-2026-09-30_2026-10-27",
+  "mesDir": "tasks/page2-page1/gsc-2026-10-30_2026-11-26",
+  "prioCount": 53,
+  "rows": [
+    {
+      "name": "Priorisées (53)",
+      "n": 53,
+      "ref": {
+        "n": 53,
+        "clicks": 144,
+        "imp": 18865,
+        "ctr": 0.7633183143387225,
+        "pos": 13.533527696793003
+      },
+      "mes": {
+        "n": 53,
+        "clicks": 116,
+        "imp": 18558,
+        "ctr": 0.6250673563961634,
+        "pos": 14.409904084491863
+      },
+      "page1": 11,
+      "absent": 1
+    },
+    {
+      "name": "Autres pages de la liste",
+      "n": 108,
+      "ref": {
+        "n": 108,
+        "clicks": 90,
+        "imp": 13019,
+        "ctr": 0.6912973346647208,
+        "pos": 13.994162378062832
+      },
+      "mes": {
+        "n": 108,
+        "clicks": 112,
+        "imp": 13845,
+        "ctr": 0.8089563019140484,
+        "pos": 15.77233658360419
+      },
+      "page1": 35,
+      "absent": 8
+    },
+    {
+      "name": "Lieux et prestataires de la liste",
+      "n": 28,
+      "ref": {
+        "n": 28,
+        "clicks": 19,
+        "imp": 5651,
+        "ctr": 0.33622367722526986,
+        "pos": 13.710316758095912
+      },
+      "mes": {
+        "n": 28,
+        "clicks": 17,
+        "imp": 6218,
+        "ctr": 0.2733998070119009,
+        "pos": 15.438726278546156
+      },
+      "page1": 7,
+      "absent": 0
+    },
+    {
+      "name": "Liste entière (189)",
+      "n": 189,
+      "ref": {
+        "n": 189,
+        "clicks": 253,
+        "imp": 37535,
+        "ctr": 0.6740375649393899,
+        "pos": 13.719914746236846
+      },
+      "mes": {
+        "n": 189,
+        "clicks": 245,
+        "imp": 38621,
+        "ctr": 0.634369902384713,
+        "pos": 15.06395484322001
+      },
+      "page1": 53,
+      "absent": 9
+    },
+    {
+      "name": "Témoin : position 4-10 en référence, hors liste",
+      "n": 626,
+      "ref": {
+        "n": 626,
+        "clicks": 1927,
+        "imp": 139378,
+        "ctr": 1.3825711374822425,
+        "pos": 7.410868286243166
+      },
+      "mes": {
+        "n": 626,
+        "clicks": 2211,
+        "imp": 183274,
+        "ctr": 1.2063904318124774,
+        "pos": 7.622406888047404
+      },
+      "page1": 501,
+      "absent": 32
+    }
+  ],
+  "perPage": [
+    {
+      "url": "/salons/siae-le-bourget",
+      "prio": true,
+      "ref": {
+        "clicks": 16,
+        "imp": 2332,
+        "pos": 12.792881646655232
+      },
+      "mes": {
+        "clicks": 16,
+        "imp": 2296,
+        "pos": 14.340156794425088
+      }
+    },
+    {
+      "url": "/secteurs/tech-numerique",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 608,
+        "pos": 17.544407894736842
+      },
+      "mes": {
+        "clicks": 12,
+        "imp": 839,
+        "pos": 13.258641239570919
+      }
+    },
+    {
+      "url": "/salons/mif-expo",
+      "prio": false,
+      "ref": {
+        "clicks": 3,
+        "imp": 189,
+        "pos": 15.756613756613756
+      },
+      "mes": {
+        "clicks": 11,
+        "imp": 883,
+        "pos": 12.381653454133636
+      }
+    },
+    {
+      "url": "/en/salons/web-summit-lisbonne",
+      "prio": false,
+      "ref": {
+        "clicks": 3,
+        "imp": 1349,
+        "pos": 14.276501111934767
+      },
+      "mes": {
+        "clicks": 9,
+        "imp": 1060,
+        "pos": 12.824528301886792
+      }
+    },
+    {
+      "url": "/blog/marche-salons-professionnels-france-chiffres",
+      "prio": false,
+      "ref": {
+        "clicks": 14,
+        "imp": 263,
+        "pos": 14.798479087452472
+      },
+      "mes": {
+        "clicks": 9,
+        "imp": 247,
+        "pos": 8.870445344129553
+      }
+    },
+    {
+      "url": "/secteurs/sport-outdoor",
+      "prio": false,
+      "ref": {
+        "clicks": 4,
+        "imp": 136,
+        "pos": 14.529411764705882
+      },
+      "mes": {
+        "clicks": 9,
+        "imp": 239,
+        "pos": 7.627615062761507
+      }
+    },
+    {
+      "url": "/lieux/meett-toulouse",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 670,
+        "pos": 12.650746268656716
+      },
+      "mes": {
+        "clicks": 8,
+        "imp": 856,
+        "pos": 12.771028037383177
+      }
+    },
+    {
+      "url": "/salons/espritmeuble-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 163,
+        "pos": 12.883435582822086
+      },
+      "mes": {
+        "clicks": 8,
+        "imp": 615,
+        "pos": 8.814634146341463
+      }
+    },
+    {
+      "url": "/salons/salon-vignerons-independants-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 8,
+        "imp": 665,
+        "pos": 16.619548872180452
+      },
+      "mes": {
+        "clicks": 7,
+        "imp": 2023,
+        "pos": 10.672763222936233
+      }
+    },
+    {
+      "url": "/salons/solutions-cse",
+      "prio": true,
+      "ref": {
+        "clicks": 6,
+        "imp": 270,
+        "pos": 16.67037037037037
+      },
+      "mes": {
+        "clicks": 6,
+        "imp": 682,
+        "pos": 27.755131964809383
+      }
+    },
+    {
+      "url": "/salons/paris-photo",
+      "prio": true,
+      "ref": {
+        "clicks": 3,
+        "imp": 370,
+        "pos": 12.762162162162163
+      },
+      "mes": {
+        "clicks": 5,
+        "imp": 237,
+        "pos": 21.464135021097047
+      }
+    },
+    {
+      "url": "/salons/salon-copropriete-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 6,
+        "imp": 361,
+        "pos": 11.609418282548477
+      },
+      "mes": {
+        "clicks": 5,
+        "imp": 1041,
+        "pos": 7.803073967339097
+      }
+    },
+    {
+      "url": "/secteurs/franchise-commerce",
+      "prio": true,
+      "ref": {
+        "clicks": 3,
+        "imp": 214,
+        "pos": 12.841121495327103
+      },
+      "mes": {
+        "clicks": 5,
+        "imp": 211,
+        "pos": 14.85781990521327
+      }
+    },
+    {
+      "url": "/secteurs/cosmetique-beaute",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 181,
+        "pos": 10.530386740331492
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 187,
+        "pos": 11.502673796791443
+      }
+    },
+    {
+      "url": "/salons/milipol-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 5,
+        "imp": 298,
+        "pos": 16.68456375838926
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 444,
+        "pos": 15.788288288288289
+      }
+    },
+    {
+      "url": "/secteurs/agroalimentaire",
+      "prio": true,
+      "ref": {
+        "clicks": 9,
+        "imp": 597,
+        "pos": 15.308207705192629
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 403,
+        "pos": 22.647642679900745
+      }
+    },
+    {
+      "url": "/salons/affaire-de-cadeaux",
+      "prio": true,
+      "ref": {
+        "clicks": 3,
+        "imp": 132,
+        "pos": 11.863636363636363
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 359,
+        "pos": 8
+      }
+    },
+    {
+      "url": "/salons/bau-munich",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 253,
+        "pos": 14.470355731225297
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 265,
+        "pos": 10.120754716981132
+      }
+    },
+    {
+      "url": "/salons/cfia-toulouse",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 282,
+        "pos": 13.914893617021276
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 183,
+        "pos": 18.633879781420767
+      }
+    },
+    {
+      "url": "/salons/open-source-experience",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 180,
+        "pos": 10.566666666666666
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 405,
+        "pos": 10.518518518518519
+      }
+    },
+    {
+      "url": "/blog/preparer-visite-salon-professionnel",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 43,
+        "pos": 12.581395348837209
+      },
+      "mes": {
+        "clicks": 4,
+        "imp": 87,
+        "pos": 19.919540229885058
+      }
+    },
+    {
+      "url": "/salons/foire-agricole-tarbes",
+      "prio": true,
+      "ref": {
+        "clicks": 3,
+        "imp": 392,
+        "pos": 10.61734693877551
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 391,
+        "pos": 10.90537084398977
+      }
+    },
+    {
+      "url": "/salons/learning-technologies-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 333,
+        "pos": 11.357357357357357
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 955,
+        "pos": 8.28062827225131
+      }
+    },
+    {
+      "url": "/salons/congres-hlm",
+      "prio": true,
+      "ref": {
+        "clicks": 13,
+        "imp": 704,
+        "pos": 10.539772727272727
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 560,
+        "pos": 8.280357142857142
+      }
+    },
+    {
+      "url": "/salons/congres-adf-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 264,
+        "pos": 12.666666666666666
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 673,
+        "pos": 12.016344725111441
+      }
+    },
+    {
+      "url": "/salons/fitex-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 446,
+        "pos": 11.737668161434977
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 392,
+        "pos": 10.920918367346939
+      }
+    },
+    {
+      "url": "/salons/aps-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 294,
+        "pos": 11.081632653061224
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 368,
+        "pos": 12.263586956521738
+      }
+    },
+    {
+      "url": "/en/salons/gourmet-selection",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 102,
+        "pos": 10.764705882352942
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 159,
+        "pos": 9.679245283018869
+      }
+    },
+    {
+      "url": "/salons/congres-esthetique-spa",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 162,
+        "pos": 13.024691358024691
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 489,
+        "pos": 18.918200408997954
+      }
+    },
+    {
+      "url": "/salons/journees-du-courtage",
+      "prio": false,
+      "ref": {
+        "clicks": 4,
+        "imp": 395,
+        "pos": 12.108860759493671
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 351,
+        "pos": 12.094017094017094
+      }
+    },
+    {
+      "url": "/salons/medica-dusseldorf",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 157,
+        "pos": 11.94267515923567
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 487,
+        "pos": 7.885010266940451
+      }
+    },
+    {
+      "url": "/secteurs/defense-securite",
+      "prio": false,
+      "ref": {
+        "clicks": 7,
+        "imp": 120,
+        "pos": 11.516666666666667
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 190,
+        "pos": 18.063157894736843
+      }
+    },
+    {
+      "url": "/salons/documation",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 150,
+        "pos": 13.48
+      },
+      "mes": {
+        "clicks": 3,
+        "imp": 127,
+        "pos": 10.669291338582678
+      }
+    },
+    {
+      "url": "/lieux/fiera-milano",
+      "prio": false,
+      "ref": {
+        "clicks": 6,
+        "imp": 455,
+        "pos": 15.454945054945055
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 424,
+        "pos": 12.483490566037736
+      }
+    },
+    {
+      "url": "/salons/shop-le-salon",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 194,
+        "pos": 14.824742268041238
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 176,
+        "pos": 9.806818181818182
+      }
+    },
+    {
+      "url": "/salons/salon-funeraire",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 269,
+        "pos": 11.806691449814126
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 252,
+        "pos": 13.634920634920634
+      }
+    },
+    {
+      "url": "/salons/trustech",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 60,
+        "pos": 15.183333333333334
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 246,
+        "pos": 12.699186991869919
+      }
+    },
+    {
+      "url": "/salons/tech-for-retail-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 252,
+        "pos": 13.19047619047619
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 632,
+        "pos": 9.738924050632912
+      }
+    },
+    {
+      "url": "/salons/cycl-eau-bordeaux",
+      "prio": false,
+      "ref": {
+        "clicks": 5,
+        "imp": 152,
+        "pos": 11.197368421052632
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 152,
+        "pos": 12.953947368421053
+      }
+    },
+    {
+      "url": "/salons/cfia-rennes",
+      "prio": false,
+      "ref": {
+        "clicks": 3,
+        "imp": 557,
+        "pos": 13.974865350089766
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 258,
+        "pos": 18.891472868217054
+      }
+    },
+    {
+      "url": "/salons/medi-nov-connection-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 47,
+        "pos": 12.063829787234043
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 113,
+        "pos": 12.017699115044248
+      }
+    },
+    {
+      "url": "/salons/immo-congres-fnaim",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 73,
+        "pos": 10.95890410958904
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 177,
+        "pos": 14.214689265536723
+      }
+    },
+    {
+      "url": "/salons/natexpo-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 108,
+        "pos": 20.12962962962963
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 173,
+        "pos": 14.867052023121387
+      }
+    },
+    {
+      "url": "/en/salons/tech-ovin-bellac",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 9,
+        "pos": 13.555555555555555
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 25,
+        "pos": 24.88
+      }
+    },
+    {
+      "url": "/salons/go-entrepreneurs-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 252,
+        "pos": 14.079365079365079
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 171,
+        "pos": 13.64327485380117
+      }
+    },
+    {
+      "url": "/villes/toulouse",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 31,
+        "pos": 10.838709677419354
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 90,
+        "pos": 16.62222222222222
+      }
+    },
+    {
+      "url": "/en/salons/seta-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 96,
+        "pos": 10.53125
+      },
+      "mes": {
+        "clicks": 2,
+        "imp": 70,
+        "pos": 15.5
+      }
+    },
+    {
+      "url": "/salons/paris-games-week",
+      "prio": true,
+      "ref": {
+        "clicks": 21,
+        "imp": 2400,
+        "pos": 12.084166666666667
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 560,
+        "pos": 25.142857142857142
+      }
+    },
+    {
+      "url": "/lieux/alpexpo-grenoble",
+      "prio": false,
+      "ref": {
+        "clicks": 4,
+        "imp": 291,
+        "pos": 14.237113402061855
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 593,
+        "pos": 11.050590219224283
+      }
+    },
+    {
+      "url": "/en/prestataires/prestataires-audiovisuel-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 166,
+        "pos": 19.879518072289155
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 370,
+        "pos": 39.64054054054054
+      }
+    },
+    {
+      "url": "/salons/siprho",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 252,
+        "pos": 10.634920634920634
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 265,
+        "pos": 9.864150943396226
+      }
+    },
+    {
+      "url": "/salons/cphi-worldwide",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 418,
+        "pos": 13.263157894736842
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 125,
+        "pos": 21.568
+      }
+    },
+    {
+      "url": "/salons/luxe-pack-monaco",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 291,
+        "pos": 11.793814432989691
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 127,
+        "pos": 16.755905511811022
+      }
+    },
+    {
+      "url": "/salons/world-nuclear-exhibition",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 158,
+        "pos": 15.740506329113924
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 164,
+        "pos": 16.402439024390244
+      }
+    },
+    {
+      "url": "/salons/cprint-lyon",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 194,
+        "pos": 11.958762886597938
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 132,
+        "pos": 15.537878787878787
+      }
+    },
+    {
+      "url": "/salons/elearning-expo-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 109,
+        "pos": 16.68807339449541
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 128,
+        "pos": 15.1640625
+      }
+    },
+    {
+      "url": "/en/salons/salon-du-fromage",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 97,
+        "pos": 13.206185567010309
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 97,
+        "pos": 12.371134020618557
+      }
+    },
+    {
+      "url": "/salons/produrable-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 137,
+        "pos": 11.613138686131387
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 174,
+        "pos": 14.729885057471265
+      }
+    },
+    {
+      "url": "/villes/douai",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 106,
+        "pos": 11.141509433962264
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 58,
+        "pos": 9.844827586206897
+      }
+    },
+    {
+      "url": "/salons/mipcom",
+      "prio": true,
+      "ref": {
+        "clicks": 7,
+        "imp": 666,
+        "pos": 13.375375375375375
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 135,
+        "pos": 27.622222222222224
+      }
+    },
+    {
+      "url": "/en/salons/shop-le-salon",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 139,
+        "pos": 13.151079136690647
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 113,
+        "pos": 13.601769911504425
+      }
+    },
+    {
+      "url": "/salons/bepositive-lyon",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 88,
+        "pos": 13.636363636363637
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 77,
+        "pos": 31.51948051948052
+      }
+    },
+    {
+      "url": "/en/salons/cannes-lions",
+      "prio": false,
+      "ref": {
+        "clicks": 8,
+        "imp": 1894,
+        "pos": 14.061774023231257
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 1119,
+        "pos": 29.802502234137624
+      }
+    },
+    {
+      "url": "/salons/all4pack-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 4,
+        "imp": 269,
+        "pos": 19.907063197026023
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 497,
+        "pos": 13.81287726358149
+      }
+    },
+    {
+      "url": "/salons/iftm-top-resa",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 211,
+        "pos": 15.033175355450236
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 248,
+        "pos": 17.475806451612904
+      }
+    },
+    {
+      "url": "/salons/digital-workplace-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 74,
+        "pos": 13.445945945945946
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 84,
+        "pos": 13.035714285714286
+      }
+    },
+    {
+      "url": "/salons/sepem-colmar",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 214,
+        "pos": 11.355140186915888
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 149,
+        "pos": 12.14765100671141
+      }
+    },
+    {
+      "url": "/lieux/parc-expo-angers",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 99,
+        "pos": 10.555555555555555
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 635,
+        "pos": 11.862992125984253
+      }
+    },
+    {
+      "url": "/lieux/espace-mayenne",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 206,
+        "pos": 17.368932038834952
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 256,
+        "pos": 17.56640625
+      }
+    },
+    {
+      "url": "/salons/renodays",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 83,
+        "pos": 15.53012048192771
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 115,
+        "pos": 9.295652173913043
+      }
+    },
+    {
+      "url": "/en/lieux/parc-expo-rennes",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 57,
+        "pos": 11.263157894736842
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 113,
+        "pos": 11.920353982300885
+      }
+    },
+    {
+      "url": "/prestataires/design-location",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 562,
+        "pos": 12.761565836298933
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 248,
+        "pos": 24.5
+      }
+    },
+    {
+      "url": "/salons/all4customer-cannes",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 106,
+        "pos": 11.745283018867925
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 123,
+        "pos": 10.804878048780488
+      }
+    },
+    {
+      "url": "/secteurs/immobilier",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 40,
+        "pos": 18.275
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 90,
+        "pos": 12.444444444444445
+      }
+    },
+    {
+      "url": "/en/salons/france-air-expo",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 22,
+        "pos": 12.454545454545455
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 155,
+        "pos": 6.554838709677419
+      }
+    },
+    {
+      "url": "/en/salons/snack-show",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 75,
+        "pos": 14.626666666666667
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 12,
+        "pos": 11.25
+      }
+    },
+    {
+      "url": "/secteurs/decoration-habitat",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 34,
+        "pos": 17.205882352941178
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 60,
+        "pos": 18.4
+      }
+    },
+    {
+      "url": "/blog/visiter-salon-vaut-il-le-deplacement",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 9,
+        "pos": 15.88888888888889
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 4,
+        "pos": 9.25
+      }
+    },
+    {
+      "url": "/en/salons/mif-expo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 94,
+        "pos": 12.52127659574468
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 58,
+        "pos": 13.982758620689655
+      }
+    },
+    {
+      "url": "/en/salons/salon-funeraire",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 59,
+        "pos": 12.525423728813559
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 81,
+        "pos": 9.148148148148149
+      }
+    },
+    {
+      "url": "/en/salons/workspace-expo-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 31,
+        "pos": 20.387096774193548
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 112,
+        "pos": 12.455357142857142
+      }
+    },
+    {
+      "url": "/en/secteurs/art-culture",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 7,
+        "pos": 11.142857142857142
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 14,
+        "pos": 12.357142857142858
+      }
+    },
+    {
+      "url": "/lieux/centre-de-congres-de-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 45,
+        "pos": 10.822222222222223
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 209,
+        "pos": 20.349282296650717
+      }
+    },
+    {
+      "url": "/salons/djazagro-alger",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 43,
+        "pos": 13.279069767441861
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 32,
+        "pos": 11.3125
+      }
+    },
+    {
+      "url": "/salons/sitl",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 57,
+        "pos": 13.982456140350877
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 45,
+        "pos": 7.888888888888889
+      }
+    },
+    {
+      "url": "/salons/smahrt-toulouse",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 32,
+        "pos": 14.46875
+      },
+      "mes": {
+        "clicks": 1,
+        "imp": 30,
+        "pos": 14.666666666666666
+      }
+    },
+    {
+      "url": "/salons/comic-con-france",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 753,
+        "pos": 20.09163346613546
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 764,
+        "pos": 22.297120418848166
+      }
+    },
+    {
+      "url": "/salons/sfar-congres-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 309,
+        "pos": 12.815533980582524
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 245,
+        "pos": 13.534693877551021
+      }
+    },
+    {
+      "url": "/salons/reeduca-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 277,
+        "pos": 10.747292418772563
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 237,
+        "pos": 9.20675105485232
+      }
+    },
+    {
+      "url": "/lieux/parc-expositions-montpellier",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 274,
+        "pos": 15.299270072992702
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 90,
+        "pos": 8.977777777777778
+      }
+    },
+    {
+      "url": "/salons/innov-agri-ondes",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 273,
+        "pos": 12.146520146520146
+      },
+      "mes": null
+    },
+    {
+      "url": "/salons/architect-at-work-lyon",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 197,
+        "pos": 12.842639593908629
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 127,
+        "pos": 13.32283464566929
+      }
+    },
+    {
+      "url": "/salons/air-drone-bordeaux",
+      "prio": true,
+      "ref": {
+        "clicks": 4,
+        "imp": 367,
+        "pos": 16.683923705722073
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 144,
+        "pos": 19.40972222222222
+      }
+    },
+    {
+      "url": "/en/prestataires/standistes-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 659,
+        "pos": 12.427921092564493
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 1055,
+        "pos": 11.878672985781991
+      }
+    },
+    {
+      "url": "/en/lieux/paris-expo-porte-de-versailles",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 378,
+        "pos": 14.544973544973544
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 116,
+        "pos": 8.025862068965516
+      }
+    },
+    {
+      "url": "/villes/angers",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 90,
+        "pos": 11.477777777777778
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 40,
+        "pos": 16.225
+      }
+    },
+    {
+      "url": "/salons/global-industrie-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 303,
+        "pos": 14.066006600660065
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 307,
+        "pos": 26.400651465798045
+      }
+    },
+    {
+      "url": "/prestataires/novelty-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 270,
+        "pos": 12.625925925925927
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 9,
+        "pos": 12.444444444444445
+      }
+    },
+    {
+      "url": "/en/lieux/paris-nord-villepinte",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 413,
+        "pos": 11.707021791767554
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 207,
+        "pos": 21.154589371980677
+      }
+    },
+    {
+      "url": "/villes/lille",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 53,
+        "pos": 19.660377358490567
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 101,
+        "pos": 17.485148514851485
+      }
+    },
+    {
+      "url": "/salons/artibat-rennes",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 342,
+        "pos": 15.222222222222221
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 213,
+        "pos": 26.727699530516432
+      }
+    },
+    {
+      "url": "/salons/salon-tourisme-voyages-lille",
+      "prio": true,
+      "ref": {
+        "clicks": 2,
+        "imp": 272,
+        "pos": 10.647058823529411
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 256,
+        "pos": 10.8125
+      }
+    },
+    {
+      "url": "/salons/nordbat-lille",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 91,
+        "pos": 12.692307692307692
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 88,
+        "pos": 13.931818181818182
+      }
+    },
+    {
+      "url": "/salons/hr-technologies-france",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 316,
+        "pos": 15.056962025316455
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 203,
+        "pos": 26.133004926108374
+      }
+    },
+    {
+      "url": "/en/lieux/parc-expo-metz",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 105,
+        "pos": 16.81904761904762
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 40,
+        "pos": 18.125
+      }
+    },
+    {
+      "url": "/salons/franchise-expo-lyon",
+      "prio": true,
+      "ref": {
+        "clicks": 3,
+        "imp": 333,
+        "pos": 15.66066066066066
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 56,
+        "pos": 30.285714285714285
+      }
+    },
+    {
+      "url": "/blog/salons-professionnels-declin-ou-renaissance",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 14.6
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 2,
+        "pos": 4.5
+      }
+    },
+    {
+      "url": "/lieux/parc-expo-colmar",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 266,
+        "pos": 14.789473684210526
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 273,
+        "pos": 16.94139194139194
+      }
+    },
+    {
+      "url": "/salons/euromaritime",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 78,
+        "pos": 11.333333333333334
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 64,
+        "pos": 8.875
+      }
+    },
+    {
+      "url": "/en/lieux/parc-chanot-marseille",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 201,
+        "pos": 11.189054726368159
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 246,
+        "pos": 14.487804878048781
+      }
+    },
+    {
+      "url": "/en/salons/equip-hotel-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 366,
+        "pos": 14.12295081967213
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 276,
+        "pos": 21.44927536231884
+      }
+    },
+    {
+      "url": "/salons/prodays",
+      "prio": true,
+      "ref": {
+        "clicks": 1,
+        "imp": 164,
+        "pos": 14.914634146341463
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 180,
+        "pos": 20.805555555555557
+      }
+    },
+    {
+      "url": "/en/salons/air-drone-bordeaux",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 97,
+        "pos": 10.88659793814433
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 78,
+        "pos": 19.307692307692307
+      }
+    },
+    {
+      "url": "/secteurs/automobile",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 45,
+        "pos": 17.88888888888889
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 23,
+        "pos": 24.043478260869566
+      }
+    },
+    {
+      "url": "/en/salons/ish-francfort",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 140,
+        "pos": 16.264285714285712
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 13.333333333333334
+      }
+    },
+    {
+      "url": "/en/blog/comment-choisir-salon-a-visiter",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 31,
+        "pos": 14.935483870967742
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 182,
+        "pos": 11.703296703296703
+      }
+    },
+    {
+      "url": "/salons/sepem-toulouse",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 61,
+        "pos": 16.524590163934427
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 65,
+        "pos": 22.46153846153846
+      }
+    },
+    {
+      "url": "/en/salons/comic-con-france",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 93,
+        "pos": 17.021505376344088
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 20,
+        "pos": 12.65
+      }
+    },
+    {
+      "url": "/salons/cosmetic-360",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 315,
+        "pos": 11.184126984126983
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 63,
+        "pos": 29.476190476190474
+      }
+    },
+    {
+      "url": "/en/secteurs/cosmetique-beaute",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 206,
+        "pos": 17.097087378640776
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 268,
+        "pos": 15.694029850746269
+      }
+    },
+    {
+      "url": "/en/prestataires/magnum-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 73,
+        "pos": 10.89041095890411
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 72,
+        "pos": 15.055555555555555
+      }
+    },
+    {
+      "url": "/lieux/parc-expo-tarbes",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 92,
+        "pos": 14.967391304347826
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 103,
+        "pos": 17.300970873786408
+      }
+    },
+    {
+      "url": "/salons/it-partners-paris",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 275,
+        "pos": 12.476363636363637
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 221,
+        "pos": 18.1131221719457
+      }
+    },
+    {
+      "url": "/salons/salon-agriculture-nouvelle-aquitaine",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 70,
+        "pos": 11.571428571428571
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 12,
+        "pos": 6.75
+      }
+    },
+    {
+      "url": "/villes/marseille",
+      "prio": true,
+      "ref": {
+        "clicks": 0,
+        "imp": 67,
+        "pos": 18.34328358208955
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 101,
+        "pos": 23.84158415841584
+      }
+    },
+    {
+      "url": "/en/prestataires/lenotre-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 17,
+        "pos": 12.588235294117647
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 10,
+        "pos": 5.9
+      }
+    },
+    {
+      "url": "/en/salons/artibat-rennes",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 26,
+        "pos": 14.73076923076923
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/salons/bio360-expo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 30,
+        "pos": 10.933333333333334
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 14,
+        "pos": 10.714285714285714
+      }
+    },
+    {
+      "url": "/en/salons/japan-expo-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 71,
+        "pos": 20.380281690140844
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 9,
+        "pos": 6.888888888888889
+      }
+    },
+    {
+      "url": "/en/salons/paris-photo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 69,
+        "pos": 15.115942028985508
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 6,
+        "pos": 37.166666666666664
+      }
+    },
+    {
+      "url": "/salons/itb-berlin",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 94,
+        "pos": 17.98936170212766
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 84,
+        "pos": 20.357142857142858
+      }
+    },
+    {
+      "url": "/salons/sibca-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 63,
+        "pos": 12.714285714285714
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 62,
+        "pos": 11
+      }
+    },
+    {
+      "url": "/en/lieux/palais-de-tokyo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 17,
+        "pos": 11.529411764705882
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 2,
+        "pos": 3.5
+      }
+    },
+    {
+      "url": "/en/prestataires/alphaexpo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 28,
+        "pos": 13.464285714285714
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 11,
+        "pos": 43.81818181818182
+      }
+    },
+    {
+      "url": "/en/salons/batimat",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 159,
+        "pos": 14.10062893081761
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 189,
+        "pos": 20.243386243386244
+      }
+    },
+    {
+      "url": "/en/salons/bepositive-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 19,
+        "pos": 12.578947368421053
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/salons/cyber-show-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 60,
+        "pos": 14.75
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 7,
+        "pos": 6.857142857142857
+      }
+    },
+    {
+      "url": "/en/salons/laval-virtual",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 47,
+        "pos": 19.106382978723403
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 7.4
+      }
+    },
+    {
+      "url": "/en/secteurs/franchise-commerce",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 39,
+        "pos": 12.128205128205128
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 9,
+        "pos": 8.333333333333332
+      }
+    },
+    {
+      "url": "/salons/jec-world",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 83,
+        "pos": 20.16867469879518
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 158,
+        "pos": 24.49367088607595
+      }
+    },
+    {
+      "url": "/salons/plastic-expo-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 74,
+        "pos": 11.324324324324325
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 60,
+        "pos": 29.983333333333334
+      }
+    },
+    {
+      "url": "/salons/smarter-e-europe-munich",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 34,
+        "pos": 17.029411764705884
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 3,
+        "pos": 4.666666666666666
+      }
+    },
+    {
+      "url": "/en/villes/aubervilliers",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 7,
+        "pos": 14.571428571428571
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 10,
+        "pos": 6.8
+      }
+    },
+    {
+      "url": "/salons/degre-zero-marseille",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 45,
+        "pos": 14.177777777777777
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 57,
+        "pos": 5.56140350877193
+      }
+    },
+    {
+      "url": "/salons/salon-du-chocolat-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 264,
+        "pos": 13.06439393939394
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 256,
+        "pos": 24.87109375
+      }
+    },
+    {
+      "url": "/salons/salon-du-dessin",
+      "prio": false,
+      "ref": {
+        "clicks": 2,
+        "imp": 69,
+        "pos": 13.18840579710145
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 89,
+        "pos": 17.337078651685392
+      }
+    },
+    {
+      "url": "/en/lieux/centre-de-congres-de-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 11,
+        "pos": 11.363636363636363
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 13,
+        "pos": 8
+      }
+    },
+    {
+      "url": "/en/salons/paris-design-week",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 108,
+        "pos": 20.22222222222222
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 8,
+        "pos": 7.625
+      }
+    },
+    {
+      "url": "/en/salons/salon-sme-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 109,
+        "pos": 10.623853211009175
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 35,
+        "pos": 20.34285714285714
+      }
+    },
+    {
+      "url": "/en/villes/montpellier",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 6,
+        "pos": 14.5
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 1,
+        "pos": 10
+      }
+    },
+    {
+      "url": "/lieux/parc-expo-metz",
+      "prio": false,
+      "ref": {
+        "clicks": 1,
+        "imp": 35,
+        "pos": 11.4
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 26,
+        "pos": 15.038461538461538
+      }
+    },
+    {
+      "url": "/blog/top-salons-agroalimentaire-2026",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 13,
+        "pos": 12.384615384615385
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 2,
+        "pos": 6
+      }
+    },
+    {
+      "url": "/en/blog/preparer-stand-salon-professionnel",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 2,
+        "pos": 13.5
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/blog/preparer-visite-salon-professionnel",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 29,
+        "pos": 19.20689655172414
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 77,
+        "pos": 15.454545454545455
+      }
+    },
+    {
+      "url": "/en/lieux/messe-munchen",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 45,
+        "pos": 11.8
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 34,
+        "pos": 9.294117647058824
+      }
+    },
+    {
+      "url": "/en/lieux/parc-des-expositions-de-strasbourg",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 96,
+        "pos": 20.46875
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 185,
+        "pos": 14.248648648648649
+      }
+    },
+    {
+      "url": "/en/salons/cprint-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 8,
+        "pos": 14.625
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 4,
+        "pos": 7.5
+      }
+    },
+    {
+      "url": "/en/salons/eurocoat",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 101,
+        "pos": 11.94059405940594
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 143,
+        "pos": 13.41958041958042
+      }
+    },
+    {
+      "url": "/en/salons/foire-chalons-en-champagne",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 8,
+        "pos": 12.75
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/salons/hr-technologies-france",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 36,
+        "pos": 10.805555555555555
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 13,
+        "pos": 5.769230769230769
+      }
+    },
+    {
+      "url": "/en/salons/hyvolution-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 16
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 8,
+        "pos": 6.125
+      }
+    },
+    {
+      "url": "/en/salons/iftm-top-resa",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 4,
+        "pos": 20.25
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 1,
+        "pos": 5
+      }
+    },
+    {
+      "url": "/en/salons/luxe-pack-monaco",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 31,
+        "pos": 12.161290322580646
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 12,
+        "pos": 16.25
+      }
+    },
+    {
+      "url": "/en/salons/navexpo",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 18,
+        "pos": 16.61111111111111
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 19,
+        "pos": 7.7894736842105265
+      }
+    },
+    {
+      "url": "/en/salons/pepites-et-papilles-bordeaux",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 10.8
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 11,
+        "pos": 15.818181818181818
+      }
+    },
+    {
+      "url": "/en/salons/pharmagora-plus",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 48,
+        "pos": 19.229166666666668
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 5,
+        "pos": 23
+      }
+    },
+    {
+      "url": "/en/salons/piscine-global-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 14,
+        "pos": 10.785714285714286
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/salons/produrable-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 18,
+        "pos": 11.88888888888889
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 8,
+        "pos": 2.875
+      }
+    },
+    {
+      "url": "/en/salons/sepem-douai",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 11,
+        "pos": 12.454545454545455
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/salons/sirha-mediterranee",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 14,
+        "pos": 11.142857142857142
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 1,
+        "pos": 9
+      }
+    },
+    {
+      "url": "/en/salons/sitevi-montpellier",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 188,
+        "pos": 14.893617021276595
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 50,
+        "pos": 9.2
+      }
+    },
+    {
+      "url": "/en/salons/solar-solutions-international-amsterdam",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 18,
+        "pos": 16.22222222222222
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 4,
+        "pos": 4.5
+      }
+    },
+    {
+      "url": "/en/salons/solutions-cse",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 141,
+        "pos": 20.368794326241133
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 161,
+        "pos": 13.347826086956522
+      }
+    },
+    {
+      "url": "/en/salons/solutions-rh",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 19,
+        "pos": 10.736842105263158
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 11,
+        "pos": 70.36363636363636
+      }
+    },
+    {
+      "url": "/en/salons/tranofiliere-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 30,
+        "pos": 11.9
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 2,
+        "pos": 4
+      }
+    },
+    {
+      "url": "/en/secteurs/mode-textile",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 4,
+        "pos": 15.25
+      },
+      "mes": null
+    },
+    {
+      "url": "/en/secteurs/tourisme-hotellerie",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 11,
+        "pos": 10.818181818181818
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 22,
+        "pos": 5.909090909090909
+      }
+    },
+    {
+      "url": "/lieux/lille-grand-palais",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 7,
+        "pos": 12.571428571428571
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 1,
+        "pos": 10
+      }
+    },
+    {
+      "url": "/lieux/parc-des-expositions-de-bordeaux",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 113,
+        "pos": 12.938053097345133
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 21,
+        "pos": 14.285714285714286
+      }
+    },
+    {
+      "url": "/salons/art-paris",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 66,
+        "pos": 15.681818181818182
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 71,
+        "pos": 45.605633802816904
+      }
+    },
+    {
+      "url": "/salons/enerj-meeting-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 107,
+        "pos": 11.42056074766355
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 40,
+        "pos": 16.825
+      }
+    },
+    {
+      "url": "/salons/eurocoat",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 17,
+        "pos": 16.411764705882355
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 18,
+        "pos": 14.222222222222221
+      }
+    },
+    {
+      "url": "/salons/open-energies-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 19,
+        "pos": 18.473684210526315
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 5.733333333333333
+      }
+    },
+    {
+      "url": "/salons/paris-retail-week",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 33,
+        "pos": 12.727272727272727
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 15,
+        "pos": 8.8
+      }
+    },
+    {
+      "url": "/salons/piscine-global-lyon",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 206,
+        "pos": 16.111650485436893
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 367,
+        "pos": 15.444141689373296
+      }
+    },
+    {
+      "url": "/salons/salon-etudiant-ile-de-france",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 46,
+        "pos": 13.130434782608695
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 109,
+        "pos": 23.128440366972477
+      }
+    },
+    {
+      "url": "/salons/sepem-douai",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 77,
+        "pos": 10.545454545454545
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 100,
+        "pos": 15.72
+      }
+    },
+    {
+      "url": "/salons/sirha-bake-snack",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 127,
+        "pos": 10.67716535433071
+      },
+      "mes": {
+        "clicks": 0,
+        "imp": 125,
+        "pos": 23.016
+      }
+    },
+    {
+      "url": "/villes/monaco",
+      "prio": false,
+      "ref": {
+        "clicks": 0,
+        "imp": 1,
+        "pos": 11
+      },
+      "mes": null
+    }
+  ]
+}
