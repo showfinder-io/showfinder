@@ -36,11 +36,22 @@ Go Julien du 2026-11-29 (« Oui, les deux », après la proposition de relancer 
 - 2026-11-29 : pipeline. Dédoublonnage Jev sans doublon (max 0,45) ; capture 28/28, dont 3 refaites à la main (PDF AGIR et SFAP en pdftotext, accueil SFO) ; vérification Jev 0,94 à 0,98 ; volumes et SERP DataForSEO 0,14 USD, puis passe complémentaire sur les noms courts des congrès (0,09 USD, `volumes-complement.json`). Total 0,23 USD.
 - 2026-11-29 : proposition écrite dans `tasks/cohorte-trafic-shortlist-8.md` : tier A 8, tier B 5, tier C 15 (critère de fin 1). Rien n'est rédigé (critère 4).
 
+- 2026-11-29 : script SERP corrigé (PR #209, `scripts/dfs_serp_url.py`) et SERP de SL8 relancée : 0 domaine google.com sur 223 résultats, aucun tier ne change.
+- 2026-11-29 : go Julien sur les tiers A et B (13 fiches). Briefs `handoff/shortlist-8/BRIEF-WRITER.md` et `BRIEF-REVIEW.md`, liens autorisés `handoff/cohorte-trafic/published-slugs-2026-11-29.json`, 13 writers Opus lancés (un fichier par slug, dossier temporaire par slug).
+
+- 2026-11-29 : 13/13 fiches écrites (writer Opus), relues en pass-1 et pass-2 (Sonnet, indépendantes) avec traduction EN. MAJEUR trouvés et corrigés : simodec (visiteurs 19 675 = visites cumulées, exposants « plus de 250 » = annonce), janpph (174 « apprenants » 2026 nié par le texte, nombre de pauses), selaq (fréquence « bisannuel » fausse, passée à null), carrefour-eau-dijon (90 « stands » et non exposants). Check `diag-cohorte-p2-check.mts --en` à 0 erreur sur les 13, contrôle Jev `contenu` 0,96 à 0,99 FR et EN, reviews pass-1 et pass-2 présentes pour les 13 (`handoff/cohorte-trafic/reviews-sl8/`).
+- 2026-11-29 : insérées en draft (`diag-cohorte-trafic-apply.ts --apply`), 2 lieux créés (palais-de-la-mediterranee-nice, palais-des-congres-de-perpignan), puis publiées (`--publish`), IndexNow 26 URL (HTTP 200). Contrôle prod : 26/26 URL FR et EN en 200, `index, follow`, titres conformes.
+
 ## Décisions
+
+- 2026-11-29, Julien : rédiger les tiers A et B (13 fiches), donc médecine du sport et SIMODEC 2028 compris. ECIM reste en tier C. Slugs : congres-sfodf, congres-sofcep, congres-sfo, rencontres-biologie-medicale, congres-sfap, congres-sfp-pediatrie, jni-infectiologie, simodec, janpph, journees-agir, carrefour-eau-dijon, congres-medecine-du-sport, selaq.
 
 - Catalogue : les brouillons viennent de l'export SL7 du 2026-11-12 (hypothèse : aucun brouillon créé depuis, ce que confirme l'absence de lot depuis SL7).
 
 ## Problèmes ouverts
+
+- Plusieurs writers produisent un BudgetTable « indicatif sectoriel » : admis par RR29 avec avertissement explicite, consigne à rappeler dans le brief des reviewers (ma consigne initiale « retirer tout montant indicatif » était trop stricte, corrigée en cours de route).
+- La pass-1 de congres-medecine-du-sport avait perdu sa review (sed en erreur dans une chaîne de commandes) : réécrite. Pour la prochaine cohorte, exiger un `ls` du fichier de review avant la réponse (fait dans les prompts pass-2).
 
 - Les noms longs des congrès donnaient des volumes nuls à tort (SFO, SOFCEP et SFAP à 10, contre 110 à 260 sur leurs noms courts). Pour la prochaine cohorte : renseigner `short_name` dès la consolidation de items.json.
 - SERP DataForSEO (constaté le 2026-11-29, déjà vrai en SL7) : `url` et `domain` renvoient des redirections `google.com/goto`, le vrai site n'est plus que dans `breadcrumb` et `website_name` (endpoint advanced). `diag-sl5-pipeline.py serp` classe donc les concurrents sur le seul titre, et ne repère plus le site officiel ni Agoris par domaine. À corriger avant la prochaine cohorte. L'endpoint live ne traite qu'une tâche par appel.
@@ -49,4 +60,4 @@ Go Julien du 2026-11-29 (« Oui, les deux », après la proposition de relancer 
 
 ## Prochaine action
 
-Julien : valider le lot (tiers A et B, 13 fiches, recommandé ; ou tier A seul) et les 4 arbitrages de la shortlist. Ensuite : rédaction (writer Opus, pass-1 et pass-2 Sonnet, EN), un fichier de sortie par agent.
+Request Indexing GSC des 13 fiches FR par ordre d'édition (rencontres-biologie-medicale, janpph, selaq, congres-sfo, congres-sfodf, congres-sofcep, congres-sfap, jni-infectiologie, congres-sfp-pediatrie, journees-agir, carrefour-eau-dijon, congres-medecine-du-sport, simodec), par paquets de 10.
