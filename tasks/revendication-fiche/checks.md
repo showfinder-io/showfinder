@@ -14,7 +14,7 @@ Méthode : auto-vérification par la session d'implémentation (pas de relecture
 | F7 | Événements `claim_cta_click` et `claim_submit` dans GA4 | non résolu | Codés et typés dans `AgorisEvent` ; pas observés dans GA4 | Idem F6 |
 | F8 | Clé anon : rien de lisible ni d'écrivable, `is_claimed` lisible | pass | `scripts/test-claims-rls.mts` : 13/13 OK, sanity check compris. `scripts/test-salons-public-access.mts` : tout OK | |
 | F9 | `/auth/callback` n'accepte qu'un chemin interne | pass | Expression testée : `/`, `/admin` acceptés ; `//evil.com`, `@evil.com`, `/@evil`, `/\evil`, `https://x` refusés. Pas de test en prod avec un vrai code OAuth | |
-| F10 | Textes FR/EN, accents, pas de tiret long, Ocre jamais en texte sur Sable, confidentialité | pass | grep `—` = 0 sur les messages ajoutés. /confidentialite en prod mentionne Brevo et les deux nouveaux traitements. Ocre utilisé seulement en icône sur fond Prune (/organisateurs) | |
+| F10 | Textes FR/EN, accents, pas de tiret long, Ocre jamais en texte sur Sable, confidentialité | pass | grep du tiret long : 0 occurrence sur les messages ajoutés. /confidentialite en prod mentionne Brevo et les deux nouveaux traitements. Ocre utilisé seulement en icône sur fond Prune (/organisateurs) | |
 | F11 | Build vert, CI verte, PR mergée, déploiement prod constaté | pass | `npm run build` local vert. CI `lint-and-build` verte au 2e run (1er run en échec : 2 erreurs de lint React, corrigées dans 4382dd1). Merge `2d1d3a6`. Statut Vercel du commit `success`. /organisateurs, /en/organisateurs, formulaires FR/EN, confirmation : 200. Sitemap : /organisateurs et /en/organisateurs présents | |
 
 ## Données de test
