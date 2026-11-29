@@ -296,3 +296,9 @@ Analyse GSC + GA4 (28 j au 2026-11-09 contre les 28 j précédents) : sessions G
 - [ ] Espace organisateur, corrections structurées, Premium : à décider sur les chiffres GA4 (claim_cta_click, claim_submit, exhibit_intent_click, exhibitor_request_submit).
 - [ ] Compteur « revendications à traiter » sur le dashboard admin (l'e-mail admin suffit en v1).
 - [ ] Révoquer le jeton Supabase et régénérer la clé Brevo passés dans la conversation du 2026-11-29, puis mettre Vault à jour (`brevo_api_key`).
+
+## Collecte e-mails (2026-11-29) : suites
+- [ ] Brancher `agoris-mail` sur `contact_emails` (lecture service-role par `salon_id` / `provider_id`) pour transmettre les demandes d'exposants et de devis. Décision de Julien à prendre, prérequis : envoi Brevo réparé (mémoire brevo-agoris-envoi-casse).
+- [ ] Contrôle humain de 20 lignes de `contact_emails` tirées au hasard avant le premier envoi.
+- [ ] Trancher les 16 arbitrages de `collecte-emails-brut/repo-complet/arbitrages.md (dossier de notes local, hors repo)`.
+- [ ] Prospection éventuelle : message, lien de désinscription, mention de la source de l'adresse (décision séparée de Julien).
