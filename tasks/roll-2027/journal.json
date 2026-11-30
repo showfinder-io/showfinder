@@ -729,5 +729,20 @@
     "reasons": [
       "source_url injoignable à la relecture"
     ]
+  },
+  "cosmetic-360": {
+    "outcome": "applied",
+    "at": "2026-11-30",
+    "from": {
+      "start_date": "2026-10-14",
+      "end_date": "2026-10-15"
+    },
+    "to": {
+      "start_date": "2027-10-13",
+      "end_date": "2027-10-14",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.cosmetic-360.com",
+    "reasons": []
   }
 }
