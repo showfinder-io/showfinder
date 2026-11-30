@@ -276,6 +276,39 @@ export function adminReportEmail(p: {
   };
 }
 
+// Adresses relevées sur le site de l'entreprise (table contact_emails) : le destinataire
+// n'a rien demandé à Agoris, l'e-mail dit d'où vient son adresse et comment ne plus rien recevoir.
+function relayNotice(sourceUrl: string, adminEmail: string): string {
+  return `<p style="font-size:12px;color:#6b5a66;margin-top:24px;">Nous vous écrivons à l'adresse publiée sur votre site (${escapeHtml(sourceUrl)}). Pour ne plus recevoir de demandes transmises par Agoris, écrivez à ${escapeHtml(adminEmail)}.<br>We are writing to the address published on your website. To stop receiving requests forwarded by Agoris, write to ${escapeHtml(adminEmail)}.</p>`;
+}
+
+export function organizerForwardEmail(p: {
+  salonName: string;
+  claimUrl: string;
+  sourceUrl: string;
+  adminEmail: string;
+  company: string;
+  contact: string;
+  email: string;
+  phone: string | null;
+  message: string;
+}): { subject: string; html: string } {
+  return {
+    subject: `Demande d'exposant pour ${p.salonName} / Exhibitor request`,
+    html: layout(
+      `<p>Bonjour,</p>
+<p>Un visiteur d'Agoris, l'annuaire des salons professionnels, souhaite exposer à <strong>${escapeHtml(p.salonName)}</strong> et nous a demandé de vous transmettre sa demande.</p>
+<p><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}</p>
+${quoteBlock(p.message)}
+<p>Répondez à cet e-mail pour lui répondre directement : votre réponse part chez l'exposant, pas chez Agoris.</p>
+<p style="font-size:13px;">A visitor of Agoris, the trade show directory, would like to exhibit at ${escapeHtml(p.salonName)}. Reply to this email to answer them directly.</p>
+<p style="font-size:13px;">Vous organisez ce salon ? <a href="${escapeHtml(p.claimUrl)}">Revendiquez sa fiche</a> pour recevoir les demandes à l'adresse de votre choix.</p>
+${relayNotice(p.sourceUrl, p.adminEmail)}`,
+      FOOTER.fr
+    ),
+  };
+}
+
 export function providerQuoteEmail(p: {
   providerName: string;
   company: string;
@@ -284,6 +317,8 @@ export function providerQuoteEmail(p: {
   phone: string | null;
   salonName: string | null;
   message: string;
+  // Renseignée quand l'adresse vient de contact_emails (relevée sur le site du prestataire)
+  relay?: { sourceUrl: string; adminEmail: string };
 }): { subject: string; html: string } {
   return {
     subject: `Demande de devis via Agoris : ${p.company}`,
@@ -292,7 +327,7 @@ export function providerQuoteEmail(p: {
 <p>Une entreprise a demandé un devis à <strong>${escapeHtml(p.providerName)}</strong> depuis votre fiche sur Agoris, l'annuaire des salons professionnels.</p>
 <p><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}${p.salonName ? `<br>Salon concerné : ${escapeHtml(p.salonName)}` : ""}</p>
 ${quoteBlock(p.message)}
-<p>Répondez à cet e-mail pour lui répondre directement : votre réponse part chez le demandeur, pas chez Agoris.</p>`,
+<p>Répondez à cet e-mail pour lui répondre directement : votre réponse part chez le demandeur, pas chez Agoris.</p>${p.relay ? relayNotice(p.relay.sourceUrl, p.relay.adminEmail) : ""}`,
       FOOTER.fr
     ),
   };

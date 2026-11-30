@@ -26,17 +26,8 @@ Collecte d'adresses e-mail génériques sourcées (prestataires sans adresse, or
 
 - Pilote v2 (corrections 1 à 4, même jeu) : 9 adresses retenues, 0 erreur à la revérification, 9 sur 20 entités avec adresse (organisateurs 7/10). Détail en fin de `pilote/compte-rendu.md`.
 
-## Prochaine action
-Attendre le feu vert de Julien pour la collecte complète, et ses décisions 1 à 3 du plan (stockage, revérification des 74, adresse par organisateur ou par salon), plus le mode de capture des sites rendus en JS.
-
-## Collecte complète (en cours, 2026-11-29)
-- Décisions de Julien actées au §10 du plan. Entités : 315 organisateurs + 3 prestataires (`complet/entites.json`).
-- Fetch : 275 entités avec au moins un candidat, 43 sans (dont 8 sites injoignables) → capture Chrome en 2 lots (`complet/a-capturer-1.json`, `-2.json` → `capture-1.jsonl`, `-2.jsonl`).
-- Jugement Opus 5.5 via l'API (`scripts/diag-collecte-emails-judge.mts`) : banc d'essai sur le pilote OK (`pilote/jugements-claude.json`). Collecte : 75 entités jugées, puis **crédits API épuisés** (400 « credit balance is too low ») pour 243 entités. Repli : mêmes consigne et schéma, jugés par des sous-agents Sonnet (`complet/lot-N.jsonl` → `lot-N.answers.jsonl`, relus par `JUDGE_ANSWERS`). Décision en code inchangée.
-- Migration `supabase/migrations/20261201000000_contact_emails.sql` écrite, pas appliquée. Script d'insertion : `scripts/contact-emails-apply.mts`.
-
-- Collecte terminée : 270 lignes insérées dans `contact_emails` (migration appliquée en prod le 2026-11-29), 267 salons et 3 prestataires. Détail : `rapport-final.md`, `checks.md`.
+## Clôture
+- 2026-11-30 : contrôle de 20 lignes, arbitrages, branchement d'agoris-mail faits (détail dans `rapport-final.md` § Clôture). Chantier terminé.
 
 ## Prochaine action
-PR vers main avec CI verte, puis décisions de Julien (suites dans `tasks/todo.md`).
-- Les fichiers de données sont sortis du repo (un push qui les contenait a été bloqué pour risque de fuite d'informations) : ils sont dans le dossier de notes local `collecte-emails-brut/`, et la base fait foi.
+Aucune : chantier clos.

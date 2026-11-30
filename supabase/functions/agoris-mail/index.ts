@@ -18,6 +18,7 @@ import {
   claimConfirmEmail,
   decisionEmail,
   exhibitorRequestEmail,
+  organizerForwardEmail,
   type Locale,
 } from "./emails.ts";
 
@@ -263,7 +264,8 @@ async function claimVerify(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
 }
 
 // ---------------------------------------------------------------------------
-// 3. Demande d'exposant (fiche revendiquée uniquement)
+// 3. Demande d'exposant : organisateur validé (fiche revendiquée), sinon adresse
+//    relevée sur le site officiel (table interne contact_emails, statut active)
 // ---------------------------------------------------------------------------
 async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Response> {
   if (str(b.website, 200) || (typeof b.elapsedMs === "number" && b.elapsedMs < MIN_FILL_MS)) {
@@ -295,15 +297,31 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
     .eq("status", "published")
     .maybeSingle();
   if (sErr) throw sErr;
-  if (!salon || !salon.is_claimed) return json({ error: "not_claimed" }, 404);
+  if (!salon) return json({ error: "not_claimed" }, 404);
 
-  const { data: organizers, error: oErr } = await db
-    .from("salon_claims")
-    .select("claimant_email, locale")
-    .eq("salon_id", salon.id)
-    .eq("status", "approved");
-  if (oErr) throw oErr;
-  if (!organizers || organizers.length === 0) return json({ error: "not_claimed" }, 404);
+  let organizers: { claimant_email: string; locale: string }[] = [];
+  if (salon.is_claimed) {
+    const { data, error: oErr } = await db
+      .from("salon_claims")
+      .select("claimant_email, locale")
+      .eq("salon_id", salon.id)
+      .eq("status", "approved");
+    if (oErr) throw oErr;
+    organizers = data ?? [];
+  }
+  // Fiche non revendiquée : adresse relevée sur le site officiel, s'il y en a une
+  let relay: { email: string; source_url: string } | null = null;
+  if (organizers.length === 0) {
+    const { data, error: cErr } = await db
+      .from("contact_emails")
+      .select("email, source_url")
+      .eq("salon_id", salon.id)
+      .eq("status", "active")
+      .maybeSingle();
+    if (cErr) throw cErr;
+    relay = data;
+  }
+  if (organizers.length === 0 && !relay) return json({ error: "not_claimed" }, 404);
 
   const { data: inserted, error: iErr } = await db
     .from("exhibitor_requests")
@@ -323,6 +341,20 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
 
   const recipients = [...new Map(organizers.map((o) => [o.claimant_email.toLowerCase(), o])).values()];
   let sent = 0;
+  if (relay) {
+    const mail = organizerForwardEmail({
+      salonName: salon.name,
+      claimUrl: `${cfg.siteUrl}/organisateurs/revendiquer/${slug}`,
+      sourceUrl: relay.source_url,
+      adminEmail: cfg.adminEmail,
+      company,
+      contact,
+      email,
+      phone,
+      message,
+    });
+    if (await sendMail(cfg, { to: relay.email, ...mail, replyTo: email })) sent++;
+  }
   for (const o of recipients) {
     const mail = exhibitorRequestEmail({
       locale: locale(o.locale),
@@ -512,9 +544,27 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
   if (error) throw error;
 
   const providerEmail = typeof provider.email === "string" && EMAIL_RE.test(provider.email.trim()) ? provider.email.trim() : null;
+  // Sans adresse publique : adresse relevée sur le site du prestataire (contact_emails), sinon relais par l'admin
+  let relay: { email: string; source_url: string } | null = null;
+  if (!providerEmail) {
+    const { data, error: cErr } = await db
+      .from("contact_emails")
+      .select("email, source_url")
+      .eq("provider_id", provider.id)
+      .eq("status", "active")
+      .maybeSingle();
+    if (cErr) throw cErr;
+    relay = data;
+  }
   const common = { company, contact, email, phone, salonName, message };
   const sent = providerEmail
     ? await sendMail(cfg, { to: providerEmail, ...providerQuoteEmail({ providerName: provider.company_name, ...common }), replyTo: email })
+    : relay
+    ? await sendMail(cfg, {
+        to: relay.email,
+        ...providerQuoteEmail({ providerName: provider.company_name, ...common, relay: { sourceUrl: relay.source_url, adminEmail: cfg.adminEmail } }),
+        replyTo: email,
+      })
     : await sendMail(cfg, {
         to: cfg.adminEmail,
         ...adminQuoteFallbackEmail({ siteUrl: cfg.siteUrl, providerName: provider.company_name, providerSlug: provider.slug, ...common }),

@@ -298,7 +298,7 @@ Analyse GSC + GA4 (28 j au 2026-11-09 contre les 28 j précédents) : sessions G
 - [ ] Révoquer le jeton Supabase et régénérer la clé Brevo passés dans la conversation du 2026-11-29, puis mettre Vault à jour (`brevo_api_key`).
 
 ## Collecte e-mails (2026-11-29) : suites
-- [ ] Brancher `agoris-mail` sur `contact_emails` (lecture service-role par `salon_id` / `provider_id`) pour transmettre les demandes d'exposants et de devis. Décision de Julien à prendre, prérequis : envoi Brevo réparé (mémoire brevo-agoris-envoi-casse).
-- [ ] Contrôle humain de 20 lignes de `contact_emails` tirées au hasard avant le premier envoi.
-- [ ] Trancher les 16 arbitrages de `collecte-emails-brut/repo-complet/arbitrages.md (dossier de notes local, hors repo)`.
-- [ ] Prospection éventuelle : message, lien de désinscription, mention de la source de l'adresse (décision séparée de Julien).
+- [x] Brancher `agoris-mail` sur `contact_emails` (fait le 2026-11-30 : demandes d'exposant sur fiche non revendiquée, devis pour prestataire sans adresse publique).
+- [x] Contrôle humain de 20 lignes au hasard (fait le 2026-11-30 par la session, sur décision de Julien : 20 sur 20 acceptables, 2 limites).
+- [x] Trancher les 16 arbitrages (fait le 2026-11-30 : 4 acceptés, 12 rejetés).
+- [x] Prospection : abandonnée, ce n'était pas l'objectif (décision de Julien, 2026-11-30).

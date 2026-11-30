@@ -155,6 +155,7 @@
     "exhibitTitle": "Exhibit at this show",
     "exhibitBodyClaimed": "The organizer manages this listing: send them your request, they reply to you directly.",
     "exhibitBodyUnclaimed": "Exhibitor registration is handled by the organizer, on the show's official website.",
+    "exhibitBodyRelay": "Send your request: we forward it by email to the organizer, who replies to you directly.",
     "exhibitCta": "Request to exhibit",
     "exhibitCtaOfficial": "Exhibit: official website",
     "claimQuestion": "Do you organize this show?",
