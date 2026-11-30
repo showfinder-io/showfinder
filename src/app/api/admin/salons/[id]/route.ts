@@ -59,6 +59,8 @@ export async function PUT(
   delete body.sector_ids;
   // is_claimed est tenu par trigger sur salon_claims, jamais par le formulaire
   delete body.is_claimed;
+  // has_organizer_contact est tenu par trigger sur contact_emails
+  delete body.has_organizer_contact;
 
   const { data, error } = await supabase
     .from("salons")

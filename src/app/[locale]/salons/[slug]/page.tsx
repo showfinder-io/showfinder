@@ -426,13 +426,15 @@ export default async function SalonPage({ params }: Props) {
       </section>
 
       {/* 3 bis. EXPOSER + REVENDICATION : demande d'exposant transmise à
-            l'organisateur si la fiche est revendiquée, sinon lien mesuré vers
-            le site officiel ; lien « Vous organisez ce salon ? » partout. */}
+            l'organisateur si la fiche est revendiquée ou si son adresse est
+            connue (contact_emails), sinon lien mesuré vers le site officiel ;
+            lien « Vous organisez ce salon ? » partout. */}
       <SalonOrganizerBlock
         slug={slug}
         name={salon.name}
         websiteUrl={salon.website_url}
         isClaimed={salon.is_claimed === true}
+        hasOrganizerContact={salon.has_organizer_contact === true}
       />
 
       {/* 4. BLOC VISUEL — photo réelle scrapable affichée en object-contain

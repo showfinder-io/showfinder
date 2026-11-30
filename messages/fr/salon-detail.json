@@ -155,6 +155,7 @@
     "exhibitTitle": "Exposer à ce salon",
     "exhibitBodyClaimed": "L'organisateur gère cette fiche : envoyez-lui votre demande, il vous répond directement.",
     "exhibitBodyUnclaimed": "Les inscriptions exposants se font auprès de l'organisateur, sur le site officiel du salon.",
+    "exhibitBodyRelay": "Envoyez votre demande : nous la transmettons par e-mail à l'organisateur, qui vous répond directement.",
     "exhibitCta": "Demander à exposer",
     "exhibitCtaOfficial": "Exposer : site officiel",
     "claimQuestion": "Vous organisez ce salon ?",

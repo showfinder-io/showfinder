@@ -59,3 +59,24 @@ Sécurité (règle 15) :
 - **Aucun fichier de données n'est dans le repo** : ni les entités, ni les candidats, captures, jugements, revérifications, `resultats.json` ou la liste des arbitrages. Ils contiennent des adresses, nominatives comprises pour les fichiers bruts. Ils sont gardés en local, hors du repo, dans le dossier de notes de la session (`~/Library/Application Support/Claude/side-session-notes/local_ffc9e763-…/collecte-emails-brut/` : `pilote/`, `complet/`, `repo-pilote/`, `repo-complet/`, dont `repo-complet/arbitrages.md` et `repo-complet/resultats.json`).
 - **Adresses nominatives masquées** dans les extraits enregistrés en base (18 lignes), par « [adresse nominative masquée] ». Les noms de personnes qui figurent dans le texte des pages publiques restent.
 - Scripts du repo : `scripts/diag-collecte-emails-{fetch,judge,retenues,presence,final}.mts` (chaîne), `scripts/contact-emails-apply.mts` (insertion), `scripts/test-salons-public-access.mts` (couvre `contact_emails`).
+
+## Clôture (2026-11-30)
+
+Julien abandonne la prospection, qui n'était pas son objectif, et confie à la session les autres suites.
+
+- **Contrôle de 20 lignes au hasard** : 20 sur 20 acceptables, aucune erreur. 2 cas limites :
+  - SudVinBio (Millésime BIO) : contact@ est l'adresse générale de l'organisateur, mais sa page renvoie les questions sur le salon vers un formulaire ;
+  - Grand Pavois : l'adresse générale est citée dans un passage sur les données personnelles.
+- **Arbitrages : 4 acceptés, 12 rejetés.**
+  - Acceptés : comm@anpph.fr, contact@cycleau.fr (3 salons), commercial@euroforest.fr, et info@premierevision.com pour Tranoï (Première Vision est propriétaire du site, d'après les mentions légales).
+  - Rejetés : adresses de services sans rapport, de prestataires extérieurs ou d'agences, réservées aux visiteurs, d'un service technique ou du service abonnements, publiées sous le nom d'une personne, ou seulement nominatives.
+  - La table compte **276 lignes**, et **273 salons publiés** ont une adresse connue.
+- **Branchement d'`agoris-mail`** (Edge Function déployée le 2026-11-30) :
+  - **Demande d'exposant** sur une fiche non revendiquée : si une adresse est connue, la fiche affiche le formulaire « Demander à exposer » au lieu du seul lien vers le site officiel, et la demande part à l'adresse relevée, la réponse revenant directement chez l'exposant. L'e-mail dit d'où vient l'adresse, invite à revendiquer la fiche et donne le moyen de ne plus rien recevoir (écrire à l'adresse admin, qui passe la ligne en `opted_out`).
+  - **Devis** pour un prestataire sans adresse publique : envoi à l'adresse relevée, avec la même mention, sinon relais par l'admin comme avant.
+  - **Indicateur public** `salons.has_organizer_contact` (booléen seul, tenu par trigger, migration `20261202000000`). L'adresse reste interne.
+- **Tests sans destinataire réel** (adresses `@example.invalid`, lignes supprimées après) :
+  - sans adresse : refus 404, comme avant ;
+  - avec adresse : demande enregistrée et transmise (`notified_count` à 1), devis relayé (200) ;
+  - trigger : passer la ligne en `opted_out` retire l'indicateur, la réactiver le remet ;
+  - interface vérifiée en local : formulaire sur Petrochymia, lien vers le site officiel sur E-world.

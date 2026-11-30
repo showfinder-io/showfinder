@@ -3,6 +3,8 @@
 // Bloc « Exposer à ce salon » + « Vous organisez ce salon ? » de la fiche.
 // - Fiche revendiquée : formulaire de demande d'exposant, transmis par e-mail
 //   à l'organisateur validé.
+// - Fiche non revendiquée mais adresse de l'organisateur connue (contact_emails,
+//   interne) : même formulaire, transmis à cette adresse par agoris-mail.
 // - Fiche non revendiquée : lien vers le site officiel, mesuré dans GA4
 //   (exhibit_intent_click), sans collecte de données personnelles.
 
@@ -24,18 +26,21 @@ type Props = {
   name: string;
   websiteUrl: string | null;
   isClaimed: boolean;
+  hasOrganizerContact: boolean;
 };
 
 const inputClass =
   "w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-prune outline-none focus:ring-2 focus:ring-prune/20";
 const labelClass = "block text-sm font-medium text-prune";
 
-export function SalonOrganizerBlock({ slug, name, websiteUrl, isClaimed }: Props) {
+export function SalonOrganizerBlock({ slug, name, websiteUrl, isClaimed, hasOrganizerContact }: Props) {
   const t = useTranslations("salon-detail.organizer");
   const [open, setOpen] = useState(false);
 
-  // Rien à proposer à l'exposant sans site officiel ni organisateur actif.
-  const showExhibit = isClaimed || !!websiteUrl;
+  // Formulaire si l'organisateur est joignable (fiche revendiquée ou adresse connue)
+  const canRequest = isClaimed || hasOrganizerContact;
+  // Rien à proposer à l'exposant sans site officiel ni organisateur joignable.
+  const showExhibit = canRequest || !!websiteUrl;
 
   return (
     <section className="mt-12 rounded-lg border border-border bg-papier p-6 md:p-8">
@@ -53,14 +58,14 @@ export function SalonOrganizerBlock({ slug, name, websiteUrl, isClaimed }: Props
               {t("exhibitTitle")}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {isClaimed ? t("exhibitBodyClaimed") : t("exhibitBodyUnclaimed")}
+              {isClaimed ? t("exhibitBodyClaimed") : canRequest ? t("exhibitBodyRelay") : t("exhibitBodyUnclaimed")}
             </p>
           </div>
-          {isClaimed ? (
+          {canRequest ? (
             <button
               type="button"
               onClick={() => {
-                trackEvent("exhibit_intent_click", { slug, mode: "form" });
+                trackEvent("exhibit_intent_click", { slug, mode: isClaimed ? "form" : "form_relay" });
                 setOpen(true);
               }}
               className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-prune px-4 py-2.5 text-sm font-medium text-papier transition-opacity hover:opacity-90"
@@ -94,7 +99,7 @@ export function SalonOrganizerBlock({ slug, name, websiteUrl, isClaimed }: Props
         </Link>
       </p>
 
-      {isClaimed && <ExhibitorRequestSheet slug={slug} name={name} open={open} onOpenChange={setOpen} />}
+      {canRequest && <ExhibitorRequestSheet slug={slug} name={name} open={open} onOpenChange={setOpen} />}
     </section>
   );
 }
