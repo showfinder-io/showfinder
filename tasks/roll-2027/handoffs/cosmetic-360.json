@@ -1,0 +1,25 @@
+{
+  "slug": "cosmetic-360",
+  "name": "Cosmetic 360",
+  "status": "roll-pret",
+  "checked_at": "2026-11-30",
+  "current": {
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-15",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "Carrousel du Louvre"
+  },
+  "next": {
+    "start_date": "2027-10-13",
+    "end_date": "2027-10-14",
+    "edition_year": 2027,
+    "city": "Paris",
+    "venue": "Carrousel du Louvre"
+  },
+  "source_url": "https://www.cosmetic-360.com",
+  "quote": "13-14 OCTOBRE 2027 | CARROUSEL DU LOUVRE PARIS",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Dates et lieu lus sans ambiguïté en en-tête du site officiel, même ville et même lieu que l'édition actuelle. Écart cohérent avec la fréquence annuelle."
+}

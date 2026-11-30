@@ -1,0 +1,25 @@
+{
+  "slug": "solar-storage-live-paris",
+  "name": "Solar & Storage Live Paris",
+  "status": "a-arbitrer",
+  "checked_at": "2026-11-30",
+  "current": {
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-15",
+    "edition_year": 2026,
+    "city": "Le Bourget",
+    "venue": "Parc des Expositions Paris Le Bourget"
+  },
+  "next": {
+    "start_date": null,
+    "end_date": null,
+    "edition_year": 2027,
+    "city": "Le Bourget",
+    "venue": "Parc des Expositions Paris Le Bourget"
+  },
+  "source_url": "https://www.terrapinn.com/exhibition/solar-storage-live-paris/index.stm",
+  "quote": "6 et 7 octobre 2027 | Paris Le Bourget [...] Solar & Storage Live Paris 13 – 14 octobre 2027 Paris Le Bourget, France",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Le site officiel de l'organisateur Terrapinn donne deux dates différentes pour l'édition 2027 : « 6 et 7 octobre 2027 » en en-tête (date qui semble en fait reprise de Solar & Storage Live Italia juste au-dessus dans la liste des événements) et « 13-14 octobre 2027 » dans le bloc « Nos événements ». Mention contradictoire sur le site, à trancher par un humain avant tout roll."
+}
