@@ -1,0 +1,19 @@
+{
+  "slug": "gazelec-paris",
+  "name": "Gazelec",
+  "status": "non-annoncee",
+  "checked_at": "2026-11-30",
+  "current": {
+    "start_date": "2026-10-12",
+    "end_date": "2026-10-14",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "CNIT Forest - Paris La Défense"
+  },
+  "next": null,
+  "source_url": "https://www.congresgazelec.com",
+  "quote": "Inscription 2027",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Site congresgazelec.com vivant, encore centré sur l'édition des 12, 13 et 14 octobre 2026 au CNIT Forest. Un lien de menu « Inscription 2027 » laisse supposer une édition 2027, mais aucune date ni lieu n'est publié."
+}

@@ -2,6 +2,19 @@
 
 Rapport alimenté chaque lundi par la routine cloud agoris-roll-2027-watch (détection des fiches publiées à édition passée, vérification des dates de la prochaine édition sur les sites officiels, handoffs dans handoffs/). Depuis le 2026-09-21 : la routine merge sa PR elle-même, puis .github/workflows/roll-apply.yml applique en base les roll-pret qui passent les garde-fous (scripts/roll-guards.ts). Résultats et rejets dans journal.json, refresh éditorial des fiches roulées via scripts/roll-apply-handoffs.ts --queue.
 
+## Lot du 2026-11-30
+
+| Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
+|------|-----------:|--------|------------------------------|--------|
+| enerj-meeting-lyon | 76 jours | non-annoncee | Site vivant, encore centré sur l'édition du 15 septembre 2026. Le site mère annonce déjà Paris, Marseille et Nantes 2027, mais aucune date Lyon 2027 n'est publiée | https://lyon.enerj-meeting.com |
+| les-assises-dechets-nantes | 60 jours | non-annoncee | Site vivant (mis à jour le 11/09/2026), toujours centré sur la 19e édition tenue les 30/09 et 01/10/2026. Événement bisannuel, aucune date 2028 publiée | https://www.assises-dechets.org |
+| salon-sme-paris | 47 jours | non-annoncee | Seule l'année est annoncée (« Rendez-vous en 2027 »), aucune date précise ni lieu confirmé | https://www.salonsme.com |
+| gazelec-paris | 47 jours | non-annoncee | Site encore centré sur l'édition du 12-14 octobre 2026. Un lien « Inscription 2027 » laisse supposer une édition 2027 mais sans date ni lieu publiés | https://www.congresgazelec.com |
+| cosmetic-360 | 46 jours | roll-pret | 13 au 14 octobre 2027, Carrousel du Louvre, Paris (ville et lieu inchangés) | https://www.cosmetic-360.com |
+| solar-storage-live-paris | 46 jours | a-arbitrer | Le site officiel de l'organisateur donne deux dates contradictoires pour 2027 (6-7 octobre et 13-14 octobre) pour Paris Le Bourget | https://www.terrapinn.com/exhibition/solar-storage-live-paris/index.stm |
+
+Reste à traiter : 61 fiches périmées
+
 ## Lot du 2026-11-23
 
 | Slug | Ancienneté | Statut | Prochaine édition / raison | Source |

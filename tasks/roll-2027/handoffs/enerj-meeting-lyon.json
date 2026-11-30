@@ -2,7 +2,7 @@
   "slug": "enerj-meeting-lyon",
   "name": "EnerJ-meeting Lyon",
   "status": "non-annoncee",
-  "checked_at": "2026-10-26",
+  "checked_at": "2026-11-30",
   "current": {
     "start_date": "2026-09-15",
     "end_date": "2026-09-15",
@@ -11,9 +11,9 @@
     "venue": "Palais de la Bourse"
   },
   "next": null,
-  "source_url": "https://lyon.enerj-meeting.com",
-  "quote": "EnerJ-meeting Lyon 15/09/2026 (...) Edition Lyon 2026 (...) Autres editions Paris 2027 Marseille 2027 Nantes 2027",
+  "source_url": null,
+  "quote": null,
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Site officiel vivant et a jour sur le reseau EnerJ-meeting (Paris, Marseille et Nantes annoncent deja 2027) mais Lyon reste fige sur l'edition 2026 : aucune date 2027 publiee pour Lyon a ce jour. Deuxieme verification identique a celle du 2026-09-21."
+  "notes": "Site lyon.enerj-meeting.com vivant et à jour (titre et page infos pratiques encore sur l'édition du 15 septembre 2026). Le site mère enerj-meeting.com annonce déjà Paris 2027, Marseille 2027 et Nantes 2027 dans son menu « Autres éditions », mais aucune date de prochaine édition Lyon n'est publiée nulle part sur le site."
 }
