@@ -1,0 +1,19 @@
+{
+  "slug": "econova",
+  "name": "Econova",
+  "status": "non-annoncee",
+  "checked_at": "2026-12-07",
+  "current": {
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-15",
+    "edition_year": 2026,
+    "city": "Rennes",
+    "venue": "Parc Expo Rennes Aéroport"
+  },
+  "next": null,
+  "source_url": "https://econova.ovh/",
+  "quote": "RENNES - 14 & 15 OCTOBRE 2026 PARC EXPO - HALL 10B",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Page d'accueil et page Actualités consultées : seules les dates de l'édition 2026 (14 et 15 octobre) sont mentionnées. Aucune date de 2027 ni annonce de prochaine édition trouvée."
+}

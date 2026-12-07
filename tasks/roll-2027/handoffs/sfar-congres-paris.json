@@ -1,8 +1,8 @@
 {
   "slug": "sfar-congres-paris",
   "name": "Congrès SFAR",
-  "status": "non-annoncee",
-  "checked_at": "2026-11-02",
+  "status": "roll-pret",
+  "checked_at": "2026-12-07",
   "current": {
     "start_date": "2026-09-16",
     "end_date": "2026-09-18",
@@ -10,10 +10,16 @@
     "city": "Paris",
     "venue": "Palais des Congrès de Paris"
   },
-  "next": null,
+  "next": {
+    "start_date": "2027-09-22",
+    "end_date": "2027-09-24",
+    "edition_year": 2027,
+    "city": "Paris",
+    "venue": "Palais des Congrès de Paris"
+  },
   "source_url": "https://www.sfar-lecongres.com/",
-  "quote": "Le congrès annuel de la SFAR aura lieu au Palais des congrès de la Porte Maillot à Paris",
+  "quote": "le congrès de la SFAR aura lieu au Palais des congrès de la Porte Maillot à Paris du mercredi 22 au vendredi 24 septembre 2027",
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Revalidation du handoff du 2026-09-28 (plus de 28 jours). Site SPA (inwink) toujours limité à l'édition 2026 (16-18 septembre, Palais des Congrès Porte Maillot). Aucune annonce de l'édition 2027 ; le site renvoie vers sfar.org ou sfarlecongres@hopscotch.one pour la suite."
+  "notes": "Page d'accueil cohérente avec le schema.org Event (startDate 2027-09-22, endDate 2027-09-24, location Palais des Congrès de Paris). Même ville et même lieu que l'édition actuelle. Aucune ambiguïté relevée."
 }

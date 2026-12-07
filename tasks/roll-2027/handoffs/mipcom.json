@@ -1,0 +1,25 @@
+{
+  "slug": "mipcom",
+  "name": "MIPCOM CANNES",
+  "status": "a-arbitrer",
+  "checked_at": "2026-12-07",
+  "current": {
+    "start_date": "2026-10-12",
+    "end_date": "2026-10-15",
+    "edition_year": 2026,
+    "city": "Cannes",
+    "venue": "Palais des Festivals et des Congrès"
+  },
+  "next": {
+    "start_date": "2027-10-18",
+    "end_date": null,
+    "edition_year": 2027,
+    "city": "Cannes",
+    "venue": "Palais des Festivals et des Congrès"
+  },
+  "source_url": "https://www.mipcom.com",
+  "quote": "18-21 October 2027 Palais des Festivals, Cannes",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Le texte visible de la page (bandeau de navigation) annonce '18-21 October 2027 Palais des Festivals, Cannes', cohérent avec la ville et le lieu actuels. Mais le balisage schema.org Event de la même page est contradictoire : startDate à 2027-10-18 et endDate à 2026-10-21 (année qui ne correspond pas). Date de fin non confirmée de façon fiable, à arbitrer humainement avant tout roll."
+}

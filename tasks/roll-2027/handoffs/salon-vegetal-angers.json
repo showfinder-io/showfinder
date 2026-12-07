@@ -2,7 +2,7 @@
   "slug": "salon-vegetal-angers",
   "name": "Salon du Végétal",
   "status": "non-annoncee",
-  "checked_at": "2026-11-02",
+  "checked_at": "2026-12-07",
   "current": {
     "start_date": "2026-09-15",
     "end_date": "2026-09-17",
@@ -12,8 +12,8 @@
   },
   "next": null,
   "source_url": "https://www.salonduvegetal.com",
-  "quote": "Le Salon du Végétal à Angers, est un évènement biennal de référence",
+  "quote": "La prochaine édition du Salon du Végétal, qui se tiendra à Angers en 2026",
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Revalidation du handoff du 2026-09-28 (plus de 28 jours). Le site ne montre toujours que l'édition 2026 (15-17 septembre, Parc des Expositions d'Angers). Salon biennal, prochaine édition attendue en 2028 mais aucune date publiée à ce jour."
+  "notes": "Salon bisannuel. La page d'accueil ne mentionne que l'édition 2026 (Rendez-vous au Parc des Expositions - Angers les 15, 16 et 17 septembre 2026), déjà passée. Aucune date de 2028 ni mention de prochaine édition trouvée sur le site."
 }

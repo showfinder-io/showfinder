@@ -2,6 +2,19 @@
 
 Rapport alimenté chaque lundi par la routine cloud agoris-roll-2027-watch (détection des fiches publiées à édition passée, vérification des dates de la prochaine édition sur les sites officiels, handoffs dans handoffs/). Depuis le 2026-09-21 : la routine merge sa PR elle-même, puis .github/workflows/roll-apply.yml applique en base les roll-pret qui passent les garde-fous (scripts/roll-guards.ts). Résultats et rejets dans journal.json, refresh éditorial des fiches roulées via scripts/roll-apply-handoffs.ts --queue.
 
+## Lot du 2026-12-07
+
+| Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
+|------|-----------:|--------|------------------------------|--------|
+| salon-vegetal-angers | 81 jours | non-annoncee | Site vivant, toujours centré sur l'édition du 15-17 septembre 2026 (déjà passée). Salon bisannuel, aucune date 2028 publiée | https://www.salonduvegetal.com |
+| sfar-congres-paris | 80 jours | roll-pret | 22 au 24 septembre 2027, Palais des Congrès de Paris (ville et lieu inchangés) | https://www.sfar-lecongres.com/ |
+| micronora-besancon | 66 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-02, plus de 28 jours) : site toujours centré sur l'édition 2026, aucune date 2028 publiée | https://www.micronora.com |
+| top-transport-europe-marseille | 53 jours | roll-pret | 13 au 14 octobre 2027, Palais du Pharo, Marseille (ville et lieu inchangés) | https://www.toptransporteurope.com |
+| mipcom | 53 jours | a-arbitrer | Bandeau du site annonce 18-21 octobre 2027 à Cannes, mais le balisage schema.org de la même page donne une date de fin en 2026 (incohérence) : fin d'édition non confirmée de façon fiable | https://www.mipcom.com |
+| econova | 53 jours | non-annoncee | Site toujours centré sur l'édition des 14-15 octobre 2026 (déjà passée), aucune date 2027 publiée | https://econova.ovh/ |
+
+Reste à traiter : 75 fiches périmées
+
 ## Lot du 2026-11-30
 
 | Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
