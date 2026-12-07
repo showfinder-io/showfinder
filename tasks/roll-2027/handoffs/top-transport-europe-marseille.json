@@ -1,0 +1,25 @@
+{
+  "slug": "top-transport-europe-marseille",
+  "name": "Top Transport Europe",
+  "status": "roll-pret",
+  "checked_at": "2026-12-07",
+  "current": {
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-15",
+    "edition_year": 2026,
+    "city": "Marseille",
+    "venue": "Palais du Pharo"
+  },
+  "next": {
+    "start_date": "2027-10-13",
+    "end_date": "2027-10-14",
+    "edition_year": 2027,
+    "city": "Marseille",
+    "venue": "Palais du Pharo"
+  },
+  "source_url": "https://www.toptransporteurope.com",
+  "quote": "Rendez-vous les 13 & 14 octobre 2027 au Palais du Pharo à Marseille.",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Le site présente aussi une édition Top Transport à Saint-Malo (9 et 10 juin 2027), mais l'édition Marseille / Palais du Pharo correspondant à cette fiche reste à Marseille, même lieu, pour 2027. Pas d'ambiguïté sur l'édition concernée."
+}

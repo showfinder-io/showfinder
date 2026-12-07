@@ -2,7 +2,7 @@
   "slug": "micronora-besancon",
   "name": "Micronora",
   "status": "non-annoncee",
-  "checked_at": "2026-11-02",
+  "checked_at": "2026-12-07",
   "current": {
     "start_date": "2026-09-29",
     "end_date": "2026-10-02",
@@ -12,8 +12,8 @@
   },
   "next": null,
   "source_url": "https://www.micronora.com",
-  "quote": "Du 29 septembre au 02 octobre 2026",
+  "quote": "Exposants 2026",
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Salon biennal. Page d'accueil, page Presse et page Infos pratiques consultées : toutes ne mentionnent que l'édition 2026 (Parc des Expositions Micropolis, Besançon). Aucune date annoncée pour la prochaine édition."
+  "notes": "Revérification (dernier contrôle le 2026-11-02, plus de 28 jours). Salon bisannuel. La page d'accueil (dateModified 2026-11-19) parle toujours de l'édition 2026 (Exposants 2026, Infos pratiques). Aucune date de 2028 annoncée. Statut inchangé depuis le dernier passage."
 }
