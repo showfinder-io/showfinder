@@ -744,5 +744,33 @@
     },
     "source_url": "https://www.cosmetic-360.com",
     "reasons": []
+  },
+  "sfar-congres-paris": {
+    "outcome": "applied",
+    "at": "2026-12-07",
+    "from": {
+      "start_date": "2026-09-16",
+      "end_date": "2026-09-18"
+    },
+    "to": {
+      "start_date": "2027-09-22",
+      "end_date": "2027-09-24",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.sfar-lecongres.com/",
+    "reasons": []
+  },
+  "top-transport-europe-marseille": {
+    "outcome": "rejected",
+    "at": "2026-12-07",
+    "from": {
+      "start_date": "2026-10-14",
+      "end_date": "2026-10-15"
+    },
+    "to": null,
+    "source_url": "https://www.toptransporteurope.com",
+    "reasons": [
+      "source_url injoignable à la relecture"
+    ]
   }
 }
