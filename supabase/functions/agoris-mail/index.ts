@@ -12,6 +12,7 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import {
   adminClaimEmail,
   adminContactEmail,
+  adminForwardCopyEmail,
   adminQuoteFallbackEmail,
   adminReportEmail,
   providerQuoteEmail,
@@ -341,6 +342,7 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
 
   const recipients = [...new Map(organizers.map((o) => [o.claimant_email.toLowerCase(), o])).values()];
   let sent = 0;
+  const delivered: { email: string; origin: string; sent: boolean }[] = [];
   if (relay) {
     const mail = organizerForwardEmail({
       salonName: salon.name,
@@ -353,7 +355,9 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
       phone,
       message,
     });
-    if (await sendMail(cfg, { to: relay.email, ...mail, replyTo: email })) sent++;
+    const ok = await sendMail(cfg, { to: relay.email, ...mail, replyTo: email });
+    if (ok) sent++;
+    delivered.push({ email: relay.email, origin: "adresse relevée sur le site officiel", sent: ok });
   }
   for (const o of recipients) {
     const mail = exhibitorRequestEmail({
@@ -365,12 +369,31 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
       phone,
       message,
     });
-    if (await sendMail(cfg, { to: o.claimant_email, ...mail, replyTo: email })) sent++;
+    const ok = await sendMail(cfg, { to: o.claimant_email, ...mail, replyTo: email });
+    if (ok) sent++;
+    delivered.push({ email: o.claimant_email, origin: "organisateur ayant revendiqué la fiche", sent: ok });
   }
   await db
     .from("exhibitor_requests")
     .update({ notified_at: sent > 0 ? new Date().toISOString() : null, notified_count: sent })
     .eq("id", inserted.id);
+
+  // Copie interne pour le suivi : un échec ici ne doit pas faire échouer la demande.
+  await sendMail(cfg, {
+    to: cfg.adminEmail,
+    ...adminForwardCopyEmail({
+      kind: "exposant",
+      targetName: salon.name,
+      targetUrl: `${cfg.siteUrl}/salons/${slug}`,
+      recipients: delivered,
+      company,
+      contact,
+      email,
+      phone,
+      message,
+    }),
+    replyTo: email,
+  });
 
   if (sent === 0) return json({ error: "mail_failed" }, 502);
   return json({ ok: true });
@@ -570,6 +593,21 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
         ...adminQuoteFallbackEmail({ siteUrl: cfg.siteUrl, providerName: provider.company_name, providerSlug: provider.slug, ...common }),
         replyTo: email,
       });
+  // Copie interne pour le suivi quand la demande part chez le prestataire (le relais par l'admin arrive déjà à l'admin).
+  const forwardedTo = providerEmail ?? relay?.email ?? null;
+  if (forwardedTo) {
+    await sendMail(cfg, {
+      to: cfg.adminEmail,
+      ...adminForwardCopyEmail({
+        kind: "devis",
+        targetName: provider.company_name,
+        targetUrl: `${cfg.siteUrl}/prestataires/${provider.slug}`,
+        recipients: [{ email: forwardedTo, origin: providerEmail ? "adresse publique du prestataire" : "adresse relevée sur son site", sent }],
+        ...common,
+      }),
+      replyTo: email,
+    });
+  }
   if (!sent) return json({ error: "mail_failed" }, 502);
   // Le navigateur ne reçoit jamais l'adresse du prestataire.
   return json({ ok: true });
