@@ -276,6 +276,37 @@ export function adminReportEmail(p: {
   };
 }
 
+// Copie interne d'une demande transmise à un organisateur ou à un prestataire, pour le suivi admin.
+export function adminForwardCopyEmail(p: {
+  kind: "exposant" | "devis";
+  targetName: string;
+  targetUrl: string;
+  recipients: { email: string; origin: string; sent: boolean }[];
+  company: string;
+  contact: string;
+  email: string;
+  phone: string | null;
+  salonName?: string | null;
+  message: string;
+}): { subject: string; html: string } {
+  const label = p.kind === "exposant" ? "Demande d'exposant" : "Demande de devis";
+  const delivered = p.recipients.some((r) => r.sent);
+  const lines = p.recipients
+    .map((r) => `<li>${escapeHtml(r.email)} (${escapeHtml(r.origin)})${r.sent ? "" : " : envoi refusé par Brevo"}</li>`)
+    .join("");
+  return {
+    subject: `[Agoris] ${label} ${delivered ? "transmise" : "NON transmise"} : ${p.targetName}`,
+    html: layout(
+      `<p>${label} pour <a href="${escapeHtml(p.targetUrl)}">${escapeHtml(p.targetName)}</a>${p.salonName ? `, salon concerné : ${escapeHtml(p.salonName)}` : ""}.</p>
+<p>Transmise à :</p><ul style="padding-left:20px;margin:8px 0;">${lines}</ul>
+<p><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}</p>
+${quoteBlock(p.message)}
+<p style="font-size:13px;">Copie pour suivi : le destinataire répond directement au demandeur. Répondre à cet e-mail écrit au demandeur.</p>`,
+      "Notification interne Agoris."
+    ),
+  };
+}
+
 // Adresses relevées sur le site de l'entreprise (table contact_emails) : le destinataire
 // n'a rien demandé à Agoris, l'e-mail dit d'où vient son adresse et comment ne plus rien recevoir.
 function relayNotice(sourceUrl: string, adminEmail: string): string {
