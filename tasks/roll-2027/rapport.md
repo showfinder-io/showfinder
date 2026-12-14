@@ -2,6 +2,19 @@
 
 Rapport alimenté chaque lundi par la routine cloud agoris-roll-2027-watch (détection des fiches publiées à édition passée, vérification des dates de la prochaine édition sur les sites officiels, handoffs dans handoffs/). Depuis le 2026-09-21 : la routine merge sa PR elle-même, puis .github/workflows/roll-apply.yml applique en base les roll-pret qui passent les garde-fous (scripts/roll-guards.ts). Résultats et rejets dans journal.json, refresh éditorial des fiches roulées via scripts/roll-apply-handoffs.ts --queue.
 
+## Lot du 2026-12-14
+
+| Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
+|------|-----------:|--------|------------------------------|--------|
+| sepem-toulouse | 81 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-09, plus de 28 jours) : site inchangé, seule l'année 2028 est annoncée (bisannuel, cohérent), aucune date jour/mois publiée | https://toulouse.sepem-industries.com/ |
+| cfia-toulouse | 81 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-09, plus de 28 jours) : site inchangé, seule l'année 2028 est annoncée (bisannuel, cohérent), aucune date jour/mois publiée | https://toulouse.cfiaexpo.com/fr |
+| assises-port-du-futur | 81 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-09, plus de 28 jours) : site toujours centré sur l'édition 2026, aucune date 2027/2028 annoncée. Salon itinérant (Sète 2023, Dunkerque 2024, Le Havre 2025, Strasbourg 2026) : la prochaine édition pourrait changer de ville | https://www.portdufutur.fr/ |
+| business-hydro | 68 jours | a-arbitrer | Bandeau de la page d'accueil annonce 5-6 octobre 2027 à Grenoble (Alpexpo), mais le balisage schema.org de la même page donne encore 6-7 octobre 2026 : contradiction sur les dates | https://businesshydro.fr/ |
+| preventica-lyon | 67 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-09, plus de 28 jours) : calendrier 2027 publié (Paris, Montpellier, Casablanca), Lyon n'y figure pas | https://www.preventica.com |
+| mondial-auto-paris | 57 jours | a-arbitrer | Seule l'année 2028 est annoncée (« Rendez-vous en octobre 2028 »), aucun jour ni mois précisé | https://www.mondial.paris |
+
+Reste à traiter : 84 fiches périmées
+
 ## Lot du 2026-12-07
 
 | Slug | Ancienneté | Statut | Prochaine édition / raison | Source |

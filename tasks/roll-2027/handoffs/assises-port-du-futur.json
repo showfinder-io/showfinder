@@ -2,7 +2,7 @@
   "slug": "assises-port-du-futur",
   "name": "Assises Port du futur",
   "status": "non-annoncee",
-  "checked_at": "2026-11-09",
+  "checked_at": "2026-12-14",
   "current": {
     "start_date": "2026-09-23",
     "end_date": "2026-09-24",
@@ -15,5 +15,5 @@
   "quote": null,
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Revérification du handoff du 2026-10-05 (plus de 28 jours). Le site est vivant mais ne présente encore que l'édition 2026 (23-24 septembre à Strasbourg, déjà tenue) : aucune date ni ville n'est annoncée pour une prochaine édition."
+  "notes": "Revérification (dernier contrôle le 2026-11-09, plus de 28 jours). Site toujours centré sur l'édition 2026 déjà tenue, aucune date 2027/2028 annoncée. À noter pour un futur contrôle : ce salon est itinérant (« Après Sète en 2023, Dunkerque en 2024 et Le Havre en 2025 », Strasbourg en 2026), donc la prochaine édition pourrait se tenir dans une autre ville, ce qui imposerait a-arbitrer le jour où une date sera publiée."
 }
