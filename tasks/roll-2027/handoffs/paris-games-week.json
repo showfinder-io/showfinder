@@ -1,0 +1,25 @@
+{
+  "slug": "paris-games-week",
+  "name": "Paris Games Week",
+  "status": "roll-pret",
+  "checked_at": "2026-12-21",
+  "current": {
+    "start_date": "2026-10-22",
+    "end_date": "2026-10-25",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "Paris Expo Porte de Versailles"
+  },
+  "next": {
+    "start_date": "2027-10-28",
+    "end_date": "2027-10-31",
+    "edition_year": 2027,
+    "city": "Paris",
+    "venue": "Paris Expo Porte de Versailles"
+  },
+  "source_url": "https://www.parisgamesweek.com",
+  "quote": "From October 28th to October 31th 2027",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Citation lue sur la version anglaise du site (bandeau d'accueil). Lieu reconfirmé ailleurs sur la page : 'Parc des Expositions Paris Expo, Porte de Versailles, 75015 Paris', identique à la fiche."
+}

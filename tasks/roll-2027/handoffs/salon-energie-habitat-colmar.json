@@ -1,8 +1,8 @@
 {
   "slug": "salon-energie-habitat-colmar",
   "name": "Salon Énergie Habitat",
-  "status": "non-annoncee",
-  "checked_at": "2026-11-16",
+  "status": "roll-pret",
+  "checked_at": "2026-12-21",
   "current": {
     "start_date": "2026-03-20",
     "end_date": "2026-03-23",
@@ -10,10 +10,16 @@
     "city": "Colmar",
     "venue": "Parc Expo Colmar"
   },
-  "next": null,
+  "next": {
+    "start_date": "2027-03-19",
+    "end_date": "2027-03-22",
+    "edition_year": 2027,
+    "city": "Colmar",
+    "venue": "Parc Expo Colmar"
+  },
   "source_url": "https://www.energiehabitat-colmar.com",
-  "quote": "45ème SALON ÉNERGIE HABITAT : 20 au 23 Mars 2026. LE rendez-vous de l'habitat du Grand Est ! Du 20 au 23 mars 2026, Vivez à l'heure de l'habitat et de votre confort !",
+  "quote": "46ème SALON ÉNERGIE HABITAT : 19 au 22 Mars 2027 [...] Du 19 au 22 mars 2027, Vivez à l'heure de l'habitat et de votre confort !",
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Deuxième revérification consécutive (handoff du 2026-10-12 dépassait 28 jours). Le site n'affiche toujours que l'édition 2026, déjà celle en base. Aucune date 2027 publiée."
+  "notes": "Troisième revérification : la page affiche maintenant la 46ème édition, du 19 au 22 mars 2027, toujours à Colmar. Aucune mention d'un changement de lieu, le site ne cite que Colmar (36 occurrences)."
 }

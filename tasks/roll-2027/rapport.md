@@ -2,6 +2,19 @@
 
 Rapport alimenté chaque lundi par la routine cloud agoris-roll-2027-watch (détection des fiches publiées à édition passée, vérification des dates de la prochaine édition sur les sites officiels, handoffs dans handoffs/). Depuis le 2026-09-21 : la routine merge sa PR elle-même, puis .github/workflows/roll-apply.yml applique en base les roll-pret qui passent les garde-fous (scripts/roll-guards.ts). Résultats et rejets dans journal.json, refresh éditorial des fiches roulées via scripts/roll-apply-handoffs.ts --queue.
 
+## Lot du 2026-12-21
+
+| Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
+|------|-----------:|--------|------------------------------|--------|
+| salon-energie-habitat-colmar | 273 jours | roll-pret | 19 au 22 mars 2027, Parc Expo Colmar (ville et lieu inchangés) | https://www.energiehabitat-colmar.com |
+| franchise-expo-lyon | 74 jours | non-annoncee | Revérification (plus de 28 jours) : site inchangé, toujours centré sur l'édition du 8 octobre 2026 déjà passée, aucune date 2027 publiée | https://www.lyon-franchise.com |
+| sommet-elevage-clermont | 73 jours | non-annoncee | Revérification (plus de 28 jours) : JSON-LD toujours sur l'édition 2026 ; une image bannière "2027" laisse supposer une teaser en préparation, mais aucune date texte publiée | https://www.sommet-elevage.fr |
+| sial-paris | 61 jours | a-arbitrer | Site officiel injoignable pour un outil automatisé (blocage Cloudflare, HTTP 403 sur toutes les variantes testées), aucune date vérifiable | https://www.sialparis.com |
+| architect-at-work-paris | 60 jours | roll-pret | 20 et 21 octobre 2027, Grande Halle de la Villette, Paris (ville et lieu inchangés) | https://www.architectatwork.com/fr/events/a@w-paris |
+| paris-games-week | 57 jours | roll-pret | 28 au 31 octobre 2027, Paris Expo Porte de Versailles (ville et lieu inchangés) | https://www.parisgamesweek.com |
+
+Reste à traiter : 82 fiches périmées
+
 ## Lot du 2026-12-14
 
 | Slug | Ancienneté | Statut | Prochaine édition / raison | Source |

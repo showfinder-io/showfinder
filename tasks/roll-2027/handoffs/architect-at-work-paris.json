@@ -1,0 +1,25 @@
+{
+  "slug": "architect-at-work-paris",
+  "name": "Architect@Work Paris",
+  "status": "roll-pret",
+  "checked_at": "2026-12-21",
+  "current": {
+    "start_date": "2026-10-21",
+    "end_date": "2026-10-22",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "Grande Halle de la Villette"
+  },
+  "next": {
+    "start_date": "2027-10-20",
+    "end_date": "2027-10-21",
+    "edition_year": 2027,
+    "city": "Paris",
+    "venue": "Grande Halle de la Villette"
+  },
+  "source_url": "https://www.architectatwork.com/fr/events/a@w-paris",
+  "quote": "A@W Paris 2027 [...] 20 & 21 octobre 2027 [...] Paris - La Grande Halle de La Villette",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "website_url en base (architectatwork.fr) redirige (301) vers architectatwork.com, dont le domaine nu a un certificat SSL expiré ; www.architectatwork.com/fr/events/a@w-paris fonctionne et confirme dates, ville et lieu inchangés."
+}
