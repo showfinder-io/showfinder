@@ -772,5 +772,46 @@
     "reasons": [
       "source_url injoignable à la relecture"
     ]
+  },
+  "architect-at-work-paris": {
+    "outcome": "rejected",
+    "at": "2026-12-21",
+    "from": {
+      "start_date": "2026-10-21",
+      "end_date": "2026-10-22"
+    },
+    "to": null,
+    "source_url": "https://www.architectatwork.com/fr/events/a@w-paris",
+    "reasons": [
+      "source_url injoignable à la relecture"
+    ]
+  },
+  "paris-games-week": {
+    "outcome": "rejected",
+    "at": "2026-12-21",
+    "from": {
+      "start_date": "2026-10-22",
+      "end_date": "2026-10-25"
+    },
+    "to": null,
+    "source_url": "https://www.parisgamesweek.com",
+    "reasons": [
+      "la citation ne porte pas l'année et les jours annoncés"
+    ]
+  },
+  "salon-energie-habitat-colmar": {
+    "outcome": "applied",
+    "at": "2026-12-21",
+    "from": {
+      "start_date": "2026-03-20",
+      "end_date": "2026-03-23"
+    },
+    "to": {
+      "start_date": "2027-03-19",
+      "end_date": "2027-03-22",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.energiehabitat-colmar.com",
+    "reasons": []
   }
 }
