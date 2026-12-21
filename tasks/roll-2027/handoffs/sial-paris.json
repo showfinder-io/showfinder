@@ -1,0 +1,19 @@
+{
+  "slug": "sial-paris",
+  "name": "SIAL Paris",
+  "status": "a-arbitrer",
+  "checked_at": "2026-12-21",
+  "current": {
+    "start_date": "2026-10-17",
+    "end_date": "2026-10-21",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "Paris Nord Villepinte"
+  },
+  "next": null,
+  "source_url": null,
+  "quote": null,
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Site officiel (www.sialparis.com) injoignable pour un outil automatisé : protection Cloudflare, page 'Attention Required! | Cloudflare' en HTTP 403 sur toutes les variantes testées (avec/sans www, /en, headers navigateur). Le salon est bisannuel, prochaine édition probablement 2028, mais aucune date n'a pu être vérifiée sur source officielle. À vérifier manuellement par un humain avec un navigateur."
+}
