@@ -1,0 +1,25 @@
+{
+  "slug": "salon-du-chocolat-paris",
+  "name": "Salon du Chocolat Paris",
+  "status": "roll-pret",
+  "checked_at": "2026-12-28",
+  "current": {
+    "start_date": "2026-10-28",
+    "end_date": "2026-11-01",
+    "edition_year": 2026,
+    "city": "Paris",
+    "venue": "Paris Expo Porte de Versailles"
+  },
+  "next": {
+    "start_date": "2027-10-28",
+    "end_date": "2027-11-01",
+    "edition_year": 2027,
+    "city": "Paris",
+    "venue": "Paris Expo Porte de Versailles"
+  },
+  "source_url": "https://www.salon-du-chocolat.com",
+  "quote": "Nous avons déjà hâte de vous retrouver pour la prochaine édition, du 28 octobre au 1er novembre 2027 à Paris Expo Porte de Versailles !",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Dates et lieu de la prochaine édition annoncés sans ambiguïté sur la page d'accueil, répétés à plusieurs endroits de la page. Même ville et même lieu que l'édition actuelle."
+}

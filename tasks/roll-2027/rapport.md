@@ -2,6 +2,19 @@
 
 Rapport alimenté chaque lundi par la routine cloud agoris-roll-2027-watch (détection des fiches publiées à édition passée, vérification des dates de la prochaine édition sur les sites officiels, handoffs dans handoffs/). Depuis le 2026-09-21 : la routine merge sa PR elle-même, puis .github/workflows/roll-apply.yml applique en base les roll-pret qui passent les garde-fous (scripts/roll-guards.ts). Résultats et rejets dans journal.json, refresh éditorial des fiches roulées via scripts/roll-apply-handoffs.ts --queue.
 
+## Lot du 2026-12-28
+
+| Slug | Ancienneté | Statut | Prochaine édition / raison | Source |
+|------|-----------:|--------|------------------------------|--------|
+| salon-agriculture-nouvelle-aquitaine | 211 jours | non-annoncee | Revérification (dernier contrôle le 2026-11-23, plus de 28 jours) : site inchangé, toujours centré sur l'édition du 22-31 mai 2026 déjà passée, aucune date 2027 publiée | https://www.foiredebordeaux.com/salon-agriculture |
+| terres-de-jim | 106 jours | non-annoncee | Site toujours centré sur l'édition 2026 à Metz-Magny. Salon itinérant (une région différente chaque année), aucune date ni ville 2027 publiées | https://www.lesterresdejim.com |
+| art-basel-paris | 64 jours | roll-pret | 22 au 24 octobre 2027, Grand Palais, Paris (ville et lieu inchangés) | https://www.artbasel.com/paris |
+| asbestonomy | 60 jours | non-annoncee | Site toujours centré sur l'édition 2026 à Rennes. Événement itinérant à l'international (France 2026, Madrid 2025, Berlin...), aucune date ni ville 2027 publiées | https://asbestonomy.com/ |
+| agrimax-metz | 59 jours | roll-pret | 27 au 29 octobre 2027, Metz Expo (ville et lieu inchangés) | https://www.agrimax-expo.com |
+| salon-du-chocolat-paris | 57 jours | roll-pret | 28 octobre au 1er novembre 2027, Paris Expo Porte de Versailles (ville et lieu inchangés) | https://www.salon-du-chocolat.com |
+
+Reste à traiter : 78 fiches périmées
+
 ## Lot du 2026-12-21
 
 | Slug | Ancienneté | Statut | Prochaine édition / raison | Source |

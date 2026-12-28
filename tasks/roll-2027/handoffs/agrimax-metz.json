@@ -1,0 +1,25 @@
+{
+  "slug": "agrimax-metz",
+  "name": "Agrimax",
+  "status": "roll-pret",
+  "checked_at": "2026-12-28",
+  "current": {
+    "start_date": "2026-10-28",
+    "end_date": "2026-10-30",
+    "edition_year": 2026,
+    "city": "Metz",
+    "venue": "Metz Expo"
+  },
+  "next": {
+    "start_date": "2027-10-27",
+    "end_date": "2027-10-29",
+    "edition_year": 2027,
+    "city": "Metz",
+    "venue": "Metz Expo"
+  },
+  "source_url": "https://www.agrimax-expo.com",
+  "quote": "Du mercredi 27 au vendredi 29 octobre 2027 Agrimax le Salon agricole du Grand Est",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Dates confirmées sur la page d'accueil, cohérentes avec les jours de semaine annoncés (mercredi à vendredi). Lieu désigné « Parc des Expositions de l'Euro-Métropole de Metz » dans le schema.org de la page, qui correspond au même site que « Metz Expo » (même adresse, Rue de la Grange aux bois, Metz) : pas un changement de lieu."
+}

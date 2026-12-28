@@ -2,7 +2,7 @@
   "slug": "salon-agriculture-nouvelle-aquitaine",
   "name": "Salon de l'Agriculture Nouvelle-Aquitaine",
   "status": "non-annoncee",
-  "checked_at": "2026-11-23",
+  "checked_at": "2026-12-28",
   "current": {
     "start_date": "2026-05-22",
     "end_date": "2026-05-31",
@@ -15,5 +15,5 @@
   "quote": "Le Salon de l'Agriculture - Foire Internationale de Bordeaux | 22 au 31 mai 2026",
   "venue_changed": false,
   "city_changed": false,
-  "notes": "Revérification du 2026-11-23 (handoff précédent du 2026-10-19 avait plus de 28 jours). Site vivant et accessible, toujours centré sur l'édition 2026 déjà passée (titre de page inchangé). Aucune date 2027 publiée à ce jour."
+  "notes": "Revérification du 2026-12-28 (handoff précédent du 2026-11-23 avait plus de 28 jours). Statut inchangé : le site reste centré sur l'édition 2026 déjà passée, aucune date 2027 trouvée nulle part sur le site (titre de page et contenu identiques)."
 }
