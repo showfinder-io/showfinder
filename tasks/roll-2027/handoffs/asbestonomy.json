@@ -1,0 +1,19 @@
+{
+  "slug": "asbestonomy",
+  "name": "Asbestonomy",
+  "status": "non-annoncee",
+  "checked_at": "2026-12-28",
+  "current": {
+    "start_date": "2026-10-28",
+    "end_date": "2026-10-29",
+    "edition_year": 2026,
+    "city": "Rennes",
+    "venue": "Couvent des Jacobins, centre des congrès de Rennes Métropole"
+  },
+  "next": null,
+  "source_url": "https://asbestonomy.com/",
+  "quote": "28&29 october 2026 - Couvent des Jacobins, Rennes",
+  "venue_changed": false,
+  "city_changed": false,
+  "notes": "Site vivant, toujours centré sur l'édition 2026 à Rennes. Le menu « Events » liste une ville différente chaque année (France/Rennes 2026, Madrid 2025, Berlin...) : c'est un événement itinérant à l'international, aucune date ni ville 2027 publiées à ce jour. Un futur changement de ville imposerait a-arbitrer."
+}
