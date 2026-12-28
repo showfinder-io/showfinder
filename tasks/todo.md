@@ -302,3 +302,11 @@ Analyse GSC + GA4 (28 j au 2026-11-09 contre les 28 j précédents) : sessions G
 - [x] Contrôle humain de 20 lignes au hasard (fait le 2026-11-30 par la session, sur décision de Julien : 20 sur 20 acceptables, 2 limites).
 - [x] Trancher les 16 arbitrages (fait le 2026-11-30 : 4 acceptés, 12 rejetés).
 - [x] Prospection : abandonnée, ce n'était pas l'objectif (décision de Julien, 2026-11-30).
+
+## Suivi des demandes d'exposants (2026-12-28)
+
+Détail : `tasks/suivi-demandes/progress.md`. Page `/admin/demandes`, alerte de non-livraison horaire.
+
+- [ ] Human DAY : `contact@humanday.fr` n'existe plus. Trouver une adresse valide, retransmettre les deux demandes perdues, corriger la ligne `contact_emails`.
+- [ ] Alertes e-mail : aucun code d'envoi trouvé pour les inscrits. Décider : envoyer, ou retirer le formulaire.
+- [ ] Avant de transmettre une demande à un standiste : recueillir un accord séparé (le formulaire ne couvre que l'organisateur).

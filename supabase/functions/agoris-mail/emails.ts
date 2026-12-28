@@ -307,6 +307,32 @@ ${quoteBlock(p.message)}
   };
 }
 
+// Alerte interne : une demande acceptée par Brevo n'est jamais arrivée.
+export function adminDeliveryFailedEmail(p: {
+  kind: "exposant" | "devis";
+  targetName: string;
+  recipient: string;
+  detail: string | null;
+  company: string;
+  contact: string;
+  email: string;
+  phone: string | null;
+  adminUrl: string;
+}): { subject: string; html: string } {
+  const label = p.kind === "exposant" ? "Demande d'exposant" : "Demande de devis";
+  return {
+    subject: `[Agoris] ${label} NON LIVRÉE : ${p.targetName}`,
+    html: layout(
+      `<p>${label} pour <strong>${escapeHtml(p.targetName)}</strong> : l'e-mail n'est pas arrivé à ${escapeHtml(p.recipient)}.</p>
+<p style="font-size:13px;">Motif : ${escapeHtml(p.detail ?? "inconnu")}</p>
+<p>Demandeur à ne pas perdre :<br><strong>${escapeHtml(p.company)}</strong><br>${escapeHtml(p.contact)}<br>${escapeHtml(p.email)}${p.phone ? `<br>${escapeHtml(p.phone)}` : ""}</p>
+<p>À faire : trouver une adresse valide, transmettre la demande, puis corriger l'adresse enregistrée. Sans correction, les prochaines demandes seront perdues aussi.</p>
+${button(p.adminUrl, "Ouvrir dans l'administration")}`,
+      "Notification interne Agoris."
+    ),
+  };
+}
+
 // Adresses relevées sur le site de l'entreprise (table contact_emails) : le destinataire
 // n'a rien demandé à Agoris, l'e-mail dit d'où vient son adresse et comment ne plus rien recevoir.
 function relayNotice(sourceUrl: string, adminEmail: string): string {

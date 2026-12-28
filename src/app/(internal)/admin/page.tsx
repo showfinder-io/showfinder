@@ -13,6 +13,8 @@ type Stats = {
   devisPending: number;
   avis: number;
   alertesActives: number;
+  demandesATrier: number;
+  envoisEchoues: number;
 };
 
 const defaultStats: Stats = {
@@ -25,9 +27,13 @@ const defaultStats: Stats = {
   devisPending: 0,
   avis: 0,
   alertesActives: 0,
+  demandesATrier: 0,
+  envoisEchoues: 0,
 };
 
 const cards: { key: keyof Stats; label: string; href: string }[] = [
+  { key: "demandesATrier", label: "Demandes d'exposants à trier", href: "/admin/demandes" },
+  { key: "envoisEchoues", label: "Envois non livrés", href: "/admin/demandes?onglet=non-livrees" },
   { key: "salonsTotal", label: "Salons (total)", href: "/admin/salons" },
   { key: "salonsPublished", label: "Salons publiés", href: "/admin/salons" },
   { key: "salonsDraft", label: "Salons brouillons", href: "/admin/salons" },
