@@ -12,6 +12,7 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import {
   adminClaimEmail,
   adminContactEmail,
+  adminDeliveryFailedEmail,
   adminForwardCopyEmail,
   adminQuoteFallbackEmail,
   adminReportEmail,
@@ -22,6 +23,7 @@ import {
   organizerForwardEmail,
   type Locale,
 } from "./emails.ts";
+import { deliveryStatus, type BrevoEvent } from "./delivery.ts";
 
 const TOKEN_TTL_DAYS = 7;
 const MAX_SALONS_PER_CLAIM = 30;
@@ -97,10 +99,13 @@ async function loadConfig(db: SupabaseClient): Promise<Config> {
   return { brevoKey: row.brevo_api_key, adminEmail: row.admin_email, siteUrl, fromEmail: `contact@${host}` };
 }
 
-async function sendMail(
-  cfg: Config,
-  p: { to: string; subject: string; html: string; replyTo?: string }
-): Promise<boolean> {
+type Mail = { to: string; subject: string; html: string; replyTo?: string };
+
+async function sendMail(cfg: Config, p: Mail): Promise<boolean> {
+  return (await sendTrackedMail(cfg, p)).ok;
+}
+
+async function sendTrackedMail(cfg: Config, p: Mail): Promise<{ ok: boolean; messageId: string | null }> {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": cfg.brevoKey, "content-type": "application/json", accept: "application/json" },
@@ -114,9 +119,30 @@ async function sendMail(
   });
   if (!res.ok) {
     console.error("[brevo] envoi refusé", res.status, (await res.text()).slice(0, 300));
-    return false;
+    return { ok: false, messageId: null };
   }
-  return true;
+  const body = (await res.json().catch(() => ({}))) as { messageId?: string };
+  return { ok: true, messageId: body.messageId ?? null };
+}
+
+// Trace d'un envoi à un organisateur ou à un prestataire, relue ensuite par
+// delivery_sync. Une erreur ici ne doit pas faire échouer la demande.
+async function recordDelivery(
+  db: SupabaseClient,
+  target: { exhibitor_request_id: string } | { quote_id: string },
+  recipient: string,
+  sent: { ok: boolean; messageId: string | null }
+): Promise<void> {
+  const { error } = await db.from("mail_deliveries").insert({
+    ...target,
+    recipient,
+    message_id: sent.messageId,
+    status: sent.ok ? "sent" : "failed",
+    detail: sent.ok ? null : "envoi refusé par Brevo",
+    // Un refus immédiat figure déjà dans la copie interne « NON transmise ».
+    alerted_at: sent.ok ? null : new Date().toISOString(),
+  });
+  if (error) console.error("[agoris-mail] trace d'envoi non enregistrée:", error.message);
 }
 
 // ---------------------------------------------------------------------------
@@ -355,7 +381,9 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
       phone,
       message,
     });
-    const ok = await sendMail(cfg, { to: relay.email, ...mail, replyTo: email });
+    const result = await sendTrackedMail(cfg, { to: relay.email, ...mail, replyTo: email });
+    const ok = result.ok;
+    await recordDelivery(db, { exhibitor_request_id: inserted.id }, relay.email, result);
     if (ok) sent++;
     delivered.push({ email: relay.email, origin: "adresse relevée sur le site officiel", sent: ok });
   }
@@ -369,7 +397,9 @@ async function exhibitorSubmit(db: SupabaseClient, cfg: Config, b: Json): Promis
       phone,
       message,
     });
-    const ok = await sendMail(cfg, { to: o.claimant_email, ...mail, replyTo: email });
+    const result = await sendTrackedMail(cfg, { to: o.claimant_email, ...mail, replyTo: email });
+    const ok = result.ok;
+    await recordDelivery(db, { exhibitor_request_id: inserted.id }, o.claimant_email, result);
     if (ok) sent++;
     delivered.push({ email: o.claimant_email, origin: "organisateur ayant revendiqué la fiche", sent: ok });
   }
@@ -555,7 +585,7 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
   if (pErr) throw pErr;
   if (!provider) return json({ error: "provider_not_found" }, 404);
 
-  const { error } = await db.from("quotes").insert({
+  const { data: quote, error } = await db.from("quotes").insert({
     provider_id: provider.id,
     company_name: company,
     contact_name: contact,
@@ -563,7 +593,7 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
     phone,
     salon_name: salonName,
     message,
-  });
+  }).select("id").single();
   if (error) throw error;
 
   const providerEmail = typeof provider.email === "string" && EMAIL_RE.test(provider.email.trim()) ? provider.email.trim() : null;
@@ -580,22 +610,24 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
     relay = data;
   }
   const common = { company, contact, email, phone, salonName, message };
-  const sent = providerEmail
-    ? await sendMail(cfg, { to: providerEmail, ...providerQuoteEmail({ providerName: provider.company_name, ...common }), replyTo: email })
+  const result = providerEmail
+    ? await sendTrackedMail(cfg, { to: providerEmail, ...providerQuoteEmail({ providerName: provider.company_name, ...common }), replyTo: email })
     : relay
-    ? await sendMail(cfg, {
+    ? await sendTrackedMail(cfg, {
         to: relay.email,
         ...providerQuoteEmail({ providerName: provider.company_name, ...common, relay: { sourceUrl: relay.source_url, adminEmail: cfg.adminEmail } }),
         replyTo: email,
       })
-    : await sendMail(cfg, {
+    : await sendTrackedMail(cfg, {
         to: cfg.adminEmail,
         ...adminQuoteFallbackEmail({ siteUrl: cfg.siteUrl, providerName: provider.company_name, providerSlug: provider.slug, ...common }),
         replyTo: email,
       });
   // Copie interne pour le suivi quand la demande part chez le prestataire (le relais par l'admin arrive déjà à l'admin).
+  const sent = result.ok;
   const forwardedTo = providerEmail ?? relay?.email ?? null;
   if (forwardedTo) {
+    await recordDelivery(db, { quote_id: quote.id }, forwardedTo, result);
     await sendMail(cfg, {
       to: cfg.adminEmail,
       ...adminForwardCopyEmail({
@@ -611,6 +643,82 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
   if (!sent) return json({ error: "mail_failed" }, 502);
   // Le navigateur ne reçoit jamais l'adresse du prestataire.
   return json({ ok: true });
+}
+
+// ---------------------------------------------------------------------------
+// 6. Relecture horaire de l'état des envois (pg_cron), alerte en cas d'échec
+// ---------------------------------------------------------------------------
+type DeliveryRow = {
+  id: string;
+  recipient: string;
+  message_id: string;
+  status: string;
+  detail: string | null;
+  sent_at: string;
+  alerted_at: string | null;
+  exhibitor_requests: { company_name: string; contact_name: string; email: string; phone: string | null; salons: { name: string } | null } | null;
+  quotes: { company_name: string; contact_name: string | null; email: string; phone: string | null; providers: { company_name: string } | null } | null;
+};
+
+async function deliverySync(db: SupabaseClient, cfg: Config, token: string | null): Promise<Response> {
+  const { data: allowed } = await db.rpc("agoris_cron_token_ok", { p_token: token ?? "" });
+  if (allowed !== true) return json({ error: "unauthorized" }, 401);
+
+  const { data, error } = await db
+    .from("mail_deliveries")
+    .select(
+      "id, recipient, message_id, status, detail, sent_at, alerted_at, exhibitor_requests(company_name, contact_name, email, phone, salons(name)), quotes(company_name, contact_name, email, phone, providers(company_name))"
+    )
+    .neq("status", "opened")
+    .not("message_id", "is", null)
+    .gte("sent_at", new Date(Date.now() - 14 * 86_400_000).toISOString())
+    .order("sent_at", { ascending: false })
+    .limit(100);
+  if (error) throw error;
+
+  let changed = 0, alerted = 0, unreadable = 0;
+  for (const row of (data ?? []) as unknown as DeliveryRow[]) {
+    const res = await fetch(
+      `https://api.brevo.com/v3/smtp/statistics/events?limit=50&messageId=${encodeURIComponent(row.message_id)}`,
+      { headers: { "api-key": cfg.brevoKey, accept: "application/json" } }
+    );
+    // Brevo indisponible : on ne conclut rien, la ligne sera relue dans une heure.
+    if (!res.ok) {
+      unreadable++;
+      console.error("[brevo] état illisible", res.status, (await res.text()).slice(0, 200));
+      continue;
+    }
+    const { events } = (await res.json()) as { events?: BrevoEvent[] };
+    const next = deliveryStatus(events ?? [], new Date(row.sent_at), new Date());
+    const patch: Json = { status: next.status, detail: next.detail, checked_at: new Date().toISOString() };
+
+    if (next.status === "failed" && !row.alerted_at) {
+      const r = row.exhibitor_requests ?? row.quotes;
+      const ok = await sendMail(cfg, {
+        to: cfg.adminEmail,
+        ...adminDeliveryFailedEmail({
+          kind: row.exhibitor_requests ? "exposant" : "devis",
+          targetName: row.exhibitor_requests?.salons?.name ?? row.quotes?.providers?.company_name ?? "?",
+          recipient: row.recipient,
+          detail: next.detail,
+          company: r?.company_name ?? "?",
+          contact: r?.contact_name ?? "",
+          email: r?.email ?? "",
+          phone: r?.phone ?? null,
+          adminUrl: `${cfg.siteUrl}/admin/${row.exhibitor_requests ? "demandes" : "devis"}`,
+        }),
+        ...(r?.email ? { replyTo: r.email } : {}),
+      });
+      if (ok) {
+        patch.alerted_at = new Date().toISOString();
+        alerted++;
+      }
+    }
+    if (next.status !== row.status) changed++;
+    const { error: uErr } = await db.from("mail_deliveries").update(patch).eq("id", row.id);
+    if (uErr) throw uErr;
+  }
+  return json({ ok: true, read: data?.length ?? 0, changed, alerted, unreadable });
 }
 
 // ---------------------------------------------------------------------------
@@ -644,6 +752,8 @@ Deno.serve(async (req) => {
         return await quoteSubmit(db, cfg, body);
       case "claim_review":
         return await claimReview(db, cfg, body, req.headers.get("x-agoris-user-jwt"));
+      case "delivery_sync":
+        return await deliverySync(db, cfg, req.headers.get("x-agoris-cron-token"));
       default:
         return json({ error: "unknown_action" }, 400);
     }
