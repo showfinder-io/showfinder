@@ -813,5 +813,50 @@
     },
     "source_url": "https://www.energiehabitat-colmar.com",
     "reasons": []
+  },
+  "agrimax-metz": {
+    "outcome": "applied",
+    "at": "2026-12-28",
+    "from": {
+      "start_date": "2026-10-28",
+      "end_date": "2026-10-30"
+    },
+    "to": {
+      "start_date": "2027-10-27",
+      "end_date": "2027-10-29",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.agrimax-expo.com",
+    "reasons": []
+  },
+  "art-basel-paris": {
+    "outcome": "applied",
+    "at": "2026-12-28",
+    "from": {
+      "start_date": "2026-10-23",
+      "end_date": "2026-10-25"
+    },
+    "to": {
+      "start_date": "2027-10-22",
+      "end_date": "2027-10-24",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.artbasel.com/paris",
+    "reasons": []
+  },
+  "salon-du-chocolat-paris": {
+    "outcome": "applied",
+    "at": "2026-12-28",
+    "from": {
+      "start_date": "2026-10-28",
+      "end_date": "2026-11-01"
+    },
+    "to": {
+      "start_date": "2027-10-28",
+      "end_date": "2027-11-01",
+      "edition_year": 2027
+    },
+    "source_url": "https://www.salon-du-chocolat.com",
+    "reasons": []
   }
 }
