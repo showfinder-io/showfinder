@@ -623,8 +623,8 @@ async function quoteSubmit(db: SupabaseClient, cfg: Config, b: Json): Promise<Re
         ...adminQuoteFallbackEmail({ siteUrl: cfg.siteUrl, providerName: provider.company_name, providerSlug: provider.slug, ...common }),
         replyTo: email,
       });
-  // Copie interne pour le suivi quand la demande part chez le prestataire (le relais par l'admin arrive déjà à l'admin).
   const sent = result.ok;
+  // Copie interne pour le suivi quand la demande part chez le prestataire (le relais par l'admin arrive déjà à l'admin).
   const forwardedTo = providerEmail ?? relay?.email ?? null;
   if (forwardedTo) {
     await recordDelivery(db, { quote_id: quote.id }, forwardedTo, result);
@@ -660,6 +660,37 @@ type DeliveryRow = {
   quotes: { company_name: string; contact_name: string | null; email: string; phone: string | null; providers: { company_name: string } | null } | null;
 };
 
+const SYNC_DAYS = 14;
+const EVENTS_PAGE = 2500;
+
+/**
+ * Tous les événements Brevo de la période, regroupés par message. Une lecture
+ * groupée et non une par message : Brevo n'accepte que 5 appels par fenêtre sur
+ * cette route, les envois les plus anciens n'auraient jamais été relus.
+ * null si la lecture est incomplète : l'appelant ne doit alors rien conclure.
+ */
+async function brevoEvents(cfg: Config): Promise<Map<string, BrevoEvent[]> | null> {
+  // Brevo raisonne en jours de Paris.
+  const day = (ms: number) => new Date(ms).toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const range = `startDate=${day(Date.now() - (SYNC_DAYS + 1) * 86_400_000)}&endDate=${day(Date.now())}`;
+  const byMessage = new Map<string, BrevoEvent[]>();
+  for (let page = 0; page < 4; page++) {
+    const res = await fetch(
+      `https://api.brevo.com/v3/smtp/statistics/events?${range}&limit=${EVENTS_PAGE}&offset=${page * EVENTS_PAGE}`,
+      { headers: { "api-key": cfg.brevoKey, accept: "application/json" } }
+    );
+    if (!res.ok) {
+      console.error("[brevo] événements illisibles", res.status, (await res.text()).slice(0, 200));
+      return null;
+    }
+    const { events = [] } = (await res.json()) as { events?: (BrevoEvent & { messageId: string })[] };
+    for (const e of events) byMessage.set(e.messageId, [...(byMessage.get(e.messageId) ?? []), e]);
+    if (events.length < EVENTS_PAGE) return byMessage;
+  }
+  console.error("[brevo] trop d'événements pour une relecture complète");
+  return null;
+}
+
 async function deliverySync(db: SupabaseClient, cfg: Config, token: string | null): Promise<Response> {
   const { data: allowed } = await db.rpc("agoris_cron_token_ok", { p_token: token ?? "" });
   if (allowed !== true) return json({ error: "unauthorized" }, 401);
@@ -671,25 +702,23 @@ async function deliverySync(db: SupabaseClient, cfg: Config, token: string | nul
     )
     .neq("status", "opened")
     .not("message_id", "is", null)
-    .gte("sent_at", new Date(Date.now() - 14 * 86_400_000).toISOString())
+    .gte("sent_at", new Date(Date.now() - SYNC_DAYS * 86_400_000).toISOString())
     .order("sent_at", { ascending: false })
-    .limit(100);
+    .limit(500);
   if (error) throw error;
 
-  let changed = 0, alerted = 0, unreadable = 0;
-  for (const row of (data ?? []) as unknown as DeliveryRow[]) {
-    const res = await fetch(
-      `https://api.brevo.com/v3/smtp/statistics/events?limit=50&messageId=${encodeURIComponent(row.message_id)}`,
-      { headers: { "api-key": cfg.brevoKey, accept: "application/json" } }
-    );
-    // Brevo indisponible : on ne conclut rien, la ligne sera relue dans une heure.
-    if (!res.ok) {
-      unreadable++;
-      console.error("[brevo] état illisible", res.status, (await res.text()).slice(0, 200));
-      continue;
-    }
-    const { events } = (await res.json()) as { events?: BrevoEvent[] };
-    const next = deliveryStatus(events ?? [], new Date(row.sent_at), new Date());
+  const rows = (data ?? []) as unknown as DeliveryRow[];
+  if (rows.length === 0) return json({ ok: true, read: 0, changed: 0, alerted: 0 });
+
+  // Brevo indisponible ou muet : on ne conclut rien, tout sera relu dans une heure.
+  const events = await brevoEvents(cfg);
+  if (!events || events.size === 0) return json({ error: "brevo_unreadable" }, 502);
+
+  let changed = 0, alerted = 0;
+  for (const row of rows) {
+    const next = deliveryStatus(events.get(row.message_id) ?? [], new Date(row.sent_at), new Date());
+    // Une remise déjà constatée ne redevient pas un échec.
+    if (row.status === "delivered" && next.status !== "opened") continue;
     const patch: Json = { status: next.status, detail: next.detail, checked_at: new Date().toISOString() };
 
     if (next.status === "failed" && !row.alerted_at) {
@@ -718,7 +747,7 @@ async function deliverySync(db: SupabaseClient, cfg: Config, token: string | nul
     const { error: uErr } = await db.from("mail_deliveries").update(patch).eq("id", row.id);
     if (uErr) throw uErr;
   }
-  return json({ ok: true, read: data?.length ?? 0, changed, alerted, unreadable });
+  return json({ ok: true, read: rows.length, changed, alerted });
 }
 
 // ---------------------------------------------------------------------------

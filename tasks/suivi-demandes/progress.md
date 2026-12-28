@@ -31,3 +31,7 @@ Aucune étape : l'état de livraison est déterministe, le tri des demandes est 
 ## Problèmes ouverts
 - Human DAY : `contact@humanday.fr` n'existe plus et le site répond 503. Adresse valide à trouver, puis deux demandes à retransmettre.
 - Recontacter les demandeurs pour un autre motif que leur demande (standistes) suppose leur accord écrit : le formulaire ne le recueille pas.
+
+## Corrigé avant merge
+- `delivery_sync` lisait Brevo une fois par message : la route n'accepte que quelques appels par fenêtre (429 constaté), les envois les plus anciens n'auraient jamais été relus. Remplacé par une lecture groupée des 14 jours ; rien n'est conclu si Brevo ne répond pas.
+- Test réel du 2026-12-28 (exposant et devis vers l'adresse admin, relais temporaires supprimés aussitôt) : deux lignes `mail_deliveries` créées avec leur `message_id`.
